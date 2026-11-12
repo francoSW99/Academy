@@ -12,6 +12,10 @@ const escenas: Record<NombreEscena, React.ComponentType<{ lang: Idioma }>> = {
   contexto: dynamic(() => import("./Contexto").then((m) => m.Contexto)),
   prefill: dynamic(() => import("./Prefill").then((m) => m.Prefill)),
   autocompletado: dynamic(() => import("./Autocompletado").then((m) => m.Autocompletado)),
+  supervision: dynamic(() => import("./Supervision").then((m) => m.Supervision)),
+  representativos: dynamic(() => import("./Representativos").then((m) => m.Representativos)),
+  recta: dynamic(() => import("./Recta").then((m) => m.Recta)),
+  tareas: dynamic(() => import("./Tareas").then((m) => m.Tareas)),
 };
 
 export function Escena({ nombre, lang }: { nombre: NombreEscena; lang: Idioma }) {

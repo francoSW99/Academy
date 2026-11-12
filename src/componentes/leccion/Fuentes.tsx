@@ -33,7 +33,7 @@ export function ListaFuentes({ fuentes, lang }: { fuentes: Fuente[]; lang: Idiom
       <h2 id="fuentes-titulo" className="text-[21px] font-medium tracking-[-0.012em]">
         {t.fuentes}
       </h2>
-      <p className="text-[15px] text-tenue">{t.fuentesTexto}</p>
+      <p className="text-[15px] text-tenue">{fuentes.some((x) => x.tipo === "medicion") ? t.fuentesTexto : t.fuentesTextoLibros}</p>
       <ol className="flex flex-col gap-2.5">
         {fuentes.map((f) => (
           <li key={f.id} id={`fuente-${f.id}`} className="grid gap-x-3 gap-y-0.5 sm:grid-cols-[110px_minmax(0,1fr)]">

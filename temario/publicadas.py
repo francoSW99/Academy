@@ -3,7 +3,7 @@
 # La lección «Cómo funciona un LLM» conserva su dirección vieja («03»): ver ALIAS.
 PUBLICADAS = {
     "ai": {"como-funciona-un-llm"},
-    "ml": set(),
+    "ml": {"mapa-del-ml"},
     "ds": set(),
 }
 ALIAS = {"como-funciona-un-llm": "03"}  # id en la estructura → dirección publicada

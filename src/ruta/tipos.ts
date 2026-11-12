@@ -63,13 +63,26 @@ export type Conexion = {
 };
 
 /** Escenas interactivas que existen (src/componentes/escenas/). */
-export type NombreEscena = "tokens" | "muestreo" | "contexto" | "prefill" | "autocompletado";
+export type NombreEscena = "tokens" | "muestreo" | "contexto" | "prefill" | "autocompletado" | "recta" | "tareas" | "supervision" | "representativos";
 
 /** Diagramas que existen (src/componentes/figuras/): van entre los párrafos, para imaginar lo que dice el texto. */
-export type NombreFigura = "bucle";
+export type NombreFigura = "bucle" | "encuesta" | "reglasOEjemplos";
 
-/** Un trozo de la explicación: un párrafo o un diagrama entre párrafos. */
-export type Trozo = string | { figura: NombreFigura };
+/** Una pregunta corta para comprobar lo recién visto. Va siempre después de la explicación, nunca antes. */
+export type Pregunta = { pregunta: string; opciones: { texto: string; correcta: boolean; porque: string }[] };
+
+/**
+ * Un trozo de la explicación. La lección se arma con trozos cortos y distintos, para leerla de un vistazo:
+ * una frase, una lista, tarjetas de términos, una tabla, un diagrama, una escena para tocar o una pregunta.
+ */
+export type Trozo =
+  | string
+  | { figura: NombreFigura }
+  | { escena: NombreEscena }
+  | { lista: string[] }
+  | { terminos: [termino: string, definicion: string][] }
+  | { tabla: { columnas: string[]; filas: string[][] } }
+  | { comprueba: Pregunta };
 
 /**
  * Un video de YouTube de la biblioteca de BrainFran (04-Biblioteca/Videos/). Nunca uno hecho por nosotros.
@@ -97,11 +110,14 @@ export type Fuente = {
   /** La referencia completa, en formato APA. */
   cita: string;
   url?: string;
-  tipo: "libro" | "video" | "medicion";
+  tipo: "libro" | "video" | "medicion" | "web";
 };
 
 /** En qué se apoya una idea o un consejo: la fuente y, si sirve, la página, el capítulo o el minuto. */
 export type Respaldo = { fuente: string; donde?: string };
+
+/** Una cita textual de la fuente, en su idioma original: lo que la idea afirma, dicho por el autor. */
+export type Cita = { texto: string; fuente: string; donde?: string };
 
 /**
  * Una idea de la lección. Se lee de corrido, sin recuadros que corten el hilo: la explicación,
@@ -109,18 +125,24 @@ export type Respaldo = { fuente: string; donde?: string };
  */
 export type Idea = {
   titulo: string;
-  /** La explicación, en párrafos cortos y con diagramas entre ellos. **Así** se marca lo importante. */
+  /** La idea en una frase, grande, debajo del título: lo que te llevas si solo lees eso. */
+  clave?: string;
+  /** La explicación, en trozos cortos. **Así** se marca lo importante. */
   texto: Trozo[];
   escenas?: NombreEscena[];
   /** Lo que se cuenta después de tocar la escena: el ejemplo real, medido, y la conclusión. */
   despues?: Trozo[];
+  cita?: Cita;
   fuentes?: Respaldo[];
 };
 
 /** Lo que haría un ingeniero de IA experto con una idea: un principio y cómo se aplica. */
 export type Consejo = {
   titulo: string;
+  /** Una frase que abre el consejo. Lo demás va en `puntos`. */
   texto: string;
+  /** El consejo en puntos cortos, que se entienden sin volver a la idea. */
+  puntos?: string[];
   fuentes?: Respaldo[];
 };
 
@@ -132,6 +154,8 @@ export type ContenidoLeccion = {
   /** Al final de la lección: lo que haría un experto, uno por idea y en el mismo orden. */
   consejos: Consejo[];
   practica: string;
+  /** Los pasos de la práctica, en puntos. */
+  practicaPuntos?: string[];
   /** Preguntas para seguir aprendiendo con un LLM. */
   preguntas?: string[];
   /** Videos de la biblioteca para profundizar, al final de la lección. */
