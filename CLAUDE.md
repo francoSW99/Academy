@@ -2,6 +2,14 @@
 
 Este repositorio es el proyecto **Academy**, dedicado al desarrollo de una plataforma educativa interactiva para IA, ML, DL y Data Science.
 
+## Misión
+**Academy forma ML engineers y AI engineers con el conocimiento y la sabiduría para tener criterio y dirección.** El estudiante decide qué se hace y juzga si quedó bien; la IA escribe y ejecuta el código. El referente es Andrej Karpathy, y a ese nivel apunta el curso.
+
+- Karpathy dirige con pocas palabras **porque sabe lo que carga cada una** y sabe juzgar el resultado. El prompt corto es la consecuencia de dominar los conceptos, no un atajo.
+- Por eso el contenido enseña **todos** los conceptos, también los avanzados, con el vocabulario técnico exacto. No se rebaja porque «la IA lo hace», y no se enseñan trucos de prompts.
+- Cada lección se mide así: ¿el estudiante puede dirigir a un agente en ese tema y darse cuenta si el resultado está mal?
+- Fuentes de la misión: `docs/skill-leccion-academy/fuentes-mision.md`.
+
 ## Directrices del Proyecto
 1. **Enfoque Visual**: Priorizar explicaciones con diagramas, simulaciones y componentes interactivos.
 2. **Aprendizaje Aplicado**: Cada concepto debe estar vinculado a una implementación técnica (código, script, o caso real).
@@ -28,3 +36,4 @@ Las lecciones de ML y DL y de AI Engineering se escriben en conversaciones separ
 4. **El tablero (`AVANCE.md`) se ordena al mezclar.** Cada rama anota sus pedidos con su prefijo (ML-1, ML-2… y AI-1, AI-2…), y al pasar a `main` se juntan. Si `src/ruta/temario.ts` choca, se regenera.
 - Un worktree nuevo necesita sus dependencias y los tipos de Next: `ln -s ~/projects/Academy/node_modules node_modules` y `cp ~/projects/Academy/next-env.d.ts .` (git ya ignora los dos).
 - El cómo de los temarios está en `temario/README.md`.
+- **El cómo de las lecciones** está en `docs/skill-leccion-academy/SKILL.md`: la guía que sigue cualquier LLM para escribir una lección (formato aprobado el 2026-11-12, ML-7). Léela completa antes de escribir contenido.

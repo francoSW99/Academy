@@ -316,7 +316,7 @@ summary::marker {
     transition:
       opacity 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
       transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(var(--i, 0) * 160ms);
+    transition-delay: calc(var(--i, 0) * var(--ritmo, 160ms));
   }
   .revelar[data-visible="true"] .paso {
     opacity: 1;
@@ -1398,5 +1398,12 @@ summary::marker {
     .secciones-manija {
       background: var(--glass-solido);
     }
+  }
+}
+
+/* Escenas por pasos: lo que cambia entre un paso y otro se mueve suave. Con movimiento reducido, cambia directo. */
+@media (prefers-reduced-motion: no-preference) {
+  .mueve {
+    transition: all 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }

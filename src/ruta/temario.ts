@@ -848,7 +848,7 @@ export const temarioMl: ModuloSinNumero[] = [
       {
         "id": "mapa-del-ml",
         "titulo": "El mapa del ML: problemas, tipos de aprendizaje y datos",
-        "disponible": false
+        "disponible": true
       },
       {
         "id": "ml-engineer-o-data-scientist",

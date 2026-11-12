@@ -1,0 +1,222 @@
+{
+ "fuente": "https://github.com/ageron/data/tree/main/lifesat",
+ "nota": "Datos del capítulo 1 de Géron (2025): lifesat.csv (27 países, los del modelo) y lifesat_full.csv (36). PIB per cápita redondeado al dólar.",
+ "paises": [
+  {
+   "pais": "Sudáfrica",
+   "pib": 11466,
+   "y": 4.7,
+   "falta": true
+  },
+  {
+   "pais": "Colombia",
+   "pib": 13441,
+   "y": 6.3,
+   "falta": true
+  },
+  {
+   "pais": "Brasil",
+   "pib": 14064,
+   "y": 6.4,
+   "falta": true
+  },
+  {
+   "pais": "México",
+   "pib": 17888,
+   "y": 6.5,
+   "falta": true
+  },
+  {
+   "pais": "Chile",
+   "pib": 23325,
+   "y": 6.5,
+   "falta": true
+  },
+  {
+   "pais": "Rusia",
+   "pib": 26456,
+   "y": 5.8,
+   "falta": false
+  },
+  {
+   "pais": "Grecia",
+   "pib": 27287,
+   "y": 5.4,
+   "falta": false
+  },
+  {
+   "pais": "Turquía",
+   "pib": 28385,
+   "y": 5.5,
+   "falta": false
+  },
+  {
+   "pais": "Letonia",
+   "pib": 29932,
+   "y": 5.9,
+   "falta": false
+  },
+  {
+   "pais": "Hungría",
+   "pib": 31008,
+   "y": 5.6,
+   "falta": false
+  },
+  {
+   "pais": "Portugal",
+   "pib": 32181,
+   "y": 5.4,
+   "falta": false
+  },
+  {
+   "pais": "Polonia",
+   "pib": 32238,
+   "y": 6.1,
+   "falta": false
+  },
+  {
+   "pais": "Estonia",
+   "pib": 35638,
+   "y": 5.7,
+   "falta": false
+  },
+  {
+   "pais": "España",
+   "pib": 36215,
+   "y": 6.3,
+   "falta": false
+  },
+  {
+   "pais": "Eslovenia",
+   "pib": 36548,
+   "y": 5.9,
+   "falta": false
+  },
+  {
+   "pais": "Lituania",
+   "pib": 36732,
+   "y": 5.9,
+   "falta": false
+  },
+  {
+   "pais": "Israel",
+   "pib": 38341,
+   "y": 7.2,
+   "falta": false
+  },
+  {
+   "pais": "Italia",
+   "pib": 38992,
+   "y": 6.0,
+   "falta": false
+  },
+  {
+   "pais": "Reino Unido",
+   "pib": 41627,
+   "y": 6.8,
+   "falta": false
+  },
+  {
+   "pais": "Francia",
+   "pib": 42026,
+   "y": 6.5,
+   "falta": false
+  },
+  {
+   "pais": "Nueva Zelanda",
+   "pib": 42404,
+   "y": 7.3,
+   "falta": false
+  },
+  {
+   "pais": "Canadá",
+   "pib": 45857,
+   "y": 7.4,
+   "falta": false
+  },
+  {
+   "pais": "Finlandia",
+   "pib": 47261,
+   "y": 7.6,
+   "falta": false
+  },
+  {
+   "pais": "Bélgica",
+   "pib": 48210,
+   "y": 6.9,
+   "falta": false
+  },
+  {
+   "pais": "Australia",
+   "pib": 48698,
+   "y": 7.3,
+   "falta": false
+  },
+  {
+   "pais": "Suecia",
+   "pib": 50683,
+   "y": 7.3,
+   "falta": false
+  },
+  {
+   "pais": "Alemania",
+   "pib": 50922,
+   "y": 7.0,
+   "falta": false
+  },
+  {
+   "pais": "Austria",
+   "pib": 51936,
+   "y": 7.1,
+   "falta": false
+  },
+  {
+   "pais": "Islandia",
+   "pib": 52280,
+   "y": 7.5,
+   "falta": false
+  },
+  {
+   "pais": "Países Bajos",
+   "pib": 54210,
+   "y": 7.4,
+   "falta": false
+  },
+  {
+   "pais": "Dinamarca",
+   "pib": 55938,
+   "y": 7.6,
+   "falta": false
+  },
+  {
+   "pais": "Estados Unidos",
+   "pib": 60236,
+   "y": 6.9,
+   "falta": false
+  },
+  {
+   "pais": "Noruega",
+   "pib": 63586,
+   "y": 7.6,
+   "falta": true
+  },
+  {
+   "pais": "Suiza",
+   "pib": 68393,
+   "y": 7.5,
+   "falta": true
+  },
+  {
+   "pais": "Irlanda",
+   "pib": 89689,
+   "y": 7.0,
+   "falta": true
+  },
+  {
+   "pais": "Luxemburgo",
+   "pib": 110261,
+   "y": 6.9,
+   "falta": true
+  }
+ ]
+}

@@ -94,18 +94,37 @@
     "practica": "Tu práctica",
     "preguntas": "Sigue aprendiendo con tu LLM",
     "preguntasTexto": "Copia una pregunta y házsela al modelo que uses.",
-    "consejos": "Lo que haría un ingeniero de IA experto",
-    "consejosTexto": "Ahora que sabes cómo funciona, esto es lo que un ingeniero de IA hace con cada idea.",
+    "expertos": {
+      "ai": {
+        "titulo": "Lo que haría un ingeniero de IA experto",
+        "texto": "Ahora que sabes cómo funciona, esto es lo que un ingeniero de IA hace con cada idea."
+      },
+      "ml": {
+        "titulo": "Lo que haría un ML engineer experto",
+        "texto": "Ahora que tienes el mapa, esto es lo que un ML engineer hace con cada idea."
+      },
+      "ds": {
+        "titulo": "Lo que haría un data scientist experto",
+        "texto": "Ahora que sabes cómo funciona, esto es lo que un data scientist hace con cada idea."
+      }
+    },
     "volverIdea": "Idea {n} · {titulo}",
     "fuentesDe": "Fuentes:",
     "fuentes": "Fuentes",
     "fuentesTexto": "Los libros y videos que respaldan esta lección, y las mediciones que hicimos con un modelo real.",
+    "fuentesTextoLibros": "Los libros, cursos y documentación que respaldan esta lección.",
+    "citaOriginal": "Cita textual",
     "tiposFuente": {
       "libro": "Libro",
       "video": "Video",
-      "medicion": "Medición propia"
+      "medicion": "Medición propia",
+      "web": "Curso o documentación"
     },
-    "revisada": "Revisada el {fecha} · Con fuentes al final"
+    "revisada": "Revisada el {fecha} · Con fuentes al final",
+    "comprueba": "Comprueba",
+    "elige": "Elige una opción.",
+    "correcto": "Correcto.",
+    "incorrecto": "No."
   },
   "puentes": {
     "titulo": "Conecta con otras especialidades",
@@ -297,6 +316,206 @@
       "reiniciar": "Empezar de nuevo",
       "finPrimera": "Eligiendo siempre la más probable salió «Ya hemos cancelado la recurrencia». Suena bien, pero nadie canceló nada.",
       "finOtra": "Hasta aquí medimos este camino. Prueba eligiendo siempre la primera y mira qué escribe el bot."
+    },
+    "pasos": {
+      "de": "Paso {n} de {total}",
+      "anterior": "Atrás",
+      "siguiente": "Siguiente",
+      "otraVez": "Ver de nuevo",
+      "pausar": "Pausar",
+      "seguir": "Seguir"
+    },
+    "recta": {
+      "titulo": "Un modelo, pieza por pieza",
+      "elige": "Elige un concepto",
+      "grafico": "Satisfacción con la vida según el PIB per cápita de 27 países",
+      "ejeX": "PIB per cápita (miles de USD)",
+      "ejeY": "Satisfacción con la vida",
+      "toca": "Toca otro punto para cambiar de país.",
+      "altura": "Altura (θ0)",
+      "pendiente": "Pendiente (θ1)",
+      "entrenar": "Entrenar",
+      "paisNuevo": "PIB per cápita del país nuevo",
+      "sigue": "Sigue: {nombre} →",
+      "conceptos": {
+        "instancia": {
+          "nombre": "Instancia",
+          "que": "Un ejemplo de los datos. Cada punto es una.",
+          "aqui": "**Aquí:** un país. Este punto es **{pais}**."
+        },
+        "feature": {
+          "nombre": "Feature",
+          "que": "Lo que sabes de cada instancia. Es la entrada del modelo.",
+          "aqui": "**Aquí:** el PIB per cápita, en el eje horizontal. El de {pais} es **{pib} USD**."
+        },
+        "target": {
+          "nombre": "Target",
+          "que": "Lo que quieres predecir. También se llama etiqueta.",
+          "aqui": "**Aquí:** la satisfacción con la vida, en el eje vertical. La de {pais} es **{y}**."
+        },
+        "modelo": {
+          "nombre": "Modelo",
+          "que": "Lo que convierte una feature en una predicción.",
+          "aqui": "**Aquí:** una recta. Recién creada no sabe nada: está plana y predice lo mismo para todos."
+        },
+        "parametros": {
+          "nombre": "Parámetros",
+          "que": "Los números que definen al modelo. Aprender es ajustarlos.",
+          "aqui": "**Aquí:** dos, la altura y la pendiente de la recta. Muévelos: θ0 = **{a}** y θ1 = **{b} × 10⁻⁵**."
+        },
+        "error": {
+          "nombre": "Función de costo",
+          "que": "Un número que mide cuánto se equivoca el modelo. También se llama loss.",
+          "aqui": "**Aquí:** cada línea roja es el error en un país. Juntas dan **{error}**. Con una recta, el mínimo posible es {minimo}."
+        },
+        "entrenar": {
+          "nombre": "Entrenar",
+          "que": "Buscar los parámetros que dejan el costo en el mínimo. Lo hace un algoritmo, no tú.",
+          "aqui": "**Aquí:** aprieta el botón. Costo: **{error}**. Parámetros: θ0 = {a} y θ1 = {b} × 10⁻⁵."
+        },
+        "inferencia": {
+          "nombre": "Inferencia",
+          "que": "Usar el modelo ya entrenado en un caso que nunca vio.",
+          "aqui": "**Aquí:** Puerto Rico no está en los datos. Para un PIB de {nuevo} USD, el modelo predice **{pred}**."
+        }
+      },
+      "nota": "Datos reales: índice Better Life de la OCDE y PIB per cápita del Banco Mundial, como los publica Géron (2025). El costo es el promedio de los errores al cuadrado."
+    },
+    "tareas": {
+      "titulo": "Cuatro problemas, cuatro dibujos",
+      "entrega": "Entrega:",
+      "tipos": {
+        "clasificacion": {
+          "nombre": "Clasificación",
+          "pregunta": "¿A qué clase pertenece?",
+          "entrega": "una clase de una lista fija. Aquí, el punto nuevo cae del lado azul.",
+          "ejemplos": "Filtro de spam · Clasificar productos por su foto."
+        },
+        "regresion": {
+          "nombre": "Regresión",
+          "pregunta": "¿Cuánto?",
+          "entrega": "un número. Aquí, sube del dato nuevo a la recta y lee el valor.",
+          "ejemplos": "El precio de una casa · Los ingresos del próximo año."
+        },
+        "clustering": {
+          "nombre": "Clustering",
+          "pregunta": "¿Qué grupos hay?",
+          "entrega": "grupos de casos parecidos. Nadie le dijo cuáles eran.",
+          "ejemplos": "Segmentar clientes · Descubrir las estaciones en datos del clima."
+        },
+        "anomalias": {
+          "nombre": "Detección de anomalías",
+          "pregunta": "¿Qué se sale de lo normal?",
+          "entrega": "una alerta. Aprende cómo se ve lo normal y marca lo que queda lejos.",
+          "ejemplos": "Fraude con tarjetas · Defectos de fabricación."
+        }
+      },
+      "nota": "Dibujos esquemáticos. Tareas y casos de Géron (2025), pp. 8 a 13, y de Google (2026)."
+    },
+    "supervision": {
+      "titulo": "Cinco formas de aprender",
+      "elige": "Elige un tipo de aprendizaje",
+      "recibe": "Qué recibe",
+      "ejemplo": "Caso real",
+      "personaA": "Persona A",
+      "personaB": "Persona B",
+      "frase": {
+        "antes": "Machine learning es programar computadores para que aprendan de los",
+        "palabra": "datos",
+        "despues": "."
+      },
+      "tipos": {
+        "supervisado": {
+          "nombre": "Supervisado",
+          "recibe": "Ejemplos con la respuesta correcta (la etiqueta).",
+          "ejemplo": "El filtro de spam: aprende de correos que los usuarios ya marcaron.",
+          "cuadros": [
+            "**Recibe ejemplos con su respuesta:** cada foto viene con su etiqueta, gato o perro.",
+            "**Entrena:** aprende qué distingue a uno del otro.",
+            "**Llega una foto nueva**, sin etiqueta.",
+            "**Responde solo.** Es supervisado porque aprendió con las respuestas a la vista."
+          ]
+        },
+        "noSupervisado": {
+          "nombre": "No supervisado",
+          "recibe": "Ejemplos sin ninguna respuesta.",
+          "ejemplo": "Segmentar a los visitantes de un blog o a los clientes de una tienda.",
+          "cuadros": [
+            "**Recibe datos sin respuesta.** Nadie le dice qué buscar.",
+            "**Encuentra la estructura solo:** aquí, 3 grupos de puntos parecidos."
+          ]
+        },
+        "semi": {
+          "nombre": "Semi-supervisado",
+          "recibe": "Muchos ejemplos sin respuesta y unos pocos con respuesta.",
+          "ejemplo": "Google Photos: agrupa las caras solo, y tú nombras a cada persona una vez.",
+          "cuadros": [
+            "**Recibe muchas fotos sin nombre.**",
+            "**Agrupa las caras parecidas.** Todavía no sabe quién es quién.",
+            "**Tú nombras una foto de cada persona.**",
+            "**El modelo nombra todas las demás.**"
+          ]
+        },
+        "auto": {
+          "nombre": "Auto-supervisado",
+          "recibe": "Datos sin etiquetar. El modelo fabrica las respuestas: tapa una parte y la predice.",
+          "ejemplo": "Los LLM se entrenan así, con un corpus enorme de texto.",
+          "cuadros": [
+            "**Recibe texto sin etiquetas.**",
+            "**Tapa una palabra y trata de predecirla.** La respuesta ya estaba en el texto.",
+            "**Compara con la original y se corrige.**"
+          ]
+        },
+        "refuerzo": {
+          "nombre": "Por refuerzo",
+          "recibe": "Recompensas o castigos por lo que hace. Nadie le dice cuál era la acción correcta.",
+          "ejemplo": "AlphaGo, que en 2017 le ganó al número uno del mundo en Go. Robots que aprenden a caminar.",
+          "cuadros": [
+            "**Observa** su entorno. Nadie le da respuestas correctas.",
+            "**Elige una acción** con su estrategia actual.",
+            "**Actúa.**",
+            "**Recibe un premio o un castigo.** Es toda la señal que tiene.",
+            "**Ajusta su estrategia**, y vuelve a empezar."
+          ]
+        }
+      },
+      "nota": "Dibujos esquemáticos. Tipos y casos de Géron (2025), pp. 10 a 17; la comparación con las pruebas antiguas es de Google (2026).",
+      "ejemplosCon": "Ejemplos de entrenamiento",
+      "dato": "Dato",
+      "respuesta": "Respuesta",
+      "modelo": "Modelo",
+      "sinEntrenar": "sin entrenar",
+      "entrenando": "aprendiendo…",
+      "entrenado": "entrenado",
+      "casoNuevo": "Foto nueva",
+      "gato": "gato",
+      "perro": "perro",
+      "ciclo": [
+        "Observar",
+        "Elegir",
+        "Actuar",
+        "Premio o castigo",
+        "Ajustar"
+      ]
+    },
+    "representativos": {
+      "titulo": "Los países que faltaban",
+      "grafico": "Satisfacción con la vida según el PIB per cápita, con 27 y con 36 países",
+      "ejeX": "PIB per cápita, en miles de dólares",
+      "leyendaBase": "Los 27 países del entrenamiento",
+      "leyendaFaltaban": "Los 9 que faltaban",
+      "leyendaZona": "La zona que cubrían los datos",
+      "paraChile": "Lo que el modelo predice para Chile",
+      "modelo27": "el modelo entrenado con 27 países",
+      "realChile": "La satisfacción real de Chile",
+      "pibChile": "PIB per cápita: {pib} USD",
+      "nota": "Datos reales de Géron (2025), figura 1-22 y p. 29. Las dos rectas se calculan aquí con sus datos.",
+      "modelo36": "el modelo entrenado con los 36 países",
+      "cuadros": [
+        "**El modelo solo conoce una zona:** 27 países de PIB per cápita entre 23.500 y 62.500 dólares.",
+        "**Llegan 9 países que faltaban.** Para Chile predice 5,3 y lo real es 6,5.",
+        "**Reentrenado con los 36, la recta se aplana.** Fallaba justo donde no tenía datos."
+      ]
     }
   },
   "video": {
@@ -316,6 +535,35 @@
       "agrega": "4 · La agrega",
       "repite": "y repite con el texto nuevo, palabra por palabra",
       "pie": "El bucle con el que escribe un LLM: un bot de soporte redacta la respuesta a Carla. Probabilidades reales de deepseek-r1:8b."
+    },
+    "encuesta": {
+      "titulo": "Literary Digest, elección de Estados Unidos, 1936",
+      "enviadas": "Encuestas enviadas",
+      "enviadasValor": "unos 10 millones",
+      "respuestas": "Respuestas",
+      "respuestasValor": "2,4 millones",
+      "prediccion": "Predicción: Landon",
+      "prediccionValor": "57 %",
+      "resultado": "Resultado: Roosevelt",
+      "resultadoValor": "62 %",
+      "pie": "Una muestra enorme, y aun así sesgada. Cifras de Géron (2025), p. 30."
+    },
+    "reglasOEjemplos": {
+      "tradicional": "Programación tradicional: tú escribes las reglas",
+      "ml": "Machine learning: tú das ejemplos y el modelo aprende",
+      "tuEscribes": "Tus reglas",
+      "tuDas": "Tus ejemplos, con su respuesta",
+      "fotoNueva": "Llega una foto nueva",
+      "reglas": [
+        "pesa menos de 5 kg → gato",
+        "pesa más de 5 kg → perro"
+      ],
+      "gato": "gato",
+      "perro": "perro",
+      "falla": "Pesa 2 kg: tu regla falla. Siempre aparece un caso que no previste.",
+      "acierta": "Nadie le escribió reglas: encontró solo lo que distingue a un perro de un gato.",
+      "pie": "Dibujo esquemático de los dos enfoques. Idea de Géron (2025), figuras 1-1 y 1-2.",
+      "fotoPie": "un chihuahua de 2 kg"
     }
   }
 }

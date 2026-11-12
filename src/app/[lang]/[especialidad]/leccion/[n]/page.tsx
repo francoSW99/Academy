@@ -9,7 +9,7 @@ import { VideoBiblioteca } from "@/componentes/VideoBiblioteca";
 import { CompletarLeccion, MarcarVista } from "@/componentes/leccion/AvanceLeccion";
 import { BotonCopiar } from "@/componentes/leccion/BotonCopiar";
 import { ListaFuentes, Respaldos } from "@/componentes/leccion/Fuentes";
-import { IdeaLeccion } from "@/componentes/leccion/IdeaLeccion";
+import { IdeaLeccion, Parrafos } from "@/componentes/leccion/IdeaLeccion";
 import { IndiceLateral, TemarioMovil, type EntradaIndice } from "@/componentes/leccion/IndiceLeccion";
 import { Puentes } from "@/componentes/leccion/Puentes";
 import { esIdioma, idiomas, rellenar, textos } from "@/lib/idiomas";
@@ -52,7 +52,7 @@ export default async function PaginaLeccion({ params }: Props) {
   // El índice de la lección: sus ideas, en orden, y el cierre.
   const indice: EntradaIndice[] = [
     ...c.ideas.map((idea, k) => ({ id: `idea-${k + 1}`, numero: k + 1, titulo: idea.titulo })),
-    { id: "consejos", titulo: t.consejos },
+    { id: "consejos", titulo: t.expertos[e.id].titulo },
     { id: "practica", titulo: t.practica },
     ...(puentesDe(ref).length > 0 ? [{ id: "conexiones", titulo: textos(lang).puentes.titulo }] : []),
   ];
@@ -108,9 +108,9 @@ export default async function PaginaLeccion({ params }: Props) {
             <section id="consejos" aria-labelledby="consejos-titulo" className="flex flex-col gap-6 border-t border-borde pt-12">
               <div className="flex flex-col gap-2">
                 <h2 id="consejos-titulo" className="text-[clamp(26px,3vw,36px)] leading-tight font-semibold tracking-[-0.022em] text-balance">
-                  {t.consejos}
+                  {t.expertos[e.id].titulo}
                 </h2>
-                <p className="max-w-[68ch] text-[17.5px] leading-relaxed text-tinta-2">{t.consejosTexto}</p>
+                <p className="max-w-[68ch] text-[17.5px] leading-relaxed text-tinta-2">{t.expertos[e.id].texto}</p>
               </div>
               <ol className="glass-callout flex flex-col" data-tono="tip">
                 {c.consejos.map((consejo, k) => (
@@ -119,6 +119,7 @@ export default async function PaginaLeccion({ params }: Props) {
                     <div className="flex flex-col gap-1.5">
                       <h3 className="text-[clamp(18px,2vw,20px)] leading-snug font-medium tracking-[-0.01em]">{consejo.titulo}</h3>
                       <p className="max-w-[68ch] text-[16.5px] leading-relaxed text-pretty text-tinta-2">{consejo.texto}</p>
+                      {consejo.puntos && <Parrafos texto={[{ lista: consejo.puntos }]} lang={lang} />}
                       <Respaldos respaldos={consejo.fuentes} fuentes={c.fuentes} lang={lang} />
                       {c.ideas[k] && (
                         <a href={`#idea-${k + 1}`} className="inline-flex min-h-9 items-center gap-1.5 self-start text-[13.5px] text-tenue transition-colors duration-200 hover:text-tinta">
@@ -137,6 +138,7 @@ export default async function PaginaLeccion({ params }: Props) {
                 {t.practica}
               </h2>
               <p className="max-w-[68ch] text-[17.5px] leading-relaxed text-pretty text-tinta-2">{c.practica}</p>
+              {c.practicaPuntos && <Parrafos texto={[{ lista: c.practicaPuntos }]} lang={lang} />}
               <CompletarLeccion lang={lang} refLeccion={ref} />
             </section>
 
