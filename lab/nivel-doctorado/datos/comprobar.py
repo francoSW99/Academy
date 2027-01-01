@@ -201,7 +201,7 @@ DADOS = {
     "plan/FigMemoria.tsx": "5.120 2.048",
     "plan/FigPotencia.tsx": "0,0000002 1.000 2.000 10.000 20.000 30.000",
     "plan/Plan.tsx": "7,5",
-    "plan/textos.ts": "0,23 0,55 1.000 2.698 7,5 14,7",
+    "plan/textos.ts": "7.693 0,23 0,55 1.000 2.698 7,5 14,7",
 }
 ESCRITO = re.compile(r"(?<![\w.,#])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+)(?![\w.]*\d)")
 frases = 0
@@ -315,7 +315,7 @@ def vecino(antes, z, P=5000, K=100):
 cumple("elegir columnas antes de validar", abs(np.mean([vecino(True, azar) for _ in range(20)]) - L["cvMal"]) < 3 and abs(np.mean([vecino(False, azar) for _ in range(20)]) - L["cvBien"]) < 12)
 
 # Los archivos que se escriben solos tienen que estar al día con su programa.
-for programa_, hechos in (("cobertura.py", ("cobertura.json", "cobertura.md")), ("lecciones.py", ("lecciones.json", "lecciones.md"))):
+for programa_, hechos in (("cobertura.py", ("cobertura.json", "cobertura.md")), ("cobertura_ai.py", ("cobertura-ai.json", "cobertura-ai.md")), ("cobertura_ds.py", ("cobertura-ds.json", "cobertura-ds.md")), ("lecciones.py", ("lecciones.json", "lecciones.md"))):
     antes = [(f, f.read_text()) for f in (AQUI / hechos[0], RAIZ / "../../docs/nivel-doctorado" / hechos[1])]
     subprocess.run([sys.executable, str(AQUI / programa_)], check=True, capture_output=True)
     for f, texto in antes:

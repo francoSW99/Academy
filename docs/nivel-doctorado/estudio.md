@@ -4,8 +4,10 @@
 
 | Qué | Dónde |
 |---|---|
-| El plan con sus figuras, y una lección de muestra completa | `lab/nivel-doctorado/` |
-| Los 153 temas del oficio, uno por uno | [`cobertura.md`](cobertura.md) |
+| El plan con sus figuras, una lección de muestra completa y la muestra del Inicio y la página del curso | `lab/nivel-doctorado/` |
+| Los 153 temas de ML, uno por uno | [`cobertura.md`](cobertura.md) |
+| Lo mismo para AI Engineering (79) y Data Science (56) | [`cobertura-ai.md`](cobertura-ai.md) y [`cobertura-ds.md`](cobertura-ds.md) |
+| El plan de cada una de las 15 lecciones publicadas | [`lecciones.md`](lecciones.md) |
 | El porqué, las reglas para escribir, el orden y las fuentes | Este documento |
 
 ## En corto
@@ -15,6 +17,7 @@
 - **Hoy no alcanza para trabajar como ML engineer.** De 153 temas del oficio, 9 se pueden estudiar completos: hay 14 de 121 lecciones de ML publicadas.
 - **Terminar el temario actual tampoco basta.** Cubre 84 temas, deja 49 a medias y 20 sin lección.
 - **Con el plan, los 153 quedan con lección.** Suma 30 lecciones y 5 repasos, amplía 8 y pasa 9 optativas a esenciales.
+- **Los otros dos cursos** cubren casi todo el trabajo diario. Les faltan partes de la entrevista y del doctorado: 10 lecciones en AI Engineering y 9 en Data Science.
 - **Nadie puede asegurar un contrato.** Lo que sí se puede asegurar está en la sección 5.
 
 ## 1. Lo que hay hoy, medido
@@ -30,7 +33,7 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 | Código | 1 bloque en 15 lecciones, en «Las herramientas» | Etiquetas `<pre>` |
 | Práctica | Solo opción múltiple | Lectura y `src/ruta/tipos.ts` |
 | Letra de los gráficos | En 13 de 14 lecciones de ML hay letras de menos de 10 px | Tamaño real en un celular de 390 px |
-| Animación | De 165 cambios de paso en ML, 73 saltan, 62 se mueven y 30 solo cambian texto | Se tocó cada paso y se compararon los cuadros del medio |
+| Animación | De 165 cambios de paso en ML, 66 saltan, 39 se mueven y en 60 el dibujo queda quieto | Se tocó cada paso y se compararon los cuadros del medio |
 | Título y tiempo | Las 15 se titulan «Academy»; las 14 de ML dicen «1 min de lectura» | `src/app/[lang]/layout.tsx` y `src/ruta/lectura.ts` |
 | Largo | De 12 a 17 pantallas en PC y de 18 a 28 en celular | Alto de cada página |
 | Inicio | Promete «visual» y no tiene figuras | Captura y HTML |
@@ -66,6 +69,8 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 
 **El mismo molde en los tres cursos:** una pregunta de ingeniería, la fórmula que la responde y la medición encima. El plan trae un ejemplo de AI Engineering (memoria de un LLM al servirlo) y uno de Data Science (tamaño de un experimento A/B).
 
+**Lección por lección:** [`lecciones.md`](lecciones.md) dice qué se corrige, cómo se mueve, qué demuestra, qué paper rehace y qué falla trae cada una de las 15.
+
 ### Cómo pasa a la app
 
 1. **Tipos:** `Trozo` (`src/ruta/tipos.ts`) suma `formula`, `formal`, `codigo`, `problema` y `capa`. Lo que ya existe sigue funcionando.
@@ -89,6 +94,8 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 | Portafolio | Tus proyectos, su código y sus métricas en una página | Se arma con lo que guardas |
 
 Hay evidencia a favor de espaciar el repaso. No la hay de que estos plazos exactos sean los mejores: son un punto de partida.
+
+**La muestra** está en la tercera vista de `lab/nivel-doctorado/`, «La app nueva»: el Inicio con su figura, tu día, un buscador que funciona con los 288 temas y el mapa. El título del Inicio es una propuesta.
 
 ## 4. El nivel de doctorado
 
@@ -135,6 +142,18 @@ La referencia es el doctorado en ML de Carnegie Mellon: su núcleo (10-715 y 36-
 | Inferencia probabilística | 4 | Doctorado |
 
 El curso de ML pasa de 121 a 156 lecciones, contando los repasos. La salida de Industria pasa de 85 a 105 esenciales.
+
+### Los otros dos cursos
+
+Medidos con las mismas reglas que ML. AI Engineering se juzgó además por las fichas aprobadas de cada lección.
+
+| Curso | Temas | Cubiertos | A medias | Faltan | Lecciones nuevas | Lecciones, hoy → plan |
+|---|---|---|---|---|---|---|
+| AI Engineering | 79 | 49 | 26 | 4 | 10 (7 de trabajo, 3 de doctorado) | 126 → 140 |
+| Data Science | 56 | 37 | 12 | 7 | 9 (7 de trabajo, 2 de doctorado) | 65 → 77 |
+
+- **AI Engineering:** faltan casos de diseño resueltos, estadística de los evals, TypeScript, plataformas de nube y código en vivo.
+- **Data Science:** faltan A/B que engañan, causalidad moderna, supervivencia, el caso de producto y teoría estadística.
 
 ### Lo que se puede asegurar, y lo que no
 
@@ -197,7 +216,7 @@ El resto de la auditoría son detalles de etiquetas, unidades y pies de figura. 
 |---|---|---|---|
 | ¿Escribes código? | Sí, en un taller aparte | En la entrevista se escribe. Las lecciones siguen igual: predecir, correr y auditar | «Sin código a mano», en la misión y en la sección 4 de la guía de lecciones, y la frase del Inicio. Seguirían valiendo para las lecciones, no para el taller |
 | ¿Con qué profundidad abre una lección? | Ingeniería | Las demostraciones y los papers quedan a un toque | Ninguna |
-| ¿Se suman las 30 lecciones? | Sí, primero las 17 del trabajo | Sin ellas quedan temas de entrevista sin cubrir | Crece el temario aprobado. No se quita nada |
+| ¿Se suman las 30 lecciones de ML? | Sí, primero las 17 del trabajo | Sin ellas quedan temas de entrevista sin cubrir | Crece el temario aprobado. No se quita nada. Las 19 de los otros dos cursos siguen la misma regla |
 | ¿Se parte por los errores? | Sí, ahora | Son pocos y enseñan algo falso | Ninguna |
 
 La del código retoma la decisión 7 de `docs/roadmap/ml-dl/feedback.md`: pseudocódigo ahora, y a mano «más adelante».
@@ -215,6 +234,7 @@ La del código retoma la decisión 7 de `docs/roadmap/ml-dl/feedback.md`: pseudo
 
 - **Las páginas de empleos y de programas** se leyeron en el buscador, no en el original. Hay que abrirlas antes de citarlas en una lección.
 - **La cobertura juzga títulos y notas**, no lecciones que todavía no existen.
+- **Las rondas de AI engineer y de data scientist** salen de guías de terceros, no de las empresas.
 - **La ronda con asistente de IA** se apoya solo en lo que publica Meta. Otras empresas pueden no tenerla.
 - **La fluidez no se midió en un celular de verdad.** El equipo de prueba no tiene tarjeta gráfica.
 - **Nadie más revisó las demostraciones.** Conviene que las lea alguien del área antes de publicarlas.
@@ -222,7 +242,7 @@ La del código retoma la decisión 7 de `docs/roadmap/ml-dl/feedback.md`: pseudo
 
 ## 11. Fuentes
 
-Las del oficio están al final de [`cobertura.md`](cobertura.md). Las de la lección de muestra, dentro de ella.
+Las de cada oficio están al final de [`cobertura.md`](cobertura.md), [`cobertura-ai.md`](cobertura-ai.md) y [`cobertura-ds.md`](cobertura-ds.md). Las de la lección de muestra, dentro de ella.
 
 ### Cómo se aprende
 

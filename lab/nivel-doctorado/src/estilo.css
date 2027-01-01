@@ -544,3 +544,31 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .barritas > li { display: grid; gap: 5px; font-size: 15px; line-height: 1.35; }
 .barrita { display: flex; align-items: center; gap: 9px; }
 .barrita i { height: 16px; border-radius: 0 4px 4px 0; } .barrita b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* La app nueva: Inicio, cursos y buscador. */
+@media (max-width: 760px) { .solo-ancho { display: none; } }
+.inicio { display: grid; gap: 28px 40px; align-items: center; }
+.inicio > * { min-width: 0; }
+@media (min-width: 1160px) { .inicio { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); } }
+.inicio h1 em { color: var(--marca-grande); font-style: normal; }
+.inicio-figura { padding: 16px; } .inicio-figura > .segmentado { margin-bottom: 14px; }
+.inicio-dice { margin-top: 10px; color: var(--tinta-2); font-size: 16px; }
+.inicio-dice b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tres-cursos { display: grid; gap: 14px; margin-top: 24px; }
+@media (min-width: 860px) { .tres-cursos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tres-cursos > a { display: flex; flex-direction: column; padding: 20px; text-decoration: none; transition: background-color .25s, border-color .25s; }
+@media (hover: hover) { .tres-cursos > a:hover { background: var(--glass-card-hover); border-color: var(--borde-fuerte); } }
+.tres-cursos .para { display: flex; align-items: center; gap: 8px; color: var(--tenue); font-size: 14.5px; }
+.tres-cursos .para i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.tres-cursos h3 { margin-top: 10px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.tres-cursos p { margin: 8px 0 20px; color: var(--tinta-2); font-size: 16px; line-height: 1.5; }
+.tres-cursos .riel { height: 6px; margin-top: auto; overflow: hidden; border-radius: 9px; background: var(--riel-perilla); }
+.tres-cursos .riel i { display: block; height: 100%; width: calc(100% * var(--v)); border-radius: 9px; background: var(--c); }
+.tres-cursos .hay { margin-top: 9px; color: var(--tenue); font-size: 14.5px; }
+.buscador { margin-top: 22px; }
+.buscador label { display: block; margin-bottom: 8px; font-size: 15.5px; font-weight: 500; }
+.buscador input { width: 100%; min-height: 52px; padding: 0 20px; border: 1px solid var(--borde-fuerte); border-radius: 9999px; background: var(--glass-pill-bg); font-size: 17px; }
+.buscador input::placeholder { color: var(--tenue); opacity: 1; }
+.buscador-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.buscador-total { margin: 16px 0 6px; color: var(--tenue); font-size: 15px; }
+.buscador-curso { color: var(--tenue); font-size: 14.5px; }

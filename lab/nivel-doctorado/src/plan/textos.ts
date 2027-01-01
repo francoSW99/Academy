@@ -37,6 +37,21 @@ export const RONDAS: { ronda: string; piden: string; hoy: string; plan: string }
   { ronda: "Conductual y charla técnica", piden: "Contar decisiones tuyas y defender un proyecto", hoy: "1 lección", plan: "Historias sacadas de tu proyecto y una defensa con rúbrica" },
 ];
 
+type Ronda = { ronda: string; piden: string; hoy: string; plan: string };
+/** Las rondas que describen las guías de AI engineer y de data scientist. Son de terceros: orientan, no son la regla de una empresa. */
+export const RONDAS_AI: Ronda[] = [
+  { ronda: "Código práctico", piden: "Programar una función o una app chica, a veces sin IA", hoy: "Pseudocódigo", plan: "Repaso con enlace al taller de ML, y la ronda con asistente" },
+  { ronda: "Diseño con IA generativa", piden: "Un asistente con RAG o un agente, con su costo, demora y fallas", hoy: "El método y 3 simulacros", plan: "Casos de diseño I y II, resueltos" },
+  { ronda: "Evals", piden: "Cómo sabes que funciona y que no empeoró", hoy: "3 lecciones, sin estadística", plan: "Cuántos casos necesita tu eval, y aprender del uso real" },
+  { ronda: "Conversación con un cliente", piden: "Sacar requisitos y decir que no a tiempo", hoy: "1 lección optativa", plan: "Pasa a esencial" },
+];
+export const RONDAS_DS: Ronda[] = [
+  { ronda: "SQL en vivo", piden: "Ventanas, CTE y cohortes contra el reloj", hoy: "2 lecciones, sin reloj", plan: "SQL en vivo" },
+  { ronda: "Caso de producto", piden: "Una métrica cayó: por qué, y qué harías", hoy: "De paso, en la lección de entrevistas", plan: "El caso de producto" },
+  { ronda: "Estadística y experimentos", piden: "Diseñar un A/B y notar cuándo engaña", hoy: "Diseño, potencia y p-valor", plan: "Cuando un A/B engaña, y más señal con los mismos usuarios" },
+  { ronda: "Causa sin experimento", piden: "Medir un efecto cuando no se puede sortear", hoy: "Diferencias en diferencias, variables instrumentales y discontinuidad", plan: "Propensión, doble robustez y control sintético" },
+];
+
 /** El núcleo y el menú del doctorado en ML de Carnegie Mellon, contra el temario. */
 export const DOCTORADO: { curso: string; exige: string; hoy: string; plan: string }[] = [
   { curso: "10-715 · Introducción avanzada a ML", exige: "Kernels, boosting, VC, aprendizaje en línea", hoy: "Kernels y boosting", plan: "Riesgo y PAC; VC y Rademacher; exploración" },
@@ -60,7 +75,7 @@ export const FASES: { t: string; que: string; listo: string }[] = [
 export const DECISIONES: { t: string; r: string; porque: string }[] = [
   { t: "¿Escribes código?", r: "sí, en un taller aparte", porque: "Las lecciones siguen igual: predices, corres y auditas. El taller es para la entrevista, donde te piden escribir. Cambia tu regla «sin código a mano», solo ahí. Es lo que dejaste para «más adelante» en la decisión 7." },
   { t: "¿Con qué profundidad abre una lección?", r: "en Ingeniería", porque: "Ves ideas, figuras, código y un problema. Las demostraciones y los papers quedan a un toque. La muestra abre en Doctorado para que lo veas todo." },
-  { t: "¿Sumo las 30 lecciones?", r: "sí, primero las 17 del trabajo", porque: "Las 12 de doctorado vienen después, cuando lo que se pide para entrar ya esté publicado. La de AWS queda al final, como decidiste: GCP primero." },
+  { t: "¿Sumo las 30 lecciones de ML?", r: "sí, primero las 17 del trabajo", porque: "Las 12 de doctorado vienen después, cuando lo que se pide para entrar ya esté publicado. La de AWS queda al final, como decidiste: GCP primero. En los otros dos cursos la regla es la misma." },
   { t: "¿Parto por los errores?", r: "sí, ahora", porque: "Son pocos y enseñan algo falso. El resto de las correcciones se hace cuando a cada lección le toque subir de nivel." },
 ];
 
@@ -75,6 +90,11 @@ export const EVIDENCIA: { dice: string; cambia: string; fuente: string; url: str
 ];
 
 export const EMPLEO: { dice: string; fuente: string; url: string }[] = [
+  { dice: "Qué pide el examen de IA generativa de AWS, con el peso de cada parte", fuente: "AWS, AIP-C01", url: "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html" },
+  { dice: "Qué pide el de apps y agentes de Microsoft", fuente: "Microsoft, AI-103", url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103" },
+  { dice: "Cómo se entrevista a un AI engineer", fuente: "University of Pennsylvania, 25-06-2026", url: "https://careerservices.upenn.edu/blog/2026/06/25/45-ai-engineer-interview-questions-answers-2026-guide/" },
+  { dice: "Qué nombran 7.693 avisos de data scientist", fuente: "InterviewStack, junio de 2026", url: "https://interviewstack.io/blog/data-scientist-skills-companies-want-2026" },
+  { dice: "Cómo se entrevista a un data scientist en Google", fuente: "Exponent, guía de terceros", url: "https://www.tryexponent.com/guides/google-data-scientist-interview" },
   { dice: "Qué nombran 648 avisos de ML engineer, y los años que piden", fuente: "Jobpedia, 90 días hasta el 25-12-2026", url: "https://jobpedia.ai/roles/machine-learning-engineer" },
   { dice: "El 6\u00a0% de 2.698 avisos de IA y ML en Estados Unidos es de entrada", fuente: "SimpleApply, 30 días hasta el 15-10-2026", url: "https://simpleapply.ai/blog/ai-ml-engineer-job-market-2026" },
   { dice: "En todos los oficios de Estados Unidos, los avisos de entrada bajaron 7,5\u00a0% en un año y los de nivel alto subieron 14,7\u00a0%", fuente: "Indeed Hiring Lab, 23-07-2026", url: "https://www.hiringlab.org/2026/07/23/the-labor-market-is-tilting-toward-seniority/" },

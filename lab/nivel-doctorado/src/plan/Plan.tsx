@@ -10,6 +10,7 @@ import { FigPotencia } from "./FigPotencia";
 import { FigSalta } from "./FigSalta";
 import { Lecciones } from "./Lecciones";
 import { Avisos, Mapa } from "./Mapa";
+import { OtrosCursos } from "./OtrosCursos";
 import { TuDia } from "./TuDia";
 import { APP, CAMBIOS, DECISIONES, DOCTORADO, EMPLEO, EVIDENCIA, FASES, RONDAS } from "./textos";
 
@@ -23,6 +24,7 @@ export const SECCIONES_PLAN = [
   { id: "trabajo", t: "¿Con esto te contratan en 2027?" },
   { id: "entrevista", t: "La entrevista, ronda por ronda" },
   { id: "suma", t: "Lo que se suma al curso" },
+  { id: "otros-cursos", t: "Los otros dos cursos, medidos igual" },
   { id: "orden", t: "En qué orden" },
   { id: "decisiones", t: "Lo que decides tú" },
   { id: "respaldo", t: "Respaldo y límites" },
@@ -101,6 +103,7 @@ export function Plan({ r }: { r: Resumen }) {
         </Seccion>
 
         <Seccion id="la-app" titulo="La app que rodea a la lección" clave="Hoy la app te da una lista. Lo nuevo te dice qué hacer hoy, qué repasar y qué ya dominas.">
+          <p className="texto"><a href="#app">Abre la muestra de la app nueva</a>: el Inicio, la página del curso y un buscador que funciona.</p>
           <TuDia />
           <div className="apila tabla-caja ancha">
             <table>
@@ -177,6 +180,10 @@ export function Plan({ r }: { r: Resumen }) {
               <tbody>{DOCTORADO.map((f) => <tr key={f.curso}><td><b>{f.curso}</b></td><td data-t="Exige">{f.exige}</td><td data-t="Hoy">{f.hoy}</td><td data-t="Con el plan">{f.plan}</td></tr>)}</tbody>
             </table>
           </div>
+        </Seccion>
+
+        <Seccion id="otros-cursos" titulo="Los otros dos cursos, medidos igual" clave="Los dos temarios cubren casi todo el trabajo diario. Lo que les falta se nota en la entrevista y en el nivel de doctorado.">
+          <OtrosCursos />
         </Seccion>
 
         <Seccion id="orden" titulo="En qué orden" clave="Primero lo que hoy enseña mal, después las bases, y desde ahí lo que te acerca al trabajo.">

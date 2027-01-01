@@ -50,7 +50,7 @@ const corre = async (lista) => {
   }));
 };
 
-// ── Pantallas: de un celular chico a un monitor grande, las dos vistas y los dos temas ────────────────────────
+// ── Pantallas: de un celular chico a un monitor grande, las tres vistas y los dos temas ────────────────────────
 const mide = () => {
   const ancho = innerWidth;
   const clase = (e) => `${e.tagName}.${String(e.className.baseVal ?? e.className).slice(0, 30)}`;
@@ -78,7 +78,7 @@ const mide = () => {
   return { seSalen: salen.slice(0, 4), seCortan: cortan.slice(0, 4), letrasChicas: chicas.slice(0, 4), rotulosFuera: fuera.slice(0, 4), deLado: document.documentElement.scrollWidth - ancho };
 };
 const limpio = { seSalen: [], seCortan: [], letrasChicas: [], rotulosFuera: [], deLado: 0 };
-const pantallas = [320, 360, 390, 700, 1024, 1360, 1920].flatMap((ancho, i) => ["plan", "leccion"].map((vista, j) => {
+const pantallas = [320, 360, 390, 700, 1024, 1360, 1920].flatMap((ancho, i) => ["plan", "leccion", "app"].map((vista, j) => {
   const colorScheme = (i + j) % 2 ? "light" : "dark";
   return prueba(`${vista} a ${ancho} px`, vista, { viewport: { width: ancho, height: 900 }, colorScheme }, async (pg) => assert.equal(JSON.stringify(await pg.evaluate(mide)), JSON.stringify(limpio)));
 }));
@@ -220,6 +220,29 @@ const piezas = [
     await pg.locator(".mapa-area").first().click();
     assert.ok((await pg.locator(".mapa-temas li").count()) > 3);
   }),
+  prueba("los otros dos cursos muestran su mapa", "otros-cursos", {}, async (pg) => {
+    for (const [curso, archivo] of [["AI Engineering", "cobertura-ai"], ["Data Science", "cobertura-ds"]]) {
+      const n = JSON.parse(readFileSync(new URL(`../datos/${archivo}.json`, import.meta.url))).numeros;
+      await toca(pg, curso);
+      await dice(pg, "#otros-cursos .mapa-total", `${n.c} de ${n.temas}`);
+      const areas = pg.locator("#otros-cursos .mapa-area");
+      for (let i = 0; i < (await areas.count()); i++) await areas.nth(i).click();
+      await pg.locator("#otros-cursos").getByRole("button", { name: "Con el plan" }).click();
+      assert.doesNotMatch(await pg.locator("#otros-cursos").innerText(), /undefined/);
+    }
+  }),
+  prueba("el Inicio nuevo cambia de datos y cuenta los pasos", "app", {}, async (pg) => {
+    const pasos = async () => parseInt(await pg.locator(".inicio-dice b").innerText());
+    const crudo = await pasos();
+    await toca(pg, "Datos estandarizados");
+    assert.ok((await pasos()) < crudo / 5, `${crudo} → ${await pasos()}`);
+  }),
+  prueba("el buscador encuentra sin tildes y avisa si no hay nada", "buscar", {}, async (pg) => {
+    await pg.locator("#busca").fill("atencion");
+    await dice(pg, "#buscar li", "Atención y Transformer");
+    await pg.locator("#busca").fill("zzz");
+    await dice(pg, ".buscador-total", "Nada con ese nombre");
+  }),
   prueba("cada lección muestra su plan y su figura", "lecciones", {}, async (pg) => {
     const { fichas, figuras } = JSON.parse(readFileSync(join(raiz, "../datos/lecciones.json"), "utf8"));
     assert.equal(await pg.locator(".elige button").count(), fichas.length);
@@ -261,7 +284,7 @@ const piezas = [
     }
     await dice(pg, "#la-app .dia-pasos", "Mañana vuelve la que fallaste.");
   }),
-  ...["plan", "leccion"].flatMap((vista) => ["dark", "light"].map((colorScheme) => prueba(`accesibilidad: ${vista}, ${colorScheme === "dark" ? "oscuro" : "claro"}`, vista, { colorScheme, viewport: { width: 390, height: 844 } }, async (pg) => {
+  ...["plan", "leccion", "app"].flatMap((vista) => ["dark", "light"].map((colorScheme) => prueba(`accesibilidad: ${vista}, ${colorScheme === "dark" ? "oscuro" : "claro"}`, vista, { colorScheme, viewport: { width: 390, height: 844 } }, async (pg) => {
     await pg.evaluate(readFileSync(join(raiz, "../node_modules/axe-core/axe.min.js"), "utf8"));
     const r = await pg.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }));
     assert.equal(r.violations.map((v) => `${v.id} ×${v.nodes.length}: ${v.nodes[0].html.slice(0, 90)}`).join(" | "), "");

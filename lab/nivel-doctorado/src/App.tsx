@@ -4,14 +4,17 @@ import logo from "../../../src/componentes/logo-academy.svg";
 import { Leccion, SECCIONES } from "./leccion/Leccion";
 import { SIMBOLOS } from "./leccion/simbolos";
 import { abrir, resumir } from "./nucleo/descenso";
+import { AppNueva, SECCIONES_APP } from "./app/AppNueva";
 import { Fichas } from "./piezas/formula";
 import { Plan, SECCIONES_PLAN } from "./plan/Plan";
 
 const d = abrir(california);
 const r = resumir(d);
 
-/** La página tiene dos vistas y los enlaces internos saben a cuál pertenecen: #figura-4 abre la lección y baja hasta ahí. */
+/** La página tiene tres vistas y los enlaces internos saben a cuál pertenecen: #figura-4 abre la lección y baja hasta ahí. */
 const esDelPlan = (h: string) => !h || h === "plan" || h === "calendario" || SECCIONES_PLAN.some((s) => s.id === h);
+
+const esDeLaApp = (h: string) => h === "app" || SECCIONES_APP.some((s) => s.id === h);
 
 function usarRuta() {
   const [h, setH] = useState(() => location.hash.slice(1));
@@ -52,9 +55,15 @@ function Indice({ secciones, titulo, abierto, alElegir }: { secciones: { id: str
   );
 }
 
+const VISTAS = {
+  plan: { boton: ["El plan", ""], titulo: "Academy, a nivel de doctorado", indice: "En este plan", secciones: SECCIONES_PLAN },
+  leccion: { boton: ["Lección", " de muestra"], titulo: "Descenso de gradiente · ML y Deep Learning · Academy", indice: "En esta lección", secciones: SECCIONES },
+  app: { boton: ["La app", " nueva"], titulo: "La app nueva · Academy", indice: "En esta muestra", secciones: SECCIONES_APP },
+};
+
 export function App() {
   const hash = usarRuta();
-  const plan = esDelPlan(hash);
+  const vista = esDelPlan(hash) ? "plan" : esDeLaApp(hash) ? "app" : "leccion";
   const [tema, setTema] = useState(() => document.documentElement.dataset.tema);
   useEffect(() => {
     const o = new MutationObserver(() => setTema(document.documentElement.dataset.tema));
@@ -62,10 +71,10 @@ export function App() {
     return () => o.disconnect();
   }, []);
   useEffect(() => {
-    document.title = plan ? "Academy, a nivel de doctorado" : "Descenso de gradiente · ML y Deep Learning · Academy";
-  }, [plan]);
+    document.title = VISTAS[vista].titulo;
+  }, [vista]);
   useEffect(() => {
-    const el = hash && hash !== "plan" && hash !== "leccion" ? document.getElementById(hash) : null;
+    const el = hash && !(hash in VISTAS) ? document.getElementById(hash) : null;
     if (!el) {
       // Sin `return`: en los navegadores nuevos scrollTo devuelve una promesa, y React la tomaría por la limpieza del efecto.
       window.scrollTo(0, 0);
@@ -113,13 +122,12 @@ export function App() {
   return (
     <div className="marco">
       <header className="hud glass-board">
-        <button ref={botonIndice} type="button" className="pill redonda hud-indice" aria-label={plan ? "Índice del plan" : "Índice de la lección"} aria-expanded={abierto} aria-controls="indice" onClick={() => setAbierto((a) => !a)}>
+        <button ref={botonIndice} type="button" className="pill redonda hud-indice" aria-label={{ plan: "Índice del plan", leccion: "Índice de la lección", app: "Índice de la app" }[vista]} aria-expanded={abierto} aria-controls="indice" onClick={() => setAbierto((a) => !a)}>
           <svg viewBox="0 0 24 24" width={19} height={19} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">{abierto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />}</svg>
         </button>
         <span className="hud-marca"><img src={logo} alt="" width={26} height={26} /><span>Academy</span></span>
         <div className="segmentado" role="group" aria-label="Qué quieres ver">
-          <button type="button" aria-pressed={plan} onClick={() => (location.hash = "plan")}>El plan</button>
-          <button type="button" aria-pressed={!plan} onClick={() => (location.hash = "leccion")}>Lección de muestra</button>
+          {Object.entries(VISTAS).map(([id, v]) => <button key={id} type="button" aria-pressed={vista === id} onClick={() => (location.hash = id)}>{v.boton[0]}{v.boton[1] && <span className="solo-ancho">{v.boton[1]}</span>}</button>)}
         </div>
         <button type="button" className="pill redonda" aria-label={tema === "claro" ? "Cambiar a oscuro" : "Cambiar a claro"} onClick={cambiaTema}>
           <svg viewBox="0 0 24 24" width={19} height={19} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">
@@ -128,8 +136,8 @@ export function App() {
         </button>
       </header>
       <main className="hoja">
-        {plan ? <Indice key="p" secciones={SECCIONES_PLAN} titulo="En este plan" abierto={abierto} alElegir={() => setAbierto(false)} /> : <Indice key="l" secciones={SECCIONES} titulo="En esta lección" abierto={abierto} alElegir={() => setAbierto(false)} />}
-        {plan ? <Plan r={r} /> : <Leccion d={d} r={r} />}
+        <Indice key={vista} secciones={VISTAS[vista].secciones} titulo={VISTAS[vista].indice} abierto={abierto} alElegir={() => setAbierto(false)} />
+        {vista === "plan" ? <Plan r={r} /> : vista === "app" ? <AppNueva r={r} /> : <Leccion d={d} r={r} />}
       </main>
       <Fichas simbolos={SIMBOLOS} />
     </div>

@@ -1,6 +1,6 @@
 # lab/nivel-doctorado
 
-Una página con dos vistas: el plan para subir Academy de nivel y una lección de muestra, «Descenso de gradiente». Es una propuesta: no cambia el sitio ni ninguna lección. El estudio completo está en `docs/nivel-doctorado/estudio.md`.
+Una página con tres vistas: el plan para subir Academy de nivel, una lección de muestra («Descenso de gradiente») y una muestra del Inicio, la página del curso y el buscador. Es una propuesta: no cambia el sitio ni ninguna lección. El estudio completo está en `docs/nivel-doctorado/estudio.md`.
 
 ```sh
 npm install                    # en la raíz: la página usa el React del sitio
@@ -17,9 +17,9 @@ Necesita Node, Python y NumPy (probado con Node 22, Python 3.13 y NumPy 2.6). La
 
 | Comando | Qué revisa | Resultado (2027-01-01) |
 |---|---|---|
-| `npm run comprobar` | Cada número de la página contra NumPy, que entrena con los 20.640 distritos. También las 48 frases con números escritos a mano, y el corrector del taller con 18 respuestas | 226 cuentas, 48 frases y 18 casos: todo coincide |
-| `npm run probar` | 7 tamaños de pantalla, de 320 a 1.920 px, en las dos vistas; cada pieza que responde; los enlaces; y accesibilidad con axe-core en los dos temas | 39 de 39 |
-| `npm run probar -- --python` | Además corre Python de verdad dentro de la página | 40 de 40 |
+| `npm run comprobar` | Cada número de la página contra NumPy, que entrena con los 20.640 distritos. También las 48 frases con números escritos a mano, y el corrector del taller con 18 respuestas | 296 cuentas, 48 frases y 18 casos: todo coincide |
+| `npm run probar` | 7 tamaños de pantalla, de 320 a 1.920 px, en las tres vistas; cada pieza que responde; los enlaces; y accesibilidad con axe-core en los dos temas | 53 de 53 |
+| `npm run probar -- --python` | Además corre Python de verdad dentro de la página | 54 de 54 |
 
 - **Un número que no coincide detiene la construcción.** También la detiene un decimal escrito a mano que nadie declaró en `datos/comprobar.py`.
 - Las pruebas de la página usan Playwright con Chromium: `npm i --no-save playwright && npx playwright install chromium`.
@@ -32,6 +32,10 @@ Necesita Node, Python y NumPy (probado con Node 22, Python 3.13 y NumPy 2.6). La
 | `datos/borde.json` | Una red entrenada 15 veces, con la curvatura de su pérdida | `python3 datos/borde.py housing.csv` (también necesita SciPy) |
 | `datos/salidas.json` | Lo que imprime el programa del laboratorio | `python3 datos/salidas.py` |
 | `datos/potencia.json` | 20.000 experimentos A/B simulados | `python3 datos/potencia.py` |
+| `datos/cobertura-ai.json` y `docs/nivel-doctorado/cobertura-ai.md` | AI Engineering medido igual: 79 temas | `python3 datos/cobertura_ai.py`, después de `cobertura.py` |
+| `datos/cobertura-ds.json` y `docs/nivel-doctorado/cobertura-ds.md` | Data Science medido igual: 56 temas | `python3 datos/cobertura_ds.py`, después de `cobertura.py` |
+| `datos/lecciones.json` y `docs/nivel-doctorado/lecciones.md` | El plan de cada una de las 15 lecciones, con su figura | `python3 datos/lecciones.py housing.csv lifesat_full.csv`; sin archivos, solo reescribe los textos |
+| `datos/movimiento.json` | Cómo cambia cada paso de las 14 lecciones de ML publicadas | `node pruebas/movimiento.mjs` (abre el sitio) |
 | `datos/cobertura.json` y `docs/nivel-doctorado/cobertura.md` | Los 153 temas contra el temario, las lecciones nuevas y el calendario | `python3 datos/cobertura.py`, después de cambiar el temario o publicar una lección |
 
 `housing.csv` está en [github.com/ageron/data](https://github.com/ageron/data/tree/main/housing).
@@ -45,6 +49,7 @@ Necesita Node, Python y NumPy (probado con Node 22, Python 3.13 y NumPy 2.6). La
 | `src/figuras/` | Las cinco figuras de la lección y las de sus demostraciones |
 | `src/leccion/` | La lección, el laboratorio, el taller y su corrector en Python |
 | `src/plan/` | El plan, sus figuras y sus textos |
+| `src/app/` | La muestra del Inicio, la página del curso y el buscador |
 
 ## Lo que salió
 
