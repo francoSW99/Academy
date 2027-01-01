@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import cobertura from "../../datos/cobertura.json";
+import lecciones from "../../datos/lecciones.json";
 import { FigPaso } from "../figuras/FigPaso";
 import type { Resumen } from "../nucleo/descenso";
 import { num } from "../nucleo/numeros";
@@ -7,6 +8,7 @@ import { Calendario } from "./Calendario";
 import { FigMemoria } from "./FigMemoria";
 import { FigPotencia } from "./FigPotencia";
 import { FigSalta } from "./FigSalta";
+import { Lecciones } from "./Lecciones";
 import { Avisos, Mapa } from "./Mapa";
 import { TuDia } from "./TuDia";
 import { APP, CAMBIOS, DECISIONES, DOCTORADO, EMPLEO, EVIDENCIA, FASES, RONDAS } from "./textos";
@@ -15,6 +17,7 @@ export const SECCIONES_PLAN = [
   { id: "antes", t: "Antes y después" },
   { id: "cambios", t: "Qué cambia en cada lección" },
   { id: "movimiento", t: "Que se mueva, no que salte" },
+  { id: "lecciones", t: "Tus 15 lecciones, una por una" },
   { id: "cursos", t: "El mismo molde en los tres cursos" },
   { id: "la-app", t: "La app que rodea a la lección" },
   { id: "trabajo", t: "¿Con esto te contratan en 2027?" },
@@ -82,9 +85,14 @@ export function Plan({ r }: { r: Resumen }) {
         <Seccion id="movimiento" titulo="Que se mueva, no que salte" clave="Cuando un gráfico cambia de golpe, tienes que adivinar qué pasó. Cuando se calcula cada cuadro del medio, lo ves.">
           <FigSalta r={r} />
           <ul className="puntos">
-            <li><b>Hoy:</b> en ML, 73 de 165 cambios de paso saltan, 62 se mueven y 30 solo cambian texto.</li>
+            <li><b>Hoy, en las 14 lecciones de ML:</b> {lecciones.movimiento.dice}</li>
             <li><b>Nuevo:</b> un solo reloj para todas las figuras. Con «reducir movimiento» activado, quedan quietas en el resultado.</li>
           </ul>
+        </Seccion>
+
+        <Seccion id="lecciones" titulo="Tus 15 lecciones, una por una" clave="Qué se corrige, cómo se va a mover, qué demuestra y la falla que va a traer. Cada número ya está calculado.">
+          <p className="texto">Cada cuadrito es un cambio de paso de esa lección, medido en tu sitio. Elige una para ver su plan y su figura nueva.</p>
+          <Lecciones />
         </Seccion>
 
         <Seccion id="cursos" titulo="El mismo molde en los tres cursos" clave="Una pregunta de ingeniería, la fórmula que la responde y la medición encima. En ML es la lección de muestra; aquí van los otros dos.">

@@ -245,10 +245,81 @@ for c, s in zip(borde["corridas"], borde["semillas"]):
 llena = 2 * 40 * 5120 * 2 * 2048 / 1e9
 cumple("una conversación de OPT-13B ocupa 1,7 GB, como dice el paper de vLLM", round(llena, 1) == 1.7)
 
-antes = [(f, f.read_text()) for f in (AQUI / "cobertura.json", RAIZ / "../../docs/nivel-doctorado/cobertura.md")]
-subprocess.run([sys.executable, str(AQUI / "cobertura.py")], check=True, capture_output=True)
-for f, texto in antes:
-    cumple(f"{f.name} estaba atrasado: ya quedó al día, vuelve a armar la página", f.read_text() == texto)
+# El plan de las 15 lecciones: cada número guardado, por un camino distinto al de lecciones.py.
+L = lee("lecciones.json")["numeros"]
+orden = np.random.default_rng(42).permutation(n)
+te, en = orden[: n // 5], orden[n // 5 :]
+igual("precio y correlación", [L["n"], L["test"], L["media"], L["mediana"], L["r"]], [n, len(te), y.sum() / n, np.quantile(y, 0.5), w_opt * x.std() / y.std()], 1e-8)
+igual("Literary Digest: la muestra al azar con el mismo error", 100 * math.sqrt(0.62 * 0.38 / L["nef"]), L["digest"], 1e-8)
+pib, vida = np.array(L["paisesDatos"]).T
+cerca = (pib > 23500) & (pib < 62500)
+recta = np.linalg.lstsq(np.column_stack([np.ones(cerca.sum()), pib[cerca]]), vida[cerca], rcond=None)[0]
+sobra = (vida - recta[0] - recta[1] * pib) ** 2
+igual("recta de los países", [L["paises"], L["fuera"], L["pendiente"], L["rmseDentro"], L["rmseFuera"]], [cerca.sum(), (~cerca).sum(), 1e5 * recta[1], sobra[cerca].mean() ** 0.5, sobra[~cerca].mean() ** 0.5], 1e-4)
+for clave, k, e in (("h1", 1, 0.01), ("h10", 10, 0.01), ("h1000", 1000, 0.01), ("h2", 1, 0.02)):  # el primer número de casos que cumple la cota
+    riesgo = lambda casos: 2 * k * math.exp(-2 * casos * e**2)
+    cumple(f"Hoeffding, {clave}", riesgo(L[clave]) <= 0.05 < riesgo(L[clave] - 1))
+ajuste = np.linalg.lstsq(np.column_stack([np.ones(len(en)), x[en]]), y[en], rcond=None)[0]
+falla = ajuste[0] + ajuste[1] * x[te] - y[te]
+mal = math.sqrt((ajuste[1] ** 2) * x[te].var() + y[te].var() + falla.mean() ** 2)  # el error del broadcasting, en forma cerrada
+igual("broadcasting", [L["rmse"], L["rmseMal"], L["rmseMedia"], L["maeA"]], [np.sqrt(np.mean(falla**2)), mal, np.sqrt(np.mean((y[en].mean() - y[te]) ** 2)), np.abs(falla).mean()], 1e-7)
+cumple("comparar en los mismos casos achica el error estándar", L["eePar"] < L["eeInd"] / 3 and L["maeB"] < L["maeA"])
+igual("rellenar con el promedio", [L["sigma20"], L["r20"] / L["r"]], [math.sqrt(0.8)] * 2, 0.02)
+mx, my_, vx, cxy, vy = L["pcaResumen"]
+cov, medio = np.array([[vx, cxy], [cxy, vy]]), np.array([mx, my_])
+(l1, v1), (l2, v2) = [(s[-1] / s.sum(), u[:, -1]) for s, u in map(np.linalg.eigh, (cov + np.outer(medio, medio), cov))]
+igual("componentes principales", [L["pcaCrudo"], L["pcaBien"], L["pcaAngulo"]], [100 * l1, 100 * l2, math.degrees(math.acos(abs(v1 @ v2)))], 1e-6)
+eps = np.finfo(float).eps
+cumple("el mejor paso de las diferencias finitas", 0.1 < L["adeH"] / (2 * math.sqrt(eps)) < 10 and 0.1 < L["cenH"] / (3 * eps) ** (1 / 3) < 10 and L["cenE"] < L["adeE"] / 100)
+igual("con h = 10⁻¹⁶ la derivada sale 0", L["chico"], math.cos(1), 1e-8)
+suave = lambda z: np.exp(z - z.max()) / np.exp(z - z.max()).sum()
+igual("softmax dos veces", [L[f"piso{k}"] for k in (2, 3, 10)], [-math.log(suave(suave(np.array([1e3] + [0.0] * (k - 1))))[0]) for k in (2, 3, 10)], 1e-8)
+igual("sin entrenar", [L["ln7"], L["ln10"]], [-math.log(suave(np.zeros(k))[0]) for k in (7, 10)], 1e-8)
+igual("filas que valen", [L["ef001"], L["ef01"], L["ef1"]], [1 / ((1e4 + 1e4 * 9999 * r_) / 1e8) for r_ in (0.001, 0.01, 0.1)], 1e-8)
+igual("Berkeley", [L["berkN"], L["berkH"], L["berkM"]], [2691 + 1835, 100 * 1198 / 2691, 100 * 557 / 1835], 1e-8)
+piden = np.array([933, 585, 918, 792, 584, 714])  # con las tasas por carrera que publica el paper, redondeadas
+igual("Berkeley, con la misma mezcla de carreras", [L["berkHa"], L["berkMa"]], [np.average(t, weights=piden) for t in ([62, 63, 37, 33, 28, 6], [82, 68, 34, 35, 24, 7])], 0.01)
+igual("σ de máxima verosimilitud", [L["sigma"], L["perdidaCon"], L["perdidaSin"]], [math.sqrt(ecm), 0.5 + 0.5 * math.log(ecm), ecm / 2e6], 1e-8)
+igual("AdamW", [L["adamw"], L["adamwTeoria"]], [math.exp(-0.2)] * 2, 2e-3)
+cumple("con Adam, L2 castiga poco al peso de gradiente grande", L["l2Chico"] < 0.01 and L["l2Grande"] > 0.95)
+U = np.column_stack([np.ones(n), xc / x.std()])
+for clave, castigo in (("castigo01", [0.1, 0.1]), ("libre01", [0, 0.1])):
+    t = np.linalg.solve(U.T @ U / n + np.diag(castigo), U.T @ y / n)
+    igual(f"ridge, {clave}", L[clave], np.sqrt(np.mean((U @ t - y) ** 2)), 1e-8)
+    if castigo[0]:
+        igual("ridge que castiga el intercepto", L["baja01"], t[0], 1e-8)
+dibujo = np.array(lee("lecciones.json")["figuras"]["sesgo-varianza"]["lineas"][1]["p"])
+igual("doble descenso", [L["ddPicoEn"], L["ddPico"], L["dd20"], L["ddFin"]], [dibujo[dibujo[:, 1].argmax(), 0], dibujo[:, 1].max(), dibujo[dibujo[:, 0] == 20][0, 1], dibujo[-1, 1]], 1e-3)
+for k in (10, 50, 1000):
+    gana = azar.binomial(200, 0.8, (3000, k)).max(1) / 2
+    cumple(f"el mejor de {k} modelos iguales", abs(gana.mean() - L[f"mejor{k}"]) < 4 * gana.std() / math.sqrt(3000))
+for clave, rho in (("cubre3", 0.3), ("cubre5", 0.5)):
+    igual(f"cobertura con ρ = {rho}", L[clave], 100 * (2 * NormalDist().cdf(1.96 / math.sqrt(1 + 19 * rho)) - 1), 0.02)
+igual("cobertura contando grupos", L["cubreGrupo"], 95, 0.01)
+nodo = next(f for f in json.loads((RAIZ / "../../src/componentes/escenas/datos/muestreo-es.json").read_text())["frases"] if f["id"] == "app")["nodos"][0]
+logit = np.log([t["p"] for t in nodo])
+igual("temperatura", [L["tokens"], L["t05"], L["t1"], L["t3"]], [len(nodo), *(100 * suave(logit / T).max() for T in (0.5, 1, 3))], 1e-8)
+
+
+def vecino(antes, z, P=5000, K=100):
+    """Clasificar ruido con el vecino más cercano, eligiendo columnas antes o después de partir los datos."""
+    X, clase, malas = z.standard_normal((50, P)), np.repeat([0, 1], 25), 0
+    for va in np.array_split(z.permutation(50), 5):
+        tr = np.setdiff1d(np.arange(50), va)
+        ve = np.arange(50) if antes else tr
+        cols = np.argsort(-np.abs(((X[ve] - X[ve].mean(0)) * (clase[ve] - clase[ve].mean())[:, None]).sum(0) / X[ve].std(0)))[:K]
+        malas += sum(clase[tr][np.linalg.norm(X[np.ix_(tr, cols)] - X[i, cols], axis=1).argmin()] != clase[i] for i in va)
+    return 2 * malas
+
+
+cumple("elegir columnas antes de validar", abs(np.mean([vecino(True, azar) for _ in range(20)]) - L["cvMal"]) < 3 and abs(np.mean([vecino(False, azar) for _ in range(20)]) - L["cvBien"]) < 12)
+
+# Los archivos que se escriben solos tienen que estar al día con su programa.
+for programa_, hechos in (("cobertura.py", ("cobertura.json", "cobertura.md")), ("lecciones.py", ("lecciones.json", "lecciones.md"))):
+    antes = [(f, f.read_text()) for f in (AQUI / hechos[0], RAIZ / "../../docs/nivel-doctorado" / hechos[1])]
+    subprocess.run([sys.executable, str(AQUI / programa_)], check=True, capture_output=True)
+    for f, texto in antes:
+        cumple(f"{f.name} estaba atrasado: ya quedó al día, vuelve a armar la página", f.read_text() == texto)
 
 print(f"{hechas} cuentas y {frases} frases revisadas con NumPy {np.__version__}: {'todo coincide' if not fallas else f'{len(fallas)} no coinciden'}")
 for f in fallas:

@@ -6,7 +6,7 @@ export const CAMBIOS: { que: string; hoy: string; nuevo: string; ver: [string, s
   { que: "Rigor", hoy: "Ninguna demostración en 15 lecciones; una derivación de una línea", nuevo: "Definición, teorema y demostración. Cada línea mueve la figura de al lado", ver: ["#teorema-1", "Teorema 1"] },
   { que: "Fórmulas", hoy: "Van escritas como texto", nuevo: "Fórmulas de libro. Tocas un símbolo y te dice qué es y cuánto vale", ver: ["#valle", "Idea 3"] },
   { que: "Gráficos", hoy: "En 13 de 14 lecciones de ML hay letras de menos de 10 px en el celular", nuevo: "Un solo gráfico para todo: ejes con unidad, letra pareja y una cruz para leer valores", ver: ["#figura-3", "Figura 3"] },
-  { que: "Animación", hoy: "73 de 165 cambios de paso saltan", nuevo: "Un mismo reloj: pausa, arrastra, avanza paso a paso o cambia la velocidad", ver: ["#figura-4", "Figura 4"] },
+  { que: "Animación", hoy: "66 de 165 cambios de paso saltan y en 60 el dibujo queda quieto", nuevo: "Un mismo reloj: pausa, arrastra, avanza paso a paso o cambia la velocidad", ver: ["#figura-4", "Figura 4"] },
   { que: "Código", hoy: "1 bloque de código en 15 lecciones", nuevo: "Python de verdad en la página: lo predices, lo corres, lo auditas y, si quieres, lo escribes", ver: ["#laboratorio", "Laboratorio"] },
   { que: "Práctica", hoy: "Solo opción múltiple", nuevo: "Problemas con número, pistas y solución. El sistema reconoce tu error típico", ver: ["#problemas", "Problemas"] },
   { que: "Investigación", hoy: "1 artículo de arXiv citado", nuevo: "Un paper leído por dentro: qué midió, su figura rehecha y lo que no prueba", ver: ["#figura-5", "Figura 5"] },

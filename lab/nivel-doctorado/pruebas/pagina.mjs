@@ -220,6 +220,23 @@ const piezas = [
     await pg.locator(".mapa-area").first().click();
     assert.ok((await pg.locator(".mapa-temas li").count()) > 3);
   }),
+  prueba("cada lección muestra su plan y su figura", "lecciones", {}, async (pg) => {
+    const { fichas, figuras } = JSON.parse(readFileSync(join(raiz, "../datos/lecciones.json"), "utf8"));
+    assert.equal(await pg.locator(".elige button").count(), fichas.length);
+    for (const [i, f] of fichas.entries()) {
+      await pg.locator(".elige button").nth(i).click();
+      await dice(pg, ".leccion-cabeza h3", f.t);
+      await dice(pg, ".leccion-figura .panel-titulo", figuras[f.id].titulo);
+      assert.equal(await pg.locator(".leccion-filas a").count(), f.rehace.length);
+      assert.equal(JSON.stringify(await pg.evaluate(mide)), JSON.stringify(limpio), f.id);
+    }
+  }),
+  prueba("en el celular, elegir una lección baja hasta su plan", "lecciones", { viewport: { width: 390, height: 844 }, hasTouch: true }, async (pg) => {
+    await pg.locator(".elige button").first().tap();
+    await pg.waitForFunction(() => Math.abs(document.querySelector(".leccion-ficha").getBoundingClientRect().top - 84) < 8, null, { timeout: 3000 });
+    await toca(pg, "Lección siguiente");
+    await dice(pg, ".leccion-cabeza h3", "ML engineer o data scientist");
+  }),
   prueba("la memoria de la GPU alcanza para 8 y no para 9", "cursos", {}, async (pg) => {
     const pon = (v) => pg.locator("#charlas").evaluate((e, x) => {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(e, x);
