@@ -18,8 +18,8 @@ Necesita Node, Python y NumPy (probado con Node 22, Python 3.13 y NumPy 2.6). La
 | Comando | Qué revisa | Resultado (2027-01-01) |
 |---|---|---|
 | `npm run comprobar` | Cada número de la página contra NumPy, que entrena con los 20.640 distritos. También las 48 frases con números escritos a mano | 296 cuentas y 48 frases: todo coincide |
-| `npm run probar` | 7 tamaños de pantalla, de 320 a 1.920 px, en las tres vistas; cada pieza que responde; los enlaces; y accesibilidad con axe-core en los dos temas | 53 de 53 |
-| `npm run probar -- --python` | Además corre el algoritmo de verdad dentro de la página, con Python por debajo | 54 de 54 |
+| `npm run probar` | 7 tamaños de pantalla, de 320 a 1.920 px, en las cuatro vistas; la clase, pantalla por pantalla; cada pieza que responde; los enlaces; y accesibilidad con axe-core en los dos temas | 67 de 67 |
+| `npm run probar -- --python` | Además corre el algoritmo de verdad dentro de la página, con Python por debajo | 68 de 68 |
 
 - **Un número que no coincide detiene la construcción.** También la detiene un decimal escrito a mano que nadie declaró en `datos/comprobar.py`.
 - Las pruebas de la página usan Playwright con Chromium: `npm i --no-save playwright && npx playwright install chromium`.
@@ -47,7 +47,7 @@ Necesita Node, Python y NumPy (probado con Node 22, Python 3.13 y NumPy 2.6). La
 | `src/nucleo/` | La matemática, sin pantalla: se puede probar sola |
 | `src/piezas/` | Lo que reutiliza cualquier lección: fórmula, gráfico, reloj, teorema y demostración, problemas |
 | `src/figuras/` | Las cinco figuras de la lección y las de sus demostraciones |
-| `src/leccion/` | La lección y el laboratorio, con el algoritmo en palabras |
+| `src/leccion/` | La clase pantalla por pantalla (`Clase.tsx`) y la parte avanzada, con el laboratorio (`Leccion.tsx`) |
 | `src/plan/` | El plan, sus figuras y sus textos |
 | `src/app/` | La muestra del Inicio, la página del curso y el buscador |
 

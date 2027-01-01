@@ -58,7 +58,8 @@ export function Leccion({ d, r }: { d: Distritos; r: Resumen }) {
             <span className="insignia">{minutos} min de lectura</span>
             <span className="insignia">5 figuras · 20.640 datos reales</span>
           </div>
-          <h1>Descenso de gradiente</h1>
+          <h1>Descenso de gradiente, a fondo</h1>
+          <p className="texto"><a href="#leccion">← Volver a la lección</a>. Aquí están las demostraciones completas, el laboratorio y el paper.</p>
           <p className="bajada">Cuándo converge, qué tan rápido y qué lo frena. Demostrado, medido con datos reales y puesto a prueba en una red.</p>
           <div style={{ marginTop: 26 }}>
             <div className="segmentado" role="group" aria-label="Profundidad de la lección">

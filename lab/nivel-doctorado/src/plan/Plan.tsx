@@ -93,7 +93,7 @@ export function Plan({ r }: { r: Resumen }) {
               <tbody>{REGLA.map((c) => <tr key={c.que}><td><b>{c.que}</b></td><td data-t="En la lección">{c.como}</td><td data-t="Se comprueba">{c.prueba}</td></tr>)}</tbody>
             </table>
           </div>
-          <p className="figura-pie">La lección de muestra todavía no cumple del todo: le quedan 7 textos de más de 30 palabras. El más largo tiene 47.</p>
+          <p className="figura-pie">La lección de muestra ya se rehízo con estas reglas: 11 pantallas y ningún texto de más de 30 palabras. Su parte avanzada conserva el formato anterior.</p>
         </Seccion>
 
         <Seccion id="movimiento" titulo="Que se mueva, no que salte" clave="Cuando un gráfico cambia de golpe, tienes que adivinar qué pasó. Cuando se calcula cada cuadro del medio, lo ves.">
@@ -213,7 +213,7 @@ export function Plan({ r }: { r: Resumen }) {
           </ul>
         </Seccion>
 
-        <Seccion id="decisiones" titulo="Lo que decides tú" clave="Lo que ya decidiste, y las dos preguntas que quedan. Ninguna lección se edita hasta que termines tu feedback.">
+        <Seccion id="decisiones" titulo="Lo que decides tú" clave="Lo que ya decidiste, y la pregunta que queda. Ninguna lección se edita hasta que termines tu feedback.">
           <ul className="puntos">{DECIDIDO.map((d) => <li key={d.t}><b>{d.t}.</b> {d.que}</li>)}</ul>
           <ol className="decisiones">
             {DECISIONES.map((d, i) => <li key={d.t} className="glass-card"><span className="figura-numero">Decisión {i + 1}</span><h3>{d.t}</h3><p className="reco">Recomiendo: {d.r}.</p><p>{d.porque}</p></li>)}

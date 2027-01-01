@@ -190,6 +190,7 @@ FRASES = {
 }
 # Lo que se elige o viene de una fuente citada, no de una cuenta: parámetros, unidades y cifras de empleo.
 DADOS = {
+    "leccion/Clase.tsx": "10.000 0,15 0,2 0,5 1,5",
     "leccion/Leccion.tsx": "0,01 0,05 0,1 0,2 0,8",
     "leccion/Laboratorio.tsx": "0,05 0,2 0,25 0,3",
     "figuras/FigPaso.tsx": "0,05 10.000 20.640",

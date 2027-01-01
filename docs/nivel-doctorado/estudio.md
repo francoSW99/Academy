@@ -63,13 +63,7 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 | **Presentación** | Título propio, tiempo real, índice, versión, fecha y cómo citarla | `leccion/Leccion.tsx` |
 | **Calidad** | Cada número sale de un cálculo que se repite al construir. Si no coincide, no se arma | `datos/comprobar.py`, `pruebas/` |
 
-**Tres profundidades.** Lo que no se ve deja una línea con «Abrir», así no hay párrafos ni se esconde nada.
-
-| Profundidad | Qué muestra |
-|---|---|
-| Esencial | Las ideas, con sus figuras y preguntas |
-| Ingeniería | Suma el algoritmo, el diagnóstico y un problema |
-| Doctorado | Suma los teoremas, las demostraciones, el paper y los problemas difíciles |
+**Un solo camino.** La teoría va al centro de la lección, pantalla por pantalla. Al final, un enlace abre las demostraciones largas, el laboratorio, los problemas y el paper.
 
 **El mismo molde en los tres cursos:** una pregunta de ingeniería, la fórmula que la responde y la medición encima. El plan trae un ejemplo de AI Engineering (memoria de un LLM al servirlo) y uno de Data Science (tamaño de un experimento A/B).
 
@@ -81,14 +75,18 @@ La gran condición de Fran: matemática avanzada, demostraciones y teoría, pero
 
 | Regla | En la lección | Cómo se comprueba |
 |---|---|---|
-| Primero se ve | Cada idea abre con una figura que se mueve; la fórmula llega después | Ninguna idea empieza con texto largo |
-| Poco texto | Puntos y frases cortas; lo que sobra, detrás de un toque | Un programa marca todo texto visible de más de 30 palabras |
-| Demostrar es mover | Cada línea de la demostración cambia la figura de al lado | Una línea sin su cambio no pasa |
-| Tú haces algo | Predecir, arrastrar, buscar el paso malo | Al menos un reto corto por idea |
-| Una historia real | Parte de un problema con datos reales y lo resuelve al final | La pregunta del inicio tiene respuesta al cierre |
+| Del problema al teorema | Parte del problema formal. Un resultado por pantalla, con su ecuación al lado de su figura | Cada ecuación tiene figura y dice para qué sirve |
+| Nada sin definir | Cada símbolo se explica en la pantalla donde aparece | Alguien que no conoce el tema marca lo que no entiende |
+| Primero se ve | Mueves un valor y cambian la ecuación y la figura | Ninguna pantalla empieza con texto largo |
+| Poco texto | Puntos y frases cortas | Un programa marca todo texto de más de 30 palabras |
+| Demostrar es mover | Cada línea de la demostración cambia la figura | Una línea sin su cambio no pasa |
+| Tú haces algo | Predecir, mover, diagnosticar | Al menos una acción por pantalla |
+| Un problema real | Un problema de ingeniería con datos reales | El problema del inicio tiene respuesta al cierre |
 | En tramos cortos | Una idea, unos 5 minutos | Fran estudia una lección y dice dónde se aburrió |
 
-Los límites de 30 palabras y 5 minutos son propuestas. A la lección de muestra le quedan 7 textos sobre el límite; el más largo tiene 47 palabras. El programa que lo revisa se escribe en la fase 1.
+**El lector es ingeniero.** La claridad viene del orden y de definir cada símbolo, no de quitar matemática ni de ejemplos cotidianos.
+
+Los límites de 30 palabras y 5 minutos son propuestas. Fran no entendió la primera muestra y se rehízo con estas reglas: 11 pantallas, de minimizar J al lema de descenso. Las pruebas revisan el límite de palabras en todas. La parte avanzada (`#fondo`) conserva el formato anterior.
 
 ### Cómo pasa a la app
 
@@ -250,15 +248,15 @@ El resto de la auditoría son detalles de etiquetas, unidades y pies de figura. 
 
 - **Sin código literal.** No se estudia Python ni se escribe código, salvo que algo sea muy urgente. Se entienden los algoritmos y cómo Claude trabaja, decide y llega a un resultado.
 - **Primero, lo que ya existe.** Se mejora por completo y de ahí sale el estándar para el resto.
+- **Académica y teórica, sí o sí.** La matemática va al centro de la lección, no escondida.
 - **Visual y entretenido.** Gráficos, animaciones y puntos en vez de párrafos grandes. Es parte del estándar.
 - **Nada va aparte.** El nivel académico entra en las lecciones actuales; no hay una sección de doctorado.
 - **Los problemas van en la sección de proyectos.** Las lecciones son la teoría necesaria.
 
-**Quedan dos preguntas:**
+**Queda una pregunta:**
 
 | Pregunta | Recomiendo | Por qué | Qué regla cambia |
 |---|---|---|---|
-| ¿Con qué profundidad abre una lección? | Ingeniería | Las demostraciones y los papers quedan a un toque | Ninguna |
 | ¿Se suman las 28 lecciones de ML? | Sí, primero las 15 del trabajo, después de la fase 3 | Sin ellas quedan temas sin cubrir | Crece el temario aprobado. No se quita nada. Las 19 de los otros dos cursos siguen la misma regla |
 
 La decisión 7 de `docs/roadmap/ml-dl/feedback.md` dejaba practicar código a mano para «más adelante». Con esto queda fuera del curso.

@@ -78,7 +78,7 @@ const mide = () => {
   return { seSalen: salen.slice(0, 4), seCortan: cortan.slice(0, 4), letrasChicas: chicas.slice(0, 4), rotulosFuera: fuera.slice(0, 4), deLado: document.documentElement.scrollWidth - ancho };
 };
 const limpio = { seSalen: [], seCortan: [], letrasChicas: [], rotulosFuera: [], deLado: 0 };
-const pantallas = [320, 360, 390, 700, 1024, 1360, 1920].flatMap((ancho, i) => ["plan", "leccion", "app"].map((vista, j) => {
+const pantallas = [320, 360, 390, 700, 1024, 1360, 1920].flatMap((ancho, i) => ["plan", "leccion", "fondo", "app"].map((vista, j) => {
   const colorScheme = (i + j) % 2 ? "light" : "dark";
   return prueba(`${vista} a ${ancho} px`, vista, { viewport: { width: ancho, height: 900 }, colorScheme }, async (pg) => assert.equal(JSON.stringify(await pg.evaluate(mide)), JSON.stringify(limpio)));
 }));
@@ -176,7 +176,7 @@ const piezas = [
     await pg.keyboard.press("Escape");
     await pg.locator("#figura-3 .lectura-cruz").waitFor({ state: "detached" });
   }),
-  prueba("cada profundidad muestra lo suyo y deja la puerta", "leccion", {}, async (pg) => {
+  prueba("cada profundidad muestra lo suyo y deja la puerta", "fondo", {}, async (pg) => {
     const cuenta = async () => [await pg.locator(".demo").count(), await pg.locator(".capa-cerrada").count()];
     assert.deepEqual(await cuenta(), [3, 0]);
     await toca(pg, "Ingeniería");
@@ -186,7 +186,7 @@ const piezas = [
     await pg.locator(".capa-cerrada", { hasText: /^Teorema 1/ }).click();
     assert.deepEqual(await cuenta(), [1, 7]);
   }),
-  prueba("el menú lateral marca lo que se ve", "leccion", {}, async (pg) => {
+  prueba("el menú lateral marca lo que se ve", "fondo", {}, async (pg) => {
     for (const id of ["ruido", "problemas", "referencias"]) {
       await pg.evaluate((i) => scrollTo(0, document.getElementById(i).getBoundingClientRect().top + scrollY - 200), id);
       await pg.locator(`.indice a[href="#${id}"][aria-current="true"]`).waitFor({ timeout: 3000 });
@@ -284,15 +284,54 @@ const piezas = [
     }
     await dice(pg, "#la-app .dia-pasos", "Mañana vuelve la que fallaste.");
   }),
-  ...["plan", "leccion", "app"].flatMap((vista) => ["dark", "light"].map((colorScheme) => prueba(`accesibilidad: ${vista}, ${colorScheme === "dark" ? "oscuro" : "claro"}`, vista, { colorScheme, viewport: { width: 390, height: 844 } }, async (pg) => {
+  ...["plan", "leccion", "fondo", "app"].flatMap((vista) => ["dark", "light"].map((colorScheme) => prueba(`accesibilidad: ${vista}, ${colorScheme === "dark" ? "oscuro" : "claro"}`, vista, { colorScheme, viewport: { width: 390, height: 844 } }, async (pg) => {
     await pg.evaluate(readFileSync(join(raiz, "../node_modules/axe-core/axe.min.js"), "utf8"));
     const r = await pg.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }));
     assert.equal(r.violations.map((v) => `${v.id} ×${v.nodes.length}: ${v.nodes[0].html.slice(0, 90)}`).join(" | "), "");
   }))),
+  // La clase va pantalla por pantalla: todas caben, sin errores, sin fallas de accesibilidad y con 30 palabras o menos por texto.
+  ...[320, 390, 1024, 1360].map((ancho, k) => prueba(`la clase entera a ${ancho} px`, "leccion", { viewport: { width: ancho, height: 900 }, colorScheme: k % 2 ? "light" : "dark" }, async (pg) => {
+    await pg.evaluate(readFileSync(join(raiz, "../node_modules/axe-core/axe.min.js"), "utf8"));
+    for (let i = 1; i <= 11; i++) {
+      await pg.locator(".clase-avance", { hasText: `${i} de 11` }).waitFor({ timeout: 4000 });
+      assert.equal(JSON.stringify(await pg.evaluate(mide)), JSON.stringify(limpio), `pantalla ${i}`);
+      const largos = await pg.evaluate(() => [...document.querySelectorAll(".clase p, .clase dd")].map((e) => { const c = e.cloneNode(true); c.querySelectorAll(".katex").forEach((x) => x.remove()); return c.textContent.trim().split(/\s+/); }).filter((p) => p.length > 30).map((p) => p.join(" ")));
+      assert.deepEqual(largos, [], `pantalla ${i}: textos largos`);
+      if (ancho === 390 || ancho === 1024) {
+        const r = await pg.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }));
+        assert.equal(r.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 90)}`).join(" | "), "", `pantalla ${i}`);
+      }
+      if (i < 11) await toca(pg, "Siguiente");
+    }
+  })),
+  prueba("la clase responde: regla, demostración, teorema y partidas", "leccion", {}, async (pg) => {
+    const va = async (n) => { for (let i = 0; i < n; i++) await toca(pg, "Siguiente"); };
+    await va(3);
+    await toca(pg, "Dar un paso");
+    await dice(pg, ".cuenta-viva", "18,3");
+    await va(1);
+    for (let i = 0; i < 3; i++) await toca(pg, "Línea siguiente");
+    await dice(pg, ".derivacion", "progresión geométrica");
+    await va(1);
+    for (const [v, texto] of [["0.1", "Converge sin oscilar."], ["0.2", "Converge oscilando."], ["0.28", "Diverge."]]) {
+      await pg.getByRole("slider", { name: "η" }).fill(v);
+      await dice(pg, ".clase .aviso", texto);
+    }
+    await va(1);
+    await toca(pg, "κ = 100");
+    await dice(pg, ".cuenta-viva", "231 pasos");
+    await va(2);
+    await toca(pg, "w₀ = 0,5");
+    await dice(pg, ".clase .aviso", "mínimo local");
+    await toca(pg, "w₀ = −0,2");
+    await dice(pg, ".clase .aviso", "mínimo global");
+    await pg.reload({ waitUntil: "networkidle" });
+    await dice(pg, ".clase-avance", "9 de 11");
+  }),
   prueba("cada vista tiene su propio título", "plan", {}, async (pg) => {
     assert.equal(await pg.title(), "Plan para mejorar Academy");
     await toca(pg, "Lección de muestra");
-    await pg.locator("#referencias").waitFor({ timeout: 4000 });
+    await pg.locator("#clase").waitFor({ timeout: 4000 });
     assert.match(await pg.title(), /^Descenso de gradiente/);
   }),
   prueba("lo que respondes sigue ahí al recargar y al cambiar de vista", "laboratorio", {}, async (pg) => {
@@ -301,7 +340,7 @@ const piezas = [
     assert.equal(await pg.locator("#p1a").inputValue(), "0,2");
     await toca(pg, "El plan");
     await pg.locator("#respaldo").waitFor({ timeout: 4000 });
-    await toca(pg, "Lección de muestra");
+    await pg.evaluate(() => (location.hash = "problemas"));
     assert.equal(await pg.locator("#p1a").inputValue(), "0,2");
   }),
   prueba("el tema se cambia y se recuerda", "plan", {}, async (pg) => {
@@ -312,12 +351,12 @@ const piezas = [
   prueba("todos los enlaces internos llegan", "plan", {}, async (pg) => {
     const enlaces = () => pg.evaluate(() => [...document.querySelectorAll("a[href^='#']")].map((a) => a.getAttribute("href").slice(1)));
     const todos = new Set(await enlaces());
-    await pg.evaluate(() => (location.hash = "leccion"));
+    await pg.evaluate(() => (location.hash = "fondo"));
     await pg.locator("#referencias").waitFor({ timeout: 4000 });
     for (const h of await enlaces()) todos.add(h);
     for (const h of todos) {
       await pg.evaluate((v) => (location.hash = v), h);
-      if (h !== "plan" && h !== "leccion") await pg.locator(`[id="${h}"]`).waitFor({ timeout: 2000 });
+      if (h !== "plan" && h !== "leccion" && h !== "fondo") await pg.locator(`[id="${h}"]`).waitFor({ timeout: 2000 });
     }
   }),
 ];

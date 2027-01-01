@@ -10,17 +10,19 @@ export const CAMBIOS: { que: string; hoy: string; nuevo: string; ver: [string, s
   { que: "Algoritmo", hoy: "1 bloque de código en 15 lecciones y ningún algoritmo paso a paso", nuevo: "El algoritmo en palabras: predices qué hará, lo corres y encuentras el paso malo. Sin sintaxis", ver: ["#laboratorio", "Laboratorio"] },
   { que: "Práctica", hoy: "Solo opción múltiple", nuevo: "Problemas con número, pistas y solución. El sistema reconoce tu error típico", ver: ["#problemas", "Problemas"] },
   { que: "Investigación", hoy: "1 artículo de arXiv citado", nuevo: "Un paper leído por dentro: qué midió, su figura rehecha y lo que no prueba", ver: ["#figura-5", "Figura 5"] },
-  { que: "Presentación", hoy: "Todas se titulan «Academy» y en ML dicen «1 min de lectura»", nuevo: "Título propio, tiempo real, índice que te sigue y tres profundidades", ver: ["#leccion", "La lección"] },
+  { que: "Presentación", hoy: "Todas se titulan «Academy» y en ML dicen «1 min de lectura»", nuevo: "Título propio, tiempo real, un resultado por pantalla y la teoría al centro", ver: ["#leccion", "La lección"] },
   { que: "Calidad", hoy: "Sin pruebas automáticas", nuevo: "Cada número se recalcula con NumPy. Si no coincide, la lección no sale", ver: ["", "En el repositorio"] },
 ];
 
 /** La condición de Fran (1-1-2027): todo lo académico, pero visual, didáctico y con poco texto. */
 export const REGLA: { que: string; como: string; prueba: string }[] = [
-  { que: "Primero se ve", como: "Cada idea abre con una figura que se mueve. La fórmula llega después, para nombrar lo que ya viste", prueba: "Ninguna idea empieza con texto largo" },
+  { que: "Del problema al teorema", como: "Parte del problema formal. Un resultado por pantalla, con su ecuación al lado de su figura", prueba: "Cada ecuación tiene figura y dice para qué sirve" },
+  { que: "Nada sin definir", como: "Cada símbolo se explica en la pantalla donde aparece", prueba: "Alguien que no conoce el tema lee la lección y marca lo que no entiende" },
+  { que: "Primero se ve", como: "La ecuación y la figura están juntas. Mueves un valor y cambian las dos", prueba: "Ninguna idea empieza con texto largo" },
   { que: "Poco texto", como: "Puntos y frases cortas. Lo que sobra queda detrás de un toque", prueba: "Un programa marca todo texto visible de más de 30 palabras" },
   { que: "Demostrar es mover", como: "Cada línea de la demostración cambia la figura de al lado. Nunca un bloque de álgebra", prueba: "Una línea sin su cambio en la figura no pasa" },
   { que: "Tú haces algo", como: "Predices antes de ver, arrastras, buscas el paso malo", prueba: "Al menos un reto corto por idea" },
-  { que: "Una historia real", como: "Cada lección parte de un problema real, con datos reales, y lo resuelve al final", prueba: "La pregunta del inicio tiene respuesta al cierre" },
+  { que: "Un problema real", como: "Cada lección usa un problema de ingeniería y datos reales", prueba: "El problema del inicio tiene respuesta al cierre" },
   { que: "En tramos cortos", como: "Una idea se estudia en unos 5 minutos y se puede dejar ahí", prueba: "Tú estudias una lección y dices dónde te aburriste" },
 ];
 
@@ -86,13 +88,13 @@ export const FASES: { t: string; que: string; listo: string }[] = [
 export const DECIDIDO: { t: string; que: string }[] = [
   { t: "Sin código literal", que: "No se estudia Python ni se escribe código. Se entienden los algoritmos y cómo Claude trabaja, decide y llega a un resultado." },
   { t: "Primero, lo que ya existe", que: "Se mejoran por completo las 15 lecciones. De ahí sale el estándar para crear el resto." },
+  { t: "Académica y teórica, sí o sí", que: "El lector es ingeniero y apunta a senior o a investigación. La matemática va al centro, no escondida." },
   { t: "Visual y entretenido", que: "Mucha teoría y matemática avanzada, pero con gráficos, animaciones y puntos. Nada de párrafos grandes." },
   { t: "Nada va aparte", que: "El nivel académico entra en las lecciones actuales. No hay una sección de doctorado." },
   { t: "Los problemas van en Proyectos", que: "Las lecciones del curso son la teoría necesaria." },
 ];
 
 export const DECISIONES: { t: string; r: string; porque: string }[] = [
-  { t: "¿Con qué profundidad abre una lección?", r: "en Ingeniería", porque: "Ves ideas, figuras, el algoritmo y un problema. Las demostraciones y los papers quedan a un toque. La muestra abre en Doctorado para que lo veas todo." },
   { t: "¿Sumo las 28 lecciones nuevas de ML?", r: "sí, primero las 15 del trabajo", porque: "Se escriben después de mejorar lo que existe. Las 12 de doctorado siguen, y la de AWS queda al final, como decidiste: GCP primero. En los otros dos cursos la regla es la misma." },
 ];
 
