@@ -1,0 +1,85 @@
+// Lo que dicen las tablas del plan. Los números de cobertura salen de datos/cobertura.json; los de «hoy» se contaron en la app
+// publicada el 14-12-2026 y el 1-1-2027 (docs/nivel-doctorado/estudio.md explica cómo).
+
+/** Qué cambia en cada lección: tema, hoy (medido), nuevo y dónde verlo. */
+export const CAMBIOS: { que: string; hoy: string; nuevo: string; ver: [string, string] }[] = [
+  { que: "Rigor", hoy: "Ninguna demostración en 15 lecciones; una derivación de una línea", nuevo: "Definición, teorema y demostración. Cada línea mueve la figura de al lado", ver: ["#teorema-1", "Teorema 1"] },
+  { que: "Fórmulas", hoy: "Van escritas como texto", nuevo: "Fórmulas de libro. Tocas un símbolo y te dice qué es y cuánto vale", ver: ["#valle", "Idea 3"] },
+  { que: "Gráficos", hoy: "En 13 de 14 lecciones de ML hay letras de menos de 10 px en el celular", nuevo: "Un solo gráfico para todo: ejes con unidad, letra pareja y una cruz para leer valores", ver: ["#figura-3", "Figura 3"] },
+  { que: "Animación", hoy: "73 de 165 cambios de paso saltan", nuevo: "Un mismo reloj: pausa, arrastra, avanza paso a paso o cambia la velocidad", ver: ["#figura-4", "Figura 4"] },
+  { que: "Código", hoy: "1 bloque de código en 15 lecciones", nuevo: "Python de verdad en la página: lo predices, lo corres, lo auditas y, si quieres, lo escribes", ver: ["#laboratorio", "Laboratorio"] },
+  { que: "Práctica", hoy: "Solo opción múltiple", nuevo: "Problemas con número, pistas y solución. El sistema reconoce tu error típico", ver: ["#problemas", "Problemas"] },
+  { que: "Investigación", hoy: "1 artículo de arXiv citado", nuevo: "Un paper leído por dentro: qué midió, su figura rehecha y lo que no prueba", ver: ["#figura-5", "Figura 5"] },
+  { que: "Presentación", hoy: "Todas se titulan «Academy» y en ML dicen «1 min de lectura»", nuevo: "Título propio, tiempo real, índice que te sigue y tres profundidades", ver: ["#leccion", "La lección"] },
+  { que: "Calidad", hoy: "Sin pruebas automáticas", nuevo: "Cada número se recalcula con NumPy. Si no coincide, la lección no sale", ver: ["", "En el repositorio"] },
+];
+
+/** La app fuera de la lección. «Hoy» se midió en el sitio publicado el 1-1-2027, en un celular de 390 px. */
+export const APP: { que: string; hoy: string; nuevo: string }[] = [
+  { que: "Inicio", hoy: "Promete «visual» y no tiene ninguna figura", nuevo: "Abre con una figura viva y dice qué vas a saber hacer" },
+  { que: "Página del curso", hoy: "Una lista de 121 lecciones, con 107 en «Pronto»: 16 pantallas de celular", nuevo: "Arriba, tu día. Debajo, el mapa de temas con lo que ya dominas" },
+  { que: "Tu avance", hoy: "Marcas «hecha» a mano y queda solo en ese navegador", nuevo: "Cuenta lo que resolviste. Lo descargas y lo llevas a otro equipo, sin cuenta" },
+  { que: "Repaso", hoy: "No hay", nuevo: "Tres preguntas al día, cada vez más espaciadas" },
+  { que: "Buscar", hoy: "No hay", nuevo: "Buscas un concepto o un símbolo y llegas a la idea exacta" },
+  { que: "Compartir y citar", hoy: "Las lecciones se titulan «Academy» y ninguna página tiene imagen al compartir", nuevo: "Título e imagen propios, versión, fecha y cómo citarla" },
+  { que: "Accesibilidad", hoy: "Medí 3 lecciones: todas tienen enlaces que solo se distinguen por el color, y 2, texto con poco contraste", nuevo: "Cero fallas automáticas. Si aparece una, no se publica" },
+  { que: "Portafolio", hoy: "No hay", nuevo: "Una página con tus proyectos, su código y sus métricas, para mandar a un reclutador" },
+];
+
+/** Las rondas de una entrevista de ML engineer: qué piden, qué hay hoy y qué suma el plan. */
+export const RONDAS: { ronda: string; piden: string; hoy: string; plan: string }[] = [
+  { ronda: "Filtro de código", piden: "Resolver problemas de arreglos, hash, árboles o grafos contra el reloj", hoy: "1 lección, en pseudocódigo", plan: "Estructuras y algoritmos I y II, con corrección automática" },
+  { ronda: "Código de ML", piden: "Escribir desde cero una logística, k-⁠medias o atención", hoy: "Se explican; no se escriben", plan: "NumPy para ML, y ML desde cero I y II" },
+  { ronda: "Encontrar el error", piden: "Arreglar un entrenamiento que no aprende", hoy: "Se diagnostica con gráficos, no con código", plan: "Encuentra el error" },
+  { ronda: "Ronda con asistente de IA", piden: "Usar el asistente y defender cada línea", hoy: "Solo en AI Engineering", plan: "La ronda con asistente de IA" },
+  { ronda: "Fundamentos de ML", piden: "Explicar por qué funciona y cuándo falla, en voz alta", hoy: "Es lo más fuerte del temario", plan: "Preguntas orales con rúbrica al cerrar cada módulo" },
+  { ronda: "Diseño de sistemas", piden: "Diseñar en 45 minutos un feed, un buscador o un detector de fraude", hoy: "1 lección esencial y 1 optativa", plan: "Casos de diseño I y II, más recomendar y ordenar" },
+  { ronda: "Conductual y charla técnica", piden: "Contar decisiones tuyas y defender un proyecto", hoy: "1 lección", plan: "Historias sacadas de tu proyecto y una defensa con rúbrica" },
+];
+
+/** El núcleo y el menú del doctorado en ML de Carnegie Mellon, contra el temario. */
+export const DOCTORADO: { curso: string; exige: string; hoy: string; plan: string }[] = [
+  { curso: "10-715 · Introducción avanzada a ML", exige: "Kernels, boosting, VC, aprendizaje en línea", hoy: "Kernels y boosting", plan: "Riesgo y PAC; VC y Rademacher; exploración" },
+  { curso: "36-705 · Estadística intermedia", exige: "Concentración, asintótica, minimax, Bayes, bootstrap", hoy: "Verosimilitud, Bayes y bootstrap", plan: "Concentración; Fisher, Cramér–Rao y asintótica" },
+  { curso: "10-725 · Optimización", exige: "Convexidad, dualidad, tasas, segundo orden", hoy: "Descenso de gradiente, sin tasas", plan: "Un módulo de 3 lecciones. La muestra es la primera pieza" },
+  { curso: "10-708 · Modelos gráficos", exige: "Modelos gráficos, EM, variacional, MCMC", hoy: "Mezclas gaussianas", plan: "Un módulo de 4 lecciones" },
+  { curso: "10-716 · ML avanzado", exige: "Sobreparametrización, sesgo implícito", hoy: "Doble descenso, de paso", plan: "Más parámetros que datos" },
+  { curso: "10-707 y 10-723 · Deep learning e IA generativa", exige: "VAE, difusión, autosupervisado", hoy: "VAE y difusión, optativas", plan: "Pasan a esenciales, más autosupervisado" },
+  { curso: "10-703 · Refuerzo profundo", exige: "MDP, gradiente de política, actor-crítico", hoy: "Cubierto en Research", plan: "Igual" },
+  { curso: "Investigación propia", exige: "Una tesis original, con jurado", hoy: "Tu primer estudio (R0 a R5)", plan: "Igual, más réplicas de papers. La tesis no la reemplaza un curso" },
+];
+
+export const FASES: { t: string; que: string; listo: string }[] = [
+  { t: "Corregir lo que hoy enseña mal", que: "Los 9 errores de fondo de la auditoría, antes que nada.", listo: "cada número corregido pasa por NumPy." },
+  { t: "Poner las bases en la app", que: "Fórmulas, teoremas, gráfico único, reloj único, código, problemas y pruebas automáticas. Después, tu día, el repaso y el buscador.", listo: "Descenso de gradiente está publicada con el molde nuevo y la app te dice qué toca hoy." },
+  { t: "Abrir el taller de código", que: "Corre en paralelo desde el principio: una función por cada técnica que aprendes.", listo: "resuelves sin ayuda un problema nuevo de cada tipo." },
+  { t: "Seguir módulo por módulo", que: "Antes de cada módulo nuevo, sube de nivel la lección publicada en que se apoya. Primero todo lo de la salida de Industria.", listo: "el mapa de arriba se ve completo en «Ya publicado»." },
+  { t: "Proyecto, réplicas y simulacros", que: "Tu pronóstico solar en producción, papers replicados y entrevistas con rúbrica.", listo: "tienes un sistema vivo durante meses, que otra persona puede revisar." },
+];
+
+export const DECISIONES: { t: string; r: string; porque: string }[] = [
+  { t: "¿Escribes código?", r: "sí, en un taller aparte", porque: "Las lecciones siguen igual: predices, corres y auditas. El taller es para la entrevista, donde te piden escribir. Cambia tu regla «sin código a mano», solo ahí. Es lo que dejaste para «más adelante» en la decisión 7." },
+  { t: "¿Con qué profundidad abre una lección?", r: "en Ingeniería", porque: "Ves ideas, figuras, código y un problema. Las demostraciones y los papers quedan a un toque. La muestra abre en Doctorado para que lo veas todo." },
+  { t: "¿Sumo las 30 lecciones?", r: "sí, primero las 17 del trabajo", porque: "Las 12 de doctorado vienen después, cuando lo que se pide para entrar ya esté publicado. La de AWS queda al final, como decidiste: GCP primero." },
+  { t: "¿Parto por los errores?", r: "sí, ahora", porque: "Son pocos y enseñan algo falso. El resto de las correcciones se hace cuando a cada lección le toque subir de nivel." },
+];
+
+export const EVIDENCIA: { dice: string; cambia: string; fuente: string; url: string; leido: string }[] = [
+  { dice: "52 ingenieros aprendieron una librería. Con IA sacaron 50\u00a0% en la prueba; a mano, 67\u00a0%", cambia: "Primero predices o escribes; la IA llega después", fuente: "Shen y Tamkin (2026), de Anthropic, que hace Claude", url: "https://www.anthropic.com/research/AI-assistance-coding-skills", leido: "original" },
+  { dice: "Casi 1.000 estudiantes: con un chat libre practicaron mejor, pero sin él rindieron 17\u00a0% menos", cambia: "Pistas por pasos, nunca la respuesta de entrada", fuente: "Bastani et al. (2025), PNAS", url: "https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html", leido: "resumen" },
+  { dice: "Animar ayuda poco en promedio (g\u00a0=\u00a00,23)", cambia: "Solo se anima cuando el cambio es la idea", fuente: "Berney y Bétrancourt (2016)", url: "https://archive-ouverte.unige.ch/unige:92234", leido: "resumen" },
+  { dice: "Pasar de un gráfico a otro con una transición ayuda a seguir qué cambió", cambia: "Nada salta", fuente: "Heer y Robertson (2007)", url: "https://par.nsf.gov/servlets/purl/10172013", leido: "resumen" },
+  { dice: "Practicar con preguntas y repartir el repaso rinde más que releer", cambia: "Problemas en cada lección y repaso espaciado", fuente: "Dunlosky et al. (2013)", url: "https://www.aft.org/ae/fall2013/dunlosky", leido: "resumen" },
+  { dice: "Explicarse a uno mismo mejora el aprendizaje (g\u00a0=\u00a00,55)", cambia: "Ordenar y justificar demostraciones", fuente: "Bisra et al. (2018)", url: "https://doi.org/10.1007/s10648-018-9434-x", leido: "resumen" },
+  { dice: "Ver la definición de un símbolo al tocarlo acorta la lectura de un paper", cambia: "Cada símbolo tiene su ficha", fuente: "Head et al. (2021), ScholarPhi", url: "https://arxiv.org/abs/2009.14237", leido: "resumen" },
+];
+
+export const EMPLEO: { dice: string; fuente: string; url: string }[] = [
+  { dice: "Qué nombran 648 avisos de ML engineer, y los años que piden", fuente: "Jobpedia, 90 días hasta el 25-12-2026", url: "https://jobpedia.ai/roles/machine-learning-engineer" },
+  { dice: "El 6\u00a0% de 2.698 avisos de IA y ML en Estados Unidos es de entrada", fuente: "SimpleApply, 30 días hasta el 15-10-2026", url: "https://simpleapply.ai/blog/ai-ml-engineer-job-market-2026" },
+  { dice: "En todos los oficios de Estados Unidos, los avisos de entrada bajaron 7,5\u00a0% en un año y los de nivel alto subieron 14,7\u00a0%", fuente: "Indeed Hiring Lab, 23-07-2026", url: "https://www.hiringlab.org/2026/07/23/the-labor-market-is-tilting-toward-seniority/" },
+  { dice: "284 preguntas de la ronda de código de ML", fuente: "Clozo, 24-10-2026", url: "https://interview.clozo.ai/blog/ml-coding/" },
+  { dice: "Cómo son las entrevistas de Meta", fuente: "Meta Careers", url: "https://www.metacareers.com/hiring-process/" },
+  { dice: "Cómo son las de Amazon para Applied Scientist", fuente: "Amazon Jobs", url: "https://amazon.jobs/content/en/how-we-hire/applied-scientist-interview-prep" },
+  { dice: "El plan de estudios del doctorado en ML", fuente: "Carnegie Mellon University", url: "https://ml.cmu.edu/prospective-students/ml-phd" },
+];

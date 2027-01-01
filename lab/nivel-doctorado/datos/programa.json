@@ -1,0 +1,14 @@
+{
+  "lineas": [
+    "import numpy as np",
+    "x, y = distritos()",
+    "x = x - x.mean()  # centrar",
+    "b = y.mean()",
+    "eta, w = «eta», 5.0",
+    "for t in range(«pasos»):",
+    "    r = b + w * x - y",
+    "    g = 2 * np.«junta»(r * x)",
+    "    w = w - eta * g",
+    "print(f\"w = {w:.4g}\")"
+  ]
+}

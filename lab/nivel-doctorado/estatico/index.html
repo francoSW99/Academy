@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Academy nivel doctorado</title>
+<meta name="claude:search" content="Estudio y plan para subir la app educativa Academy a nivel de doctorado, con figuras que se tocan, sobre fondo de auroras, en tema claro y oscuro. Responde si el temario alcanza para trabajar como ML engineer: mapa de 153 temas, rondas de entrevista y calendario. Incluye una lección de muestra de descenso de gradiente, con teoremas, demostraciones paso a paso, datos reales, problemas, Python en el navegador y la réplica de un paper.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>
+// Antes de pintar: el tema guardado en Academy, el que pida quien muestra la página o el del sistema.
+(function () {
+  var raiz = document.documentElement, guardado = null;
+  try { guardado = localStorage.getItem("academy-tema"); } catch (e) {}
+  function elige() {
+    var pedido = raiz.dataset.theme;
+    if (guardado === "claro" || guardado === "oscuro") return guardado;
+    if (pedido === "light") return "claro";
+    if (pedido === "dark") return "oscuro";
+    return matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro";
+  }
+  raiz.dataset.tema = elige();
+  new MutationObserver(function () { guardado = null; raiz.dataset.tema = elige(); }).observe(raiz, { attributes: true, attributeFilter: ["data-theme"] });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () { raiz.dataset.tema = elige(); });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Google+Sans+Code:wght@400;500&display=swap">
+<link rel="stylesheet" href="./katex.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div id="app"><noscript><p style="padding:24px">Esta página necesita JavaScript: los gráficos se calculan en tu navegador.</p></noscript></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
