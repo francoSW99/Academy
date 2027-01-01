@@ -31,7 +31,7 @@ NUEVAS = {
     },
     "Tu carrera": {
         "caso-de-producto": ("El caso de producto: una métrica cayó, ¿por qué?", 1),
-        "sql-en-vivo": ("SQL en vivo: ventanas y cohortes contra el reloj", 1),
+        "pensar-una-consulta": ("Pensar una consulta: ventanas y cohortes, paso a paso", 1),
     },
     "Estadística de doctorado": {
         "modelo-lineal-como-inferencia": ("El modelo lineal como inferencia: contrastes, ANOVA y errores robustos", 2),
@@ -41,7 +41,7 @@ NUEVAS = {
 PUENTES = {
     "repaso-estimar": ("Repaso: qué tan bien se puede estimar", "ml+/estimar-al-limite"),
     "repaso-mcmc": ("Repaso: MCMC para modelos bayesianos", "ml+/mcmc-y-procesos-gaussianos"),
-    "repaso-python-en-vivo": ("Repaso: Python en vivo, estructuras y algoritmos", "ml+/estructuras-y-algoritmos-1"),
+    "repaso-algoritmos": ("Repaso: cómo piensa un algoritmo", "ml+/como-piensa-un-algoritmo-1"),
 }
 AREAS = [
 ("Plantear y decidir", [
@@ -112,8 +112,8 @@ AREAS = [
 ]),
 ("Trabajar e investigar", [
     ("Caso de producto en vivo", "me go", "ds/entrevista-de-data-scientist", "m", "+caso-de-producto"),
-    ("SQL contra el reloj", "me go", "ds/entrevista-de-data-scientist", "m", "+sql-en-vivo"),
-    ("Python en vivo", "yo", "ds/repaso-python", "m", "↺repaso-python-en-vivo"),
+    ("Pensar una consulta sin escribirla", "me go", "ds/entrevista-de-data-scientist", "m", "+pensar-una-consulta"),
+    ("Algoritmos, explicados en voz alta", "yo", "ds/repaso-python", "m", "↺repaso-algoritmos"),
     ("Entrevista conductual", "me", "ds/repaso-carrera", "c", ""),
     ("Estudio reproducible", "yo", "ds/estudio-reproducible ds/reportes-reproducibles", "c", ""),
     ("Ética y privacidad", "yo", "ds/etica-de-datos", "c", ""),

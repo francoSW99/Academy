@@ -19,7 +19,7 @@
 | Tema | Quién lo pide | Estado | Dónde está | Arreglo |
 |---|---|---|---|---|
 | Python como lenguaje de trabajo | 465 avisos, InterviewStack, Guías de entrevista | ✅ Cubierto | AI: Python como lenguaje técnico | — |
-| TypeScript | 465 avisos | ◐ A medias | AI: Un proyecto de software por dentro | Lección nueva: «TypeScript para apps de IA: tipos, streaming e interfaz» |
+| TypeScript: qué resuelve en una app de IA | 465 avisos | ◐ A medias | AI: Un proyecto de software por dentro | Lección nueva: «La interfaz de una app de IA: streaming, estado y errores» |
 | HTTP, APIs y JSON | AWS AIP-C01 | ✅ Cubierto | AI: HTTP, APIs y JSON | — |
 | Backend, permisos y webhooks | AWS AIP-C01 | ✅ Cubierto | AI: Backend, autenticación y webhooks | — |
 | Bases de datos y SQL | 465 avisos | ✅ Cubierto | AI: Bases de datos y SQL | — |
@@ -135,7 +135,7 @@
 | Cuantización | 504 avisos, CMU 11-868 | ✅ Cubierto | AI: Cuantización a fondo: 8 y 4 bits, GGUF, y cómo medir lo que se pierde | — |
 | Speculative decoding | CMU 15-779 | ◐ A medias | AI: Speculative decoding y otros atajos para generar más rápido (optativa) | Pasa a esencial: «Speculative decoding y otros atajos para generar más rápido» |
 | Separar prefill y decode | CMU 11-868 | ✗ Falta | — | Lección nueva: «Inferencia a escala: separar prefill y decode, y repartir pedidos» |
-| Programar la GPU y compilar | CMU 11-868, CMU 15-779 | ◐ A medias | ML: GPU y memoria: dónde se va el tiempo | Lección nueva: «Programar la GPU: núcleos, memoria y compiladores» |
+| Cómo calcula la GPU y qué hace un compilador | CMU 11-868, CMU 15-779 | ◐ A medias | ML: GPU y memoria: dónde se va el tiempo | Lección nueva: «Cómo calcula una GPU: núcleos, memoria y compiladores» |
 | Entrenar en varias GPU | CMU 11-868, CMU 15-779, Stanford CS336 | ◐ A medias | ML: Entrenar en muchas GPUs: paralelismo (optativa) | Se amplía: «Entrenar en muchas GPUs: paralelismo» |
 
 ## Diseñar y entrevistarse
@@ -150,8 +150,8 @@
 | Caso: agente de código | Guías de entrevista | ✗ Falta | — | Lección nueva: «Casos de diseño II: agente de código, voz y contenido generado» |
 | Caso: asistente de voz | Guías de entrevista | ◐ A medias | AI: Voz, imagen y video (optativa) | Lección nueva: «Casos de diseño II: agente de código, voz y contenido generado» |
 | Caso: generar imagen o video | Aminian y Sheng | ◐ A medias | AI: Voz, imagen y video (optativa) | Lección nueva: «Casos de diseño II: agente de código, voz y contenido generado» |
-| Código en vivo, sin IA | Guías de entrevista | ◐ A medias | AI: Entrevistas de AI engineering | Repaso: código en vivo, estructuras y algoritmos |
-| Código con asistente, y defenderlo | Guías de entrevista | ◐ A medias | AI: Verificar y preparar tu repo para el agente | Repaso: la ronda con asistente de IA |
+| Algoritmos, explicados en voz alta | Guías de entrevista | ◐ A medias | AI: Entrevistas de AI engineering | Repaso: cómo piensa un algoritmo |
+| Defender lo que hizo la IA | Guías de entrevista | ◐ A medias | AI: Verificar y preparar tu repo para el agente | Repaso: auditar un resultado de Claude |
 | Entrevista conductual | Guías de entrevista | ◐ A medias | AI: Entrevistas de AI engineering | Repaso: la entrevista conductual |
 | Portafolio con usuarios | Criterio propio | ✅ Cubierto | AI: Tu portafolio | — |
 
@@ -172,14 +172,14 @@
 
 | Módulo | Lección | Para qué |
 |---|---|---|
-| App con un LLM | TypeScript para apps de IA: tipos, streaming e interfaz | Que te contraten |
+| App con un LLM | La interfaz de una app de IA: streaming, estado y errores | Que te contraten |
 | RAG con evals | Documentos de verdad: PDF, tablas e imágenes | Que te contraten |
 | Medir en serio | ¿Cuántos casos necesita tu eval? Intervalos, jueces y acuerdo | Que te contraten |
 | Medir en serio | Aprender del uso real: feedback, A/B y ciclo de datos | Que te contraten |
 | Producción | IA en la nube de una empresa: Vertex AI, Bedrock y Foundry | Que te contraten |
 | Casos de diseño | Casos de diseño I: asistente con RAG y agente de soporte | Que te contraten |
 | Casos de diseño | Casos de diseño II: agente de código, voz y contenido generado | Que te contraten |
-| Sistemas de modelos | Programar la GPU: núcleos, memoria y compiladores | Doctorado |
+| Sistemas de modelos | Cómo calcula una GPU: núcleos, memoria y compiladores | Doctorado |
 | Sistemas de modelos | Inferencia a escala: separar prefill y decode, y repartir pedidos | Doctorado |
 | Sistemas de modelos | Entrenar un agente: entornos, recompensas y tareas verificables | Doctorado |
 

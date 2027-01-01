@@ -64,7 +64,7 @@ const r = await build({
   entryPoints: { app: join(aqui, "src/main.tsx") },
   bundle: true, minify: true, format: "esm", target: "es2022", jsx: "automatic", outdir: salida, metafile: true, logLevel: "warning",
   define: { "process.env.NODE_ENV": '"production"' },
-  loader: { ".svg": "dataurl", ".py": "text" }, external: ["./fuentes/*", "./fondo/*"], nodePaths: [join(aqui, "node_modules"), join(sitio, "node_modules")], plugins: [formulas],
+  loader: { ".svg": "dataurl" }, external: ["./fuentes/*", "./fondo/*"], nodePaths: [join(aqui, "node_modules"), join(sitio, "node_modules")], plugins: [formulas],
 });
 cpSync(join(aqui, "estatico/index.html"), join(salida, "index.html"));
 cpSync(join(aqui, "estatico/capturas"), join(salida, "capturas"), { recursive: true, force: true });

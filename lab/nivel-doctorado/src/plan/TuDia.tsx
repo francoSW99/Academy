@@ -95,7 +95,7 @@ export function TuDia() {
           </li>
           <li>
             <span className="paso">3</span>
-            <div><h4>Taller <span>10 min</span></h4><p><a href="#taller">Escribe un paso de descenso</a> y pásale las seis pruebas.</p></div>
+            <div><h4>Audita <span>10 min</span></h4><p><a href="#laboratorio">Encuentra el paso malo</a> de un descenso que explota.</p></div>
           </li>
         </ol>
         <div>

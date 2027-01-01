@@ -385,12 +385,12 @@ def fichas(N):
     )
     yield dict(
         id="herramientas-del-ml", curso="ML 04", t="Las herramientas del ML",
-        corrige=[sin],
-        mueve="De `fit` a `predict`, los números viajan de la tabla al modelo y de vuelta. Hoy cambia el texto.",
+        corrige=[sin, "Trae un bloque de código SQL: pasa a palabras y a una figura que filtra y agrupa."],
+        mueve="Al entrenar y al predecir, los números viajan de la tabla al modelo y de vuelta. Hoy cambia el texto.",
         demuestra=("La regla de broadcasting", "Dos formas encajan si, de derecha a izquierda, cada largo es igual o uno de los dos es 1."),
         rehace=[("Harris et al. (2020)", "https://www.nature.com/articles/s41586-020-2649-2", "El paper de NumPy en Nature. Se rehace su figura 1: cómo se recorta, se estira y se suma un arreglo.")],
         falla=("Restar una columna (n, 1) a una lista (n,)", f"NumPy arma {num(N['test'])} × {num(N['test'])} restas sin avisar. El error pasa de {num(N['rmse'], 1)} a {num(N['rmseMal'], 1)} mil USD."),
-        problemas=["Di la forma del resultado de cinco operaciones antes de correrlas.", "Reescribe un ciclo sin `for` y mide cuánto más rápido queda.", "Demuestra que ese error mal hecho siempre vale √(var(ŷ) + var(y) + sesgo²)."],
+        problemas=["Di la forma del resultado de cinco operaciones antes de correrlas.", "Explica por qué calcular la tabla entera de una vez le gana a ir fila por fila.", "Demuestra que ese error mal hecho siempre vale √(var(ŷ) + var(y) + sesgo²)."],
     )
     yield dict(
         id="repaso-datos", curso="ML 05", t="Repaso · Datos",

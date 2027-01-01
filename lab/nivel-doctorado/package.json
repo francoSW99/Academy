@@ -4,7 +4,7 @@
   "description": "Lección de muestra y plan del nivel doctorado. Herramientas propias: no toca el package.json del sitio.",
   "type": "module",
   "scripts": {
-    "comprobar": "python3 datos/comprobar.py && python3 pruebas/taller.py",
+    "comprobar": "python3 datos/comprobar.py",
     "construir": "npm run comprobar && node construir.mjs",
     "probar": "node pruebas/pagina.mjs"
   },

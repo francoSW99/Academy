@@ -170,7 +170,7 @@ FRASES = {
         ("Parte en −{}.", [num(w_opt - 5, 2)]),
     ],
     "leccion/Laboratorio.tsx": [
-        ("{} líneas, sin librerías de ML", [num(len(programa["lineas"]))]),
+        ("{} pasos, sin librerías de ML", [num(len(programa["pasos"]))]),
         ("η = {} está muy por debajo del límite de {}.", ["0,05", LIM]),
         ("con η = {} el teorema 1 promete llegar a {}.", ["0,05", num(w_opt + (1 - 0.05 * lam) ** 10 * (5 - w_opt), 2)]),
     ],

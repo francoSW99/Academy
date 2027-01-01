@@ -12,7 +12,7 @@ import { Lecciones } from "./Lecciones";
 import { Avisos, Mapa } from "./Mapa";
 import { OtrosCursos } from "./OtrosCursos";
 import { TuDia } from "./TuDia";
-import { APP, CAMBIOS, DECISIONES, DOCTORADO, EMPLEO, EVIDENCIA, FASES, RONDAS } from "./textos";
+import { APP, CAMBIOS, DECIDIDO, DECISIONES, DOCTORADO, EMPLEO, EVIDENCIA, FASES, RONDAS } from "./textos";
 
 export const SECCIONES_PLAN = [
   { id: "antes", t: "Antes y después" },
@@ -113,7 +113,7 @@ export function Plan({ r }: { r: Resumen }) {
           </div>
         </Seccion>
 
-        <Seccion id="trabajo" titulo="¿Con esto te contratan en 2027?" clave={<>Hoy, no: hay {N.mlPublicadas} de {N.mlHoy} lecciones de ML publicadas. Con el temario completo te faltaría justo lo que se prueba en la entrevista. El plan lo cierra.</>}>
+        <Seccion id="trabajo" titulo="¿Con esto te contratan en 2027?" clave={<>Hoy, no: hay {N.mlPublicadas} de {N.mlHoy} lecciones de ML publicadas. El plan cierra lo que falta de teoría y criterio. Escribir código a mano, que algunas empresas prueban, queda fuera porque así lo decidiste.</>}>
           <p className="texto">Junté {N.temas} temas que piden los empleos, los exámenes, las entrevistas y los doctorados. Cada casilla es uno. Toca un área para ver sus temas.</p>
           <Mapa />
           <h3 className="sub">Lo que nombran 648 avisos de ML engineer</h3>
@@ -125,12 +125,13 @@ export function Plan({ r }: { r: Resumen }) {
               <ul className="puntos chicos">
                 <li>Cada tema de la lista queda con lección, práctica y prueba.</li>
                 <li>Un programa revisa la lista y falla si un tema queda sin lección.</li>
-                <li>Practicas las siete rondas antes de la entrevista real.</li>
+                <li>Explicas cada algoritmo y defiendes lo que hizo la IA.</li>
               </ul>
             </div>
             <div className="glass-card">
               <h4>Lo que nadie puede asegurar</h4>
               <ul className="puntos chicos">
+                <li><b>Que pases una ronda de código sin IA.</b> Si postulas a una empresa que la pide, se practica aparte.</li>
                 <li><b>Que te contraten «con facilidad».</b> En Estados Unidos, el 6&nbsp;% de los avisos de IA y ML es de entrada.</li>
                 <li>Cuando un aviso dice años, el 64&nbsp;% pide cinco o más.</li>
                 <li>Ahí mismo, los avisos de entrada bajaron 7,5&nbsp;% en un año, en todos los oficios.</li>
@@ -144,14 +145,14 @@ export function Plan({ r }: { r: Resumen }) {
           </ul>
         </Seccion>
 
-        <Seccion id="entrevista" titulo="La entrevista, ronda por ronda" clave="Tu temario explica muy bien. Lo que falta es hacer: escribir, encontrar el error y defender una decisión en voz alta.">
+        <Seccion id="entrevista" titulo="La entrevista, ronda por ronda" clave="Tu temario explica muy bien. Lo que falta es hacer: encontrar el error, auditar a la IA y defender una decisión en voz alta.">
           <div className="apila tabla-caja ancha">
             <table>
               <thead><tr><th scope="col">Ronda</th><th scope="col">Qué te piden</th><th scope="col">Hoy</th><th scope="col">Con el plan</th></tr></thead>
               <tbody>{RONDAS.map((f) => <tr key={f.ronda}><td><b>{f.ronda}</b></td><td data-t="Piden">{f.piden}</td><td data-t="Hoy">{f.hoy}</td><td data-t="Con el plan">{f.plan}</td></tr>)}</tbody>
             </table>
           </div>
-          <p className="texto">Ya hay un ejemplo funcionando: <a href="#taller">escribe un paso de descenso</a> y seis pruebas te dicen qué confundiste.</p>
+          <p className="texto">Ya hay un ejemplo funcionando: <a href="#laboratorio">predice qué hará el algoritmo</a> y encuentra el paso que lo hace explotar.</p>
         </Seccion>
 
         <Seccion id="suma" titulo="Lo que se suma al curso" clave={<>{N.nuevas} lecciones nuevas en ocho módulos: {N.nuevasTrabajo} para que te contraten, {N.nuevasDoctorado} para el nivel de doctorado y una para después.</>}>
@@ -186,7 +187,7 @@ export function Plan({ r }: { r: Resumen }) {
           <OtrosCursos />
         </Seccion>
 
-        <Seccion id="orden" titulo="En qué orden" clave="Primero lo que hoy enseña mal, después las bases, y desde ahí lo que te acerca al trabajo.">
+        <Seccion id="orden" titulo="En qué orden" clave="Primero se mejora por completo lo que ya existe. De sus errores sale el estándar, y con él se crea todo lo demás.">
           <ol className="fases">
             {FASES.map((f, i) => <li key={f.t}><span className="paso">{i + 1}</span><div><h3>{f.t}</h3><p>{f.que}</p><p className="listo"><b>Está listo cuando</b> {f.listo}</p></div></li>)}
           </ol>
@@ -200,11 +201,12 @@ export function Plan({ r }: { r: Resumen }) {
           </ul>
         </Seccion>
 
-        <Seccion id="decisiones" titulo="Lo que decides tú" clave="Cuatro decisiones y mi recomendación en cada una. Si dices «sí a todo», parto por la primera fase.">
+        <Seccion id="decisiones" titulo="Lo que decides tú" clave="Lo que ya decidiste, y las dos preguntas que quedan. Ninguna lección se edita hasta que termines tu feedback.">
+          <ul className="puntos">{DECIDIDO.map((d) => <li key={d.t}><b>{d.t}.</b> {d.que}</li>)}</ul>
           <ol className="decisiones">
             {DECISIONES.map((d, i) => <li key={d.t} className="glass-card"><span className="figura-numero">Decisión {i + 1}</span><h3>{d.t}</h3><p className="reco">Recomiendo: {d.r}.</p><p>{d.porque}</p></li>)}
           </ol>
-          <p className="texto"><b>Y necesito algo de tu computador:</b> 13 de las 14 lecciones de ML publicadas no están en GitHub. Sin esa rama no puedo corregirlas.</p>
+          <p className="texto"><b>Y necesito algo de tu computador:</b> 13 de las 14 lecciones de ML publicadas no están en GitHub. Sin esa rama no puedo mejorarlas.</p>
         </Seccion>
 
         <Seccion id="respaldo" titulo="Respaldo y límites" clave="De dónde sale cada recomendación, y lo que no hice.">

@@ -108,7 +108,7 @@ export function AppNueva({ r }: { r: Resumen }) {
         <div>
           <div className="fila"><span className="insignia">Muestra del Inicio nuevo</span></div>
           <h1>Entiende la IA <em>por dentro</em>.</h1>
-          <p className="bajada">Mueves el modelo, lees la demostración y corres el código. Cada número sale de datos reales.</p>
+          <p className="bajada">Mueves el modelo, lees la demostración y auditas el algoritmo. Cada número sale de datos reales.</p>
           <div className="demo-pie" style={{ marginTop: 26 }}>
             <a className="boton-luz" href="#leccion">Abrir una lección</a>
             <a className="pill" href="#elige-curso">Elegir curso</a>

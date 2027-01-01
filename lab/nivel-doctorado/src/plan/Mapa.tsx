@@ -91,7 +91,7 @@ export function Mapa({ c = ML, inicial = 1 }: { c?: Cobertura; inicial?: number 
       </ul>
       <ul className="leyenda" aria-label="Cómo leer las casillas">
         <li><i className="casilla" data-n="2" />cubierto</li>
-        <li><i className="casilla" data-n="1" />a medias: optativo, de paso o sin código</li>
+        <li><i className="casilla" data-n="1" />a medias: optativo o de paso</li>
         <li><i className="casilla" data-n="0" />{v === 0 ? "sin publicar" : "falta"}</li>
         {v === 2 && <li><i className="casilla" data-n="2" data-nuevo="" />lo suma el plan</li>}
       </ul>
@@ -100,9 +100,9 @@ export function Mapa({ c = ML, inicial = 1 }: { c?: Cobertura; inicial?: number 
 }
 
 const AVISOS: [string, number, string, boolean][] = [
-  ["Python", 76, "Python como lenguaje", false],
+  ["Python", 76, "Python: para qué sirve y qué le pides a la IA", false],
   ["Machine learning", 70, "Validación cruzada, fuga y baseline", false],
-  ["PyTorch", 44, "PyTorch: escribir el bucle completo", false],
+  ["PyTorch", 44, "PyTorch: entender el bucle completo", false],
   ["Modelos de lenguaje", 26, "Servir un LLM: KV cache y lotes", false],
   ["TensorFlow", 25, "TensorFlow y JAX: leerlos y traducirlos", false],
   ["SQL", 18, "SQL avanzado", false],

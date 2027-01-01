@@ -4,17 +4,19 @@
 >
 > Juzga el **temario** por sus títulos y sus notas de origen, no las lecciones escritas: al 2027-01-01 hay 14 de ML publicadas.
 
-**153 temas:** 84 cubiertos, 49 a medias y 20 que faltan.
+**153 temas:** 88 cubiertos, 47 a medias y 18 que faltan.
 
 - **Cubierto:** una lección esencial lo nombra o lo contiene.
-- **A medias:** es optativo, está de paso, se ve sin código, o vive en otro curso sin un puente desde ML.
+- **A medias:** es optativo, está de paso, o vive en otro curso sin un puente desde ML.
 - **Falta:** ninguna lección lo nombra.
 
-**Lo que ya se puede estudiar** (14 lecciones de ML publicadas): 9 temas completos y 6 a medias.
+**Lo que ya se puede estudiar** (14 lecciones de ML publicadas): 10 temas completos y 5 a medias.
+
+**Sin código literal.** Fran decidió el 2027-01-01 que el curso no enseña a escribir código: se entiende el algoritmo y cómo trabaja la IA que lo escribe. Por eso escribir a mano, que piden algunas entrevistas, queda fuera de esta lista. La medición anterior daba 84 cubiertos: la diferencia es el criterio, no lecciones nuevas.
 
 **Cómo leer «quién lo pide».** Sale de índices, temarios, guías de examen y resúmenes del buscador. Falta abrir cada original antes de citarlo en una lección.
 
-**El arreglo:** 30 lecciones nuevas (17 para que te contraten, 12 para el nivel de doctorado y 1 para después), 5 repasos con puente, 9 optativas que pasan a esenciales y 8 lecciones que se amplían.
+**El arreglo:** 28 lecciones nuevas (15 para que te contraten, 12 para el nivel de doctorado y 1 para después), 5 repasos con puente, 9 optativas que pasan a esenciales y 8 lecciones que se amplían.
 
 ## Matemática y estadística
 
@@ -115,7 +117,7 @@
 
 ## Deep learning
 
-14 de 22 cubiertos.
+15 de 22 cubiertos.
 
 | Tema | Quién lo pide | Estado | Dónde está | Arreglo |
 |---|---|---|---|---|
@@ -125,7 +127,7 @@
 | Dropout, weight decay y augmentation | Géron, AWS MLA-C02 | ✅ Cubierto | ML: Regularizar una red: dropout, weight decay y augmentation | — |
 | Learning rate, calendario e hiperparámetros | Géron, AWS MLA-C02, Microsoft AI-300 | ✅ Cubierto | ML: El learning rate y su calendario; ML: Buscar hiperparámetros con método | — |
 | Diagnosticar un entrenamiento | AWS MLA-C02, Géron | ✅ Cubierto | ML: Diagnosticar un entrenamiento por sus curvas | — |
-| PyTorch: escribir el bucle completo | Jobpedia, AI Open Roles, 504 avisos, Clozo | ◐ A medias | ML: PyTorch y tensores, para dirigir al agente | Lección nueva: «ML desde cero II: backprop, softmax estable, atención y muestreo» |
+| PyTorch: entender el bucle completo | Jobpedia, AI Open Roles, 504 avisos, Clozo | ✅ Cubierto | ML: PyTorch y tensores, para dirigir al agente; ML: El ciclo de entrenamiento: épocas, lotes e iteraciones | — |
 | TensorFlow y JAX: leerlos y traducirlos | Jobpedia | ◐ A medias | ML: PyTorch y tensores, para dirigir al agente | Se amplía: «PyTorch y tensores, para dirigir al agente» |
 | Precisión mixta y checkpointing | Géron | ◐ A medias | ML: Entrenar más rápido y más barato: precisión mixta y más (optativa) | Pasa a esencial: «Entrenar más rápido y más barato: precisión mixta y más» |
 | CNN y transfer learning | Géron, Oferta de ML Jr | ✅ Cubierto | ML: Redes convolucionales: de AlexNet a ResNet; ML: Transfer learning y fine-tuning | — |
@@ -161,20 +163,20 @@
 | Servir un LLM: KV cache y lotes | 504 avisos, Clozo | ◐ A medias | AI: Servir un LLM: prefill, decode y KV cache; AI: Muchos usuarios: batching y memoria GPU | Repaso: servir un LLM (KV cache, lotes y cuantización) |
 | Interpretabilidad | Criterio propio | ◐ A medias | ML: Explicar un modelo: importancia de features y SHAP; AI: Interpretabilidad mecanicista (optativa) | Se amplía: «Explicar un modelo: importancia de features y SHAP» |
 
-## Programar
+## Algoritmos y trabajar con IA
 
-1 de 13 cubiertos.
+4 de 13 cubiertos.
 
 | Tema | Quién lo pide | Estado | Dónde está | Arreglo |
 |---|---|---|---|---|
-| Python como lenguaje | Jobpedia, AI Open Roles, Oferta de ML Jr | ◐ A medias | ML: Las herramientas: Python, notebooks, scikit-learn, PyTorch, SQL y R; AI: Python como lenguaje técnico | Lección nueva: «NumPy para ML: formas, broadcasting y vectorizar» |
-| NumPy y pandas sin bucles | Oferta de ML Jr, Clozo | ◐ A medias | DS: Pandas como operaciones | Lección nueva: «NumPy para ML: formas, broadcasting y vectorizar» |
-| Arreglos, hash, punteros y ventanas | Oferta de ML Jr, Meta, Amazon, Chang | ◐ A medias | ML: La entrevista de código: estructuras de datos, algoritmos y SQL en pseudocódigo | Lección nueva: «Estructuras de datos y algoritmos I: arreglos, hash, punteros y ventanas» |
-| Árboles, grafos, heaps y programación dinámica | Meta, Amazon | ◐ A medias | ML: La entrevista de código: estructuras de datos, algoritmos y SQL en pseudocódigo | Lección nueva: «Estructuras de datos y algoritmos II: árboles, grafos, heaps y programación dinámica» |
-| Escribir un modelo clásico desde cero | Clozo, Chang | ✗ Falta | — | Lección nueva: «ML desde cero I: logística, k-medias, árbol y métricas» |
-| Escribir backprop y atención desde cero | Clozo, Stanford CS336 | ◐ A medias | ML: Pre-entrenar un modelo de lenguaje desde cero | Lección nueva: «ML desde cero II: backprop, softmax estable, atención y muestreo» |
-| Encontrar el error en código ajeno | Clozo, Meta | ✗ Falta | — | Lección nueva: «Encuentra el error: un entrenamiento que no aprende» |
-| Programar con un asistente, y revisarlo | Meta | ◐ A medias | AI: Tu primer agente de código; AI: Verificar y preparar tu repo para el agente | Lección nueva: «La ronda con asistente de IA: pedir, revisar y defender el código» |
+| Python: para qué sirve y qué le pides a la IA | Jobpedia, AI Open Roles, Oferta de ML Jr | ✅ Cubierto | ML: Las herramientas: Python, notebooks, scikit-learn, PyTorch, SQL y R; AI: Python como lenguaje técnico | — |
+| Tensores, formas y cálculo sin bucles | Oferta de ML Jr, Clozo | ✅ Cubierto | ML: PyTorch y tensores, para dirigir al agente; DS: Pandas como operaciones | — |
+| Arreglos, hash, punteros y ventanas | Oferta de ML Jr, Meta, Amazon, Chang | ◐ A medias | ML: La entrevista de código: estructuras de datos, algoritmos y SQL en pseudocódigo | Lección nueva: «Cómo piensa un algoritmo I: buscar, ordenar y recordar, con su costo» |
+| Árboles, grafos, heaps y programación dinámica | Meta, Amazon | ◐ A medias | ML: La entrevista de código: estructuras de datos, algoritmos y SQL en pseudocódigo | Lección nueva: «Cómo piensa un algoritmo II: árboles, grafos y programación dinámica» |
+| Seguir backprop y atención paso a paso | Clozo, Stanford CS336 | ✅ Cubierto | ML: Backpropagation; ML: Atención y el Transformer, a fondo | — |
+| Cómo resuelve Claude un problema de ML | Meta | ◐ A medias | AI: El loop del agente: turnos, pasos y quién decide terminar; AI: Tu primer agente de código | Lección nueva: «Cómo resuelve Claude un problema de ML: plan, pasos y comprobación» |
+| Por qué Claude decide lo que decide | Criterio propio | ◐ A medias | AI: Razonamiento: RLVR (optativa); AI: Interpretabilidad mecanicista (optativa) | Lección nueva: «Por qué Claude elige una respuesta, y cuándo no creerle su explicación» |
+| Encontrar por qué un resultado está mal | Clozo, Meta | ◐ A medias | ML: Diagnosticar un entrenamiento por sus curvas; AI: Verificar y preparar tu repo para el agente | Lección nueva: «Auditar un resultado de Claude: de la cifra rara a la causa» |
 | Terminal, Linux y entornos | Criterio propio | ◐ A medias | ML: Las herramientas: Python, notebooks, scikit-learn, PyTorch, SQL y R | Se amplía: «Las herramientas: Python, notebooks, scikit-learn, PyTorch, SQL y R» |
 | Código modular: del notebook a un paquete | AWS MLA-C02, Oferta de ML Jr | ◐ A medias | ML: El ciclo de vida de un modelo en una empresa | Lección nueva: «Probar un sistema de ML: código, datos y modelo» |
 | SQL avanzado | Jobpedia, Oferta de ML Jr, Chang | ✅ Cubierto | ML: Requisito: gestionar datos a escala (SQL avanzado, warehouse, ETL, Spark y la nube); DS: SQL avanzado: funciones de ventana, CTE y optimizar consultas | — |
@@ -259,25 +261,23 @@ Desde el 04-01-2027, a tres lecciones por semana. Se postula desde el 06-09-2027
 
 | Etapa | Lecciones esenciales | Semanas | Desde | Hasta | Terminas con |
 |---|---|---|---|---|---|
-| Bases | 21 | 7 | 2027-01-04 | 2027-02-21 | Escribes una regresión y un paso de descenso sin ayuda |
-| ML clásico y recomendar | 31 | 10 | 2027-02-22 | 2027-05-02 | Comparas tu pronóstico solar con una regla simple |
-| Deep learning | 24 | 8 | 2027-05-03 | 2027-06-27 | Entrenas una red en PyTorch y arreglas una ajena |
+| Bases | 21 | 7 | 2027-01-04 | 2027-02-21 | Explicas un paso de descenso y cómo lo resolvió Claude |
+| ML clásico y recomendar | 30 | 10 | 2027-02-22 | 2027-05-02 | Comparas tu pronóstico solar con una regla simple |
+| Deep learning | 23 | 8 | 2027-05-03 | 2027-06-27 | Diriges el entrenamiento de una red y explicas por qué aprende |
 | Producción y diseño | 24 | 8 | 2027-06-28 | 2027-08-22 | Tu pronóstico corre solo cada día en la nube |
-| Carrera y simulacros | 5 | 2 | 2027-08-23 | 2027-09-05 | Ensayaste las siete rondas con rúbrica |
+| Carrera y simulacros | 5 | 2 | 2027-08-23 | 2027-09-05 | Auditas un resultado de Claude y defiendes tus decisiones |
 
-Son 105 lecciones en 35 semanas. Hoy falta publicar 94.
+Son 103 lecciones en 35 semanas. Hoy falta publicar 92.
 
 ## Lecciones nuevas
 
 | Módulo | Lección | Para qué |
 |---|---|---|
-| Taller de código | NumPy para ML: formas, broadcasting y vectorizar | Que te contraten |
-| Taller de código | Estructuras de datos y algoritmos I: arreglos, hash, punteros y ventanas | Que te contraten |
-| Taller de código | Estructuras de datos y algoritmos II: árboles, grafos, heaps y programación dinámica | Que te contraten |
-| Taller de código | ML desde cero I: logística, k-medias, árbol y métricas | Que te contraten |
-| Taller de código | ML desde cero II: backprop, softmax estable, atención y muestreo | Que te contraten |
-| Taller de código | Encuentra el error: un entrenamiento que no aprende | Que te contraten |
-| Taller de código | La ronda con asistente de IA: pedir, revisar y defender el código | Que te contraten |
+| Algoritmos y cómo trabaja la IA | Cómo piensa un algoritmo I: buscar, ordenar y recordar, con su costo | Que te contraten |
+| Algoritmos y cómo trabaja la IA | Cómo piensa un algoritmo II: árboles, grafos y programación dinámica | Que te contraten |
+| Algoritmos y cómo trabaja la IA | Cómo resuelve Claude un problema de ML: plan, pasos y comprobación | Que te contraten |
+| Algoritmos y cómo trabaja la IA | Por qué Claude elige una respuesta, y cuándo no creerle su explicación | Que te contraten |
+| Algoritmos y cómo trabaja la IA | Auditar un resultado de Claude: de la cifra rara a la causa | Que te contraten |
 | Buscar, recomendar y ordenar | Recomendar a escala: dos torres, candidatos y ranking | Que te contraten |
 | Buscar, recomendar y ordenar | Aprender a ordenar: búsqueda, NDCG, MAP y MRR | Que te contraten |
 | Buscar, recomendar y ordenar | Predecir clics: anuncios, calibración y exploración | Que te contraten |

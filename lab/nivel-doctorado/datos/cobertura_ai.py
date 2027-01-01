@@ -22,7 +22,7 @@ FUENTES = {
 }
 NUEVAS = {
     "App con un LLM": {
-        "typescript-para-ia": ("TypeScript para apps de IA: tipos, streaming e interfaz", 1),
+        "interfaz-de-una-app-de-ia": ("La interfaz de una app de IA: streaming, estado y errores", 1),
     },
     "RAG con evals": {
         "documentos-e-imagenes": ("Documentos de verdad: PDF, tablas e imágenes", 1),
@@ -39,21 +39,21 @@ NUEVAS = {
         "casos-ia-2": ("Casos de diseño II: agente de código, voz y contenido generado", 1),
     },
     "Sistemas de modelos": {
-        "programar-la-gpu": ("Programar la GPU: núcleos, memoria y compiladores", 2),
+        "como-calcula-la-gpu": ("Cómo calcula una GPU: núcleos, memoria y compiladores", 2),
         "inferencia-a-escala": ("Inferencia a escala: separar prefill y decode, y repartir pedidos", 2),
         "entrenar-agentes": ("Entrenar un agente: entornos, recompensas y tareas verificables", 2),
     },
 }
 PUENTES = {
-    "repaso-codigo": ("Repaso: código en vivo, estructuras y algoritmos", "ml+/estructuras-y-algoritmos-1"),
-    "repaso-ronda-ia": ("Repaso: la ronda con asistente de IA", "ml+/ronda-con-ia"),
+    "repaso-algoritmos": ("Repaso: cómo piensa un algoritmo", "ml+/como-piensa-un-algoritmo-1"),
+    "repaso-auditar": ("Repaso: auditar un resultado de Claude", "ml+/auditar-a-claude"),
     "repaso-kubernetes": ("Repaso: Kubernetes, lo justo", "ml+/kubernetes-para-ml"),
     "repaso-conductual": ("Repaso: la entrevista conductual", "ml/entrevista-conductual"),
 }
 AREAS = [
 ("Software", [
     ("Python como lenguaje de trabajo", "av is en", "ai/python-lenguaje-tecnico", "c", ""),
-    ("TypeScript", "av", "ai/proyecto-por-dentro", "m", "+typescript-para-ia"),
+    ("TypeScript: qué resuelve en una app de IA", "av", "ai/proyecto-por-dentro", "m", "+interfaz-de-una-app-de-ia"),
     ("HTTP, APIs y JSON", "aw", "ai/http-apis-json", "c", ""),
     ("Backend, permisos y webhooks", "aw", "ai/backend-y-autenticacion", "c", ""),
     ("Bases de datos y SQL", "av", "ai/bases-de-datos-y-sql", "c", ""),
@@ -129,7 +129,7 @@ AREAS = [
     ("Cuantización", "am c8", "ai/cuantizacion-a-fondo", "c", ""),
     ("Speculative decoding", "c9", "ai/speculative-decoding", "m", "!ai/speculative-decoding"),
     ("Separar prefill y decode", "c8", "", "f", "+inferencia-a-escala"),
-    ("Programar la GPU y compilar", "c8 c9", "ml/gpu-y-memoria", "m", "+programar-la-gpu"),
+    ("Cómo calcula la GPU y qué hace un compilador", "c8 c9", "ml/gpu-y-memoria", "m", "+como-calcula-la-gpu"),
     ("Entrenar en varias GPU", "c8 c9 s6", "ml/entrenamiento-distribuido", "m", ">ml/entrenamiento-distribuido"),
 ]),
 ("Diseñar y entrevistarse", [
@@ -139,8 +139,8 @@ AREAS = [
     ("Caso: agente de código", "en", "", "f", "+casos-ia-2"),
     ("Caso: asistente de voz", "en", "ai/voz-imagen-y-video", "m", "+casos-ia-2"),
     ("Caso: generar imagen o video", "as", "ai/voz-imagen-y-video", "m", "+casos-ia-2"),
-    ("Código en vivo, sin IA", "en", "ai/entrevistas", "m", "↺repaso-codigo"),
-    ("Código con asistente, y defenderlo", "en", "ai/verificar-y-preparar-repo", "m", "↺repaso-ronda-ia"),
+    ("Algoritmos, explicados en voz alta", "en", "ai/entrevistas", "m", "↺repaso-algoritmos"),
+    ("Defender lo que hizo la IA", "en", "ai/verificar-y-preparar-repo", "m", "↺repaso-auditar"),
     ("Entrevista conductual", "en", "ai/entrevistas", "m", "↺repaso-conductual"),
     ("Portafolio con usuarios", "yo", "ai/portafolio", "c", ""),
 ]),

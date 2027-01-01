@@ -47,13 +47,13 @@
 
 | | |
 |---|---|
-| Corrige | La auditoría no encontró errores en esta lección. |
+| Corrige | La auditoría no encontró errores en esta lección. Trae un bloque de código SQL: pasa a palabras y a una figura que filtra y agrupa. |
 | Cómo se mueve hoy | En los 13 cambios de paso, el dibujo queda quieto. |
-| Cómo se va a mover | De `fit` a `predict`, los números viajan de la tabla al modelo y de vuelta. Hoy cambia el texto. |
+| Cómo se va a mover | Al entrenar y al predecir, los números viajan de la tabla al modelo y de vuelta. Hoy cambia el texto. |
 | Qué demuestra | **La regla de broadcasting.** Dos formas encajan si, de derecha a izquierda, cada largo es igual o uno de los dos es 1. |
 | Qué paper lee y rehace | [Harris et al. (2020)](https://www.nature.com/articles/s41586-020-2649-2): El paper de NumPy en Nature. Se rehace su figura 1: cómo se recorta, se estira y se suma un arreglo. |
 | Falla que trae | **Restar una columna (n, 1) a una lista (n,).** NumPy arma 4.128 × 4.128 restas sin avisar. El error pasa de 84,4 a 140,5 mil USD. |
-| Problemas | (1) Di la forma del resultado de cinco operaciones antes de correrlas. (2) Reescribe un ciclo sin `for` y mide cuánto más rápido queda. (3) Demuestra que ese error mal hecho siempre vale √(var(ŷ) + var(y) + sesgo²). |
+| Problemas | (1) Di la forma del resultado de cinco operaciones antes de correrlas. (2) Explica por qué calcular la tabla entera de una vez le gana a ir fila por fila. (3) Demuestra que ese error mal hecho siempre vale √(var(ŷ) + var(y) + sesgo²). |
 
 ## ML 05 · Repaso · Datos
 

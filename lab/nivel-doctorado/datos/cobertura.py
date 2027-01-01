@@ -62,14 +62,13 @@ FUENTES = {
 # ───────────── Lecciones nuevas ─────────────
 # id: (título, prioridad). 1 = para que te contraten · 2 = para el nivel de doctorado · 3 = después
 NUEVAS = {
-    "Taller de código": {
-        "numpy-para-ml": ("NumPy para ML: formas, broadcasting y vectorizar", 1),
-        "estructuras-y-algoritmos-1": ("Estructuras de datos y algoritmos I: arreglos, hash, punteros y ventanas", 1),
-        "estructuras-y-algoritmos-2": ("Estructuras de datos y algoritmos II: árboles, grafos, heaps y programación dinámica", 1),
-        "ml-desde-cero-1": ("ML desde cero I: logística, k-medias, árbol y métricas", 1),
-        "ml-desde-cero-2": ("ML desde cero II: backprop, softmax estable, atención y muestreo", 1),
-        "encuentra-el-error": ("Encuentra el error: un entrenamiento que no aprende", 1),
-        "ronda-con-ia": ("La ronda con asistente de IA: pedir, revisar y defender el código", 1),
+    # Sin código literal (decisión de Fran, 2027-01-01): los algoritmos se siguen con figuras y palabras, no con sintaxis.
+    "Algoritmos y cómo trabaja la IA": {
+        "como-piensa-un-algoritmo-1": ("Cómo piensa un algoritmo I: buscar, ordenar y recordar, con su costo", 1),
+        "como-piensa-un-algoritmo-2": ("Cómo piensa un algoritmo II: árboles, grafos y programación dinámica", 1),
+        "como-resuelve-claude": ("Cómo resuelve Claude un problema de ML: plan, pasos y comprobación", 1),
+        "como-decide-claude": ("Por qué Claude elige una respuesta, y cuándo no creerle su explicación", 1),
+        "auditar-a-claude": ("Auditar un resultado de Claude: de la cifra rara a la causa", 1),
     },
     "Buscar, recomendar y ordenar": {
         "recomendar-a-escala": ("Recomendar a escala: dos torres, candidatos y ranking", 1),
@@ -122,7 +121,7 @@ PUENTES = {
 
 # ───────────── Temas ─────────────
 # (tema, quién lo pide, lecciones con la principal primero, estado, arreglo)
-# estado: c = cubierto (una lección esencial lo nombra o lo contiene) · m = a medias (optativo, de paso, sin código o sin puente) · f = falta
+# estado: c = cubierto (una lección esencial lo nombra o lo contiene) · m = a medias (optativo, de paso o sin puente) · f = falta
 # arreglo: "+id" lección nueva · "↺id" repaso nuevo · "!id" optativa que pasa a esencial · ">id" ampliar una lección que ya está
 AREAS = [
 ("Matemática y estadística", [
@@ -204,7 +203,7 @@ AREAS = [
     ("Dropout, weight decay y augmentation", "ge aw", "ml/regularizar-una-red", "c", ""),
     ("Learning rate, calendario e hiperparámetros", "ge aw ms", "ml/learning-rate ml/hiperparametros", "c", ""),
     ("Diagnosticar un entrenamiento", "aw ge", "ml/diagnosticar-entrenamiento", "c", ""),
-    ("PyTorch: escribir el bucle completo", "jp ao av cz", "ml/pytorch-y-tensores", "m", "+ml-desde-cero-2"),
+    ("PyTorch: entender el bucle completo", "jp ao av cz", "ml/pytorch-y-tensores ml/ciclo-de-entrenamiento", "c", ""),
     ("TensorFlow y JAX: leerlos y traducirlos", "jp", "ml/pytorch-y-tensores", "m", ">ml/pytorch-y-tensores"),
     ("Precisión mixta y checkpointing", "ge", "ml/rendimiento-de-entrenamiento", "m", "!ml/rendimiento-de-entrenamiento"),
     ("CNN y transfer learning", "ge nw", "ml/cnn ml/transfer-learning", "c", ""),
@@ -235,15 +234,15 @@ AREAS = [
     ("Servir un LLM: KV cache y lotes", "av cz", "ai/m-servir ai/m-muchos-usuarios", "m", "↺repaso-servir-llm"),
     ("Interpretabilidad", "yo", "ml/interpretar-un-modelo ai/m-interpretabilidad", "m", ">ml/interpretar-un-modelo"),
 ]),
-("Programar", [
-    ("Python como lenguaje", "jp ao nw", "ml/herramientas-del-ml ai/python-lenguaje-tecnico", "m", "+numpy-para-ml"),
-    ("NumPy y pandas sin bucles", "nw cz", "ds/pandas-como-operaciones", "m", "+numpy-para-ml"),
-    ("Arreglos, hash, punteros y ventanas", "nw me am ch", "ml/entrevista-de-codigo", "m", "+estructuras-y-algoritmos-1"),
-    ("Árboles, grafos, heaps y programación dinámica", "me am", "ml/entrevista-de-codigo", "m", "+estructuras-y-algoritmos-2"),
-    ("Escribir un modelo clásico desde cero", "cz ch", "", "f", "+ml-desde-cero-1"),
-    ("Escribir backprop y atención desde cero", "cz s6", "ml/pre-entrenar", "m", "+ml-desde-cero-2"),
-    ("Encontrar el error en código ajeno", "cz me", "", "f", "+encuentra-el-error"),
-    ("Programar con un asistente, y revisarlo", "me", "ai/primer-agente-de-codigo ai/verificar-y-preparar-repo", "m", "+ronda-con-ia"),
+("Algoritmos y trabajar con IA", [
+    ("Python: para qué sirve y qué le pides a la IA", "jp ao nw", "ml/herramientas-del-ml ai/python-lenguaje-tecnico", "c", ""),
+    ("Tensores, formas y cálculo sin bucles", "nw cz", "ml/pytorch-y-tensores ds/pandas-como-operaciones", "c", ""),
+    ("Arreglos, hash, punteros y ventanas", "nw me am ch", "ml/entrevista-de-codigo", "m", "+como-piensa-un-algoritmo-1"),
+    ("Árboles, grafos, heaps y programación dinámica", "me am", "ml/entrevista-de-codigo", "m", "+como-piensa-un-algoritmo-2"),
+    ("Seguir backprop y atención paso a paso", "cz s6", "ml/backprop ml/atencion-y-transformers", "c", ""),
+    ("Cómo resuelve Claude un problema de ML", "me", "ai/loop-del-agente ai/primer-agente-de-codigo", "m", "+como-resuelve-claude"),
+    ("Por qué Claude decide lo que decide", "yo", "ai/m-razonamiento ai/m-interpretabilidad", "m", "+como-decide-claude"),
+    ("Encontrar por qué un resultado está mal", "cz me", "ml/diagnosticar-entrenamiento ai/verificar-y-preparar-repo", "m", "+auditar-a-claude"),
     ("Terminal, Linux y entornos", "yo", "ml/herramientas-del-ml", "m", ">ml/herramientas-del-ml"),
     ("Código modular: del notebook a un paquete", "aw nw", "ml/del-notebook-a-produccion", "m", "+probar-un-sistema-de-ml"),
     ("SQL avanzado", "jp nw ch", "ml/req-datos-a-escala ds/sql-avanzado", "c", ""),
@@ -385,15 +384,15 @@ numeros = {
 # lecciones nuevas que se suman ahí y semanas. El programa falla si una lección esencial queda fuera o aparece dos veces.
 INICIO = datetime.date(2027, 1, 4)
 ETAPAS = [
-    ("Bases", range(1, 5), ["numpy-para-ml", "estructuras-y-algoritmos-1"], [], 7,
-     "Escribes una regresión y un paso de descenso sin ayuda"),
-    ("ML clásico y recomendar", range(5, 11), ["ml-desde-cero-1", "etiquetar-bien", "recomendar-a-escala", "aprender-a-ordenar", "clics-y-exploracion", "estructuras-y-algoritmos-2"], [], 10,
+    ("Bases", range(1, 5), ["como-piensa-un-algoritmo-1", "como-resuelve-claude"], [], 7,
+     "Explicas un paso de descenso y cómo lo resolvió Claude"),
+    ("ML clásico y recomendar", range(5, 11), ["etiquetar-bien", "recomendar-a-escala", "aprender-a-ordenar", "clics-y-exploracion", "como-piensa-un-algoritmo-2"], [], 10,
      "Comparas tu pronóstico solar con una regla simple"),
-    ("Deep learning", range(11, 17), ["ml-desde-cero-2", "encuentra-el-error"], ["ml/rendimiento-de-entrenamiento"], 8,
-     "Entrenas una red en PyTorch y arreglas una ajena"),
+    ("Deep learning", range(11, 17), ["como-decide-claude"], ["ml/rendimiento-de-entrenamiento"], 8,
+     "Diriges el entrenamiento de una red y explicas por qué aprende"),
     ("Producción y diseño", range(17, 22), ["probar-un-sistema-de-ml", "kubernetes-para-ml", "inferencia-rapida", "hardware-y-costo", "casos-de-diseno-1", "casos-de-diseno-2"],
      ["ml/infraestructura-como-codigo", "ml/devsecops-y-sre"], 8, "Tu pronóstico corre solo cada día en la nube"),
-    ("Carrera y simulacros", range(27, 28), ["ronda-con-ia"], [], 2, "Ensayaste las siete rondas con rúbrica"),
+    ("Carrera y simulacros", range(27, 28), ["auditar-a-claude"], [], 2, "Auditas un resultado de Claude y defiendes tus decisiones"),
 ]
 calendario, dia, puestas = [], INICIO, []
 for t, mods, mas, sube, semanas, con in ETAPAS:
@@ -442,9 +441,11 @@ L = ["# Cobertura: lo que necesita un ML engineer, y dónde lo enseña Academy",
      "> Juzga el **temario** por sus títulos y sus notas de origen, no las lecciones escritas: al 2027-01-01 hay 14 de ML publicadas.", "",
      f"**{len(temas)} temas:** {cuenta['c']} cubiertos, {cuenta['m']} a medias y {cuenta['f']} que faltan.", "",
      "- **Cubierto:** una lección esencial lo nombra o lo contiene.",
-     "- **A medias:** es optativo, está de paso, se ve sin código, o vive en otro curso sin un puente desde ML.",
+     "- **A medias:** es optativo, está de paso, o vive en otro curso sin un puente desde ML.",
      "- **Falta:** ninguna lección lo nombra.", "",
      f"**Lo que ya se puede estudiar** (14 lecciones de ML publicadas): {numeros['listos']} temas completos y {numeros['empezados']} a medias.", "",
+     "**Sin código literal.** Fran decidió el 2027-01-01 que el curso no enseña a escribir código: se entiende el algoritmo y cómo trabaja la IA que lo escribe. "
+     "Por eso escribir a mano, que piden algunas entrevistas, queda fuera de esta lista. La medición anterior daba 84 cubiertos: la diferencia es el criterio, no lecciones nuevas.", "",
      "**Cómo leer «quién lo pide».** Sale de índices, temarios, guías de examen y resúmenes del buscador. Falta abrir cada original antes de citarlo en una lección.", "",
      f"**El arreglo:** {len(NUEVA)} lecciones nuevas ({prioridad[1]} para que te contraten, {prioridad[2]} para el nivel de doctorado y {prioridad[3]} para después), "
      f"{len(PUENTES)} repasos con puente, {len(suben)} optativas que pasan a esenciales y {len(amplian)} lecciones que se amplían.", ""]

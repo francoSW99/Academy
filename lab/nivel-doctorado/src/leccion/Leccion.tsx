@@ -11,7 +11,6 @@ import { Capa, Demostracion, Ec, Enunciado, NIVELES, Profundidad } from "../piez
 import { M, tex, texB } from "../piezas/formula";
 import { Numero, Ordena, Pregunta, Problema } from "../piezas/practica";
 import { Audita, Laboratorio } from "./Laboratorio";
-import { Taller } from "./Taller";
 import { Cita, Referencias } from "./referencias";
 
 const Nota = ({ titulo, children }: { titulo: string; children: ReactNode }) => (
@@ -36,7 +35,7 @@ export const SECCIONES = [
   { id: "referencias", t: "Referencias" },
 ];
 
-const INCLUYE = ["Las cinco ideas, con sus figuras.", "Suma el código, el diagnóstico y un problema.", "Suma los teoremas, las demostraciones, el paper y los problemas difíciles."];
+const INCLUYE = ["Las cinco ideas, con sus figuras.", "Suma el algoritmo, el diagnóstico y un problema.", "Suma los teoremas, las demostraciones, el paper y los problemas difíciles."];
 
 export function Leccion({ d, r }: { d: Distritos; r: Resumen }) {
   const [nivel, setNivel] = useState(3);
@@ -203,13 +202,10 @@ export function Leccion({ d, r }: { d: Distritos; r: Resumen }) {
 
           <section className="bloque idea" id="laboratorio">
             <h2><span>Laboratorio</span></h2>
-            <p className="clave">El mismo descenso, en Python: lo predices, lo corres y lo auditas. Si te preparas para entrevistas, también lo escribes.</p>
-            <Capa nivel={2} titulo="Código" detalle="predecir, correr Python en la página y encontrar un error">
+            <p className="clave">El mismo descenso, como algoritmo: predices qué hará, lo corres y encuentras el paso que lo rompe.</p>
+            <Capa nivel={2} titulo="Algoritmo" detalle="predecir, correr y encontrar el paso malo, sin leer código">
               <Laboratorio d={d} r={r} />
               <Audita r={r} />
-            </Capa>
-            <Capa nivel={2} titulo="Taller" detalle="optativo: escribir la función, como en una entrevista">
-              <Taller d={d} />
             </Capa>
             <Capa nivel={2} titulo="Diagnóstico" detalle="del síntoma a la causa, con su teorema">
               <h3 style={{ fontSize: 21, fontWeight: 600, marginTop: 36 }}>Del síntoma a la causa</h3>

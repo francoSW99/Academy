@@ -9,7 +9,7 @@ const CURSOS = [
   {
     t: "AI Engineering", c: ai, rondas: RONDAS_AI,
     fuerte: "Agentes, RAG y seguridad. Cubre casi todo lo que nombran los avisos y los exámenes de AWS y Microsoft.",
-    falta: "Casos de diseño resueltos, estadística de los evals, TypeScript, plataformas de nube y código en vivo.",
+    falta: "Casos de diseño resueltos, estadística de los evals, la interfaz de una app de IA, plataformas de nube y algoritmos explicados en voz alta.",
     aparte: "Agentes que usan el computador y protocolos entre agentes siguen optativos: casi ningún aviso los nombra.",
   },
   {

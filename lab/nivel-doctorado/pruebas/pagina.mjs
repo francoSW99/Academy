@@ -138,9 +138,9 @@ const piezas = [
   prueba("la auditoría distingue la línea culpable", "laboratorio", {}, async (pg) => {
     const linea = pg.locator("#laboratorio .codigo-lineas > button");
     await linea.nth(4).click();
-    await dice(pg, "#laboratorio .aviso", "No es la línea 5.");
+    await dice(pg, "#laboratorio .aviso", "No es el paso 5.");
     await linea.nth(7).click();
-    await dice(pg, "#laboratorio .aviso", "Esa es.");
+    await dice(pg, "#laboratorio .aviso", "Ese es.");
   }),
   prueba("la demostración avanza sin taparse y termina", "teorema-1", {}, async (pg) => {
     const demo = pg.locator(".demo").first();
@@ -182,9 +182,9 @@ const piezas = [
     await toca(pg, "Ingeniería");
     assert.deepEqual(await cuenta(), [0, 5]);
     await toca(pg, "Esencial");
-    assert.deepEqual(await cuenta(), [0, 9]);
+    assert.deepEqual(await cuenta(), [0, 8]);
     await pg.locator(".capa-cerrada", { hasText: /^Teorema 1/ }).click();
-    assert.deepEqual(await cuenta(), [1, 8]);
+    assert.deepEqual(await cuenta(), [1, 7]);
   }),
   prueba("el menú lateral marca lo que se ve", "leccion", {}, async (pg) => {
     for (const id of ["ruido", "problemas", "referencias"]) {
@@ -295,20 +295,14 @@ const piezas = [
     await pg.locator("#referencias").waitFor({ timeout: 4000 });
     assert.match(await pg.title(), /^Descenso de gradiente/);
   }),
-  prueba("lo que escribes sigue ahí al recargar y al cambiar de vista", "taller", {}, async (pg) => {
-    const editor = pg.locator("#taller textarea");
-    const parte = await editor.inputValue();
-    await editor.fill("def paso(x, y, w, b, eta):\n    return b, w");
+  prueba("lo que respondes sigue ahí al recargar y al cambiar de vista", "laboratorio", {}, async (pg) => {
     await pg.locator("#p1a").fill("0,2");
     await pg.reload({ waitUntil: "networkidle" });
-    assert.match(await editor.inputValue(), /return b, w$/);
+    assert.equal(await pg.locator("#p1a").inputValue(), "0,2");
     await toca(pg, "El plan");
     await pg.locator("#respaldo").waitFor({ timeout: 4000 });
     await toca(pg, "Lección de muestra");
-    assert.match(await editor.inputValue(), /return b, w$/);
     assert.equal(await pg.locator("#p1a").inputValue(), "0,2");
-    await pg.locator("#taller").getByRole("button", { name: "Empezar de nuevo" }).click();
-    assert.equal(await editor.inputValue(), parte);
   }),
   prueba("el tema se cambia y se recuerda", "plan", {}, async (pg) => {
     await toca(pg, "Cambiar a claro");
@@ -331,22 +325,16 @@ await corre([...pantallas, ...piezas]);
 
 // ── Python dentro de la página ──────────────────────────────────────────────────────────────────────────────
 if (process.argv.includes("--python"))
-  await corre([prueba("Python corre en la página y el taller corrige", "laboratorio", {}, async (pg) => {
+  await corre([prueba("el algoritmo corre de verdad en la página", "laboratorio", {}, async (pg) => {
     const guardadas = JSON.parse(readFileSync(join(raiz, "../datos/salidas.json"), "utf8")).corridas;
     for (const [eta, pasa] of [[0.05, "Baja sin rebotar"], [0.2, "Zigzaguea y llega"], [0.3, "Se aleja"]]) {
       await pg.getByRole("textbox", { name: "Tasa de aprendizaje η" }).fill(String(eta));
       await toca(pg, pasa);
-      await toca(pg, "Correr Python");
-      await pg.locator(".salida small", { hasText: "Python corrió" }).waitFor({ timeout: 90000 });
+      await toca(pg, "Correr");
+      await pg.locator(".salida small", { hasText: "Corrió en" }).waitFor({ timeout: 90000 });
       const sale = (await pg.locator("#laboratorio .salida").first().innerText()).split("\n")[0];
       assert.equal(sale, guardadas.find((c) => c.junta === "mean" && c.eta === eta && c.pasos === 10).salida);
       await dice(pg, "#laboratorio .aviso", "Acertaste.");
-    }
-    const editor = pg.getByLabel("Tu código en Python");
-    for (const [junta, texto] of [["np.sum", "sumando"], ["np.mean", "Listo para la entrevista."]]) {
-      await editor.fill(`def paso(x, y, w, b, eta):\n    r = b + w * x - y\n    return w - eta * 2 * ${junta}(r * x), b - eta * 2 * ${junta}(r)\n`);
-      await toca(pg, "Probar mi código");
-      await dice(pg, "#taller .aviso", texto);
     }
   })]);
 

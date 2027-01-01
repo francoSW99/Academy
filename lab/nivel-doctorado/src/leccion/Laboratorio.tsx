@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import programa from "../../datos/programa.json";
 import guardadas from "../../datos/salidas.json";
 import type { Distritos, Resumen } from "../nucleo/descenso";
@@ -39,18 +39,11 @@ export function python(d: Distritos): Promise<Py> {
   return motor;
 }
 
-// ── El código, con colores ──────────────────────────────────────────────────────────────────────────────────
-function pinta(linea: string): ReactNode[] {
-  return linea.split(/(#.*$|"[^"]*"|\b(?:import|as|for|in|print|range)\b|\b\d+(?:\.\d+)?\b)/).map((t, i) => {
-    const clase = /^#/.test(t) ? "cod-c" : /^"/.test(t) ? "cod-s" : /^(import|as|for|in|print|range)$/.test(t) ? "cod-k" : /^\d/.test(t) ? "cod-n" : undefined;
-    return clase ? <span key={i} className={clase}>{t}</span> : t;
-  });
-}
-
+// ── El algoritmo, en palabras: cada paso es una línea del programa que corre ───────────────────────────────────
 const QUE = ["Baja sin rebotar", "Zigzaguea y llega", "Se aleja"];
 const cual = (f: number) => (Math.abs(f) >= 1 ? 2 : f < 0 ? 1 : 0);
 
-/** Predecir con el teorema, correr Python de verdad y comparar. No hay que escribir código: se cambia un número. */
+/** Predecir con el teorema, correr el algoritmo de verdad y comparar. Se lee en palabras; el programa de Python corre por debajo. */
 export function Laboratorio({ d, r }: { d: Distritos; r: Resumen }) {
   const [texto, setTexto] = usarBorrador("eta", "0.25");
   const [pasos, setPasos] = usarBorrador("pasos", "10");
@@ -71,7 +64,7 @@ export function Laboratorio({ d, r }: { d: Distritos; r: Resumen }) {
       py.setStdout({ batched: (s) => sale.push(s) });
       const t0 = performance.now();
       py.runPython(programa.lineas.join("\n").replace("«eta»", String(eta)).replace("«pasos»", String(n)).replace("«junta»", "mean"));
-      setRes({ salida: sale.join("\n"), de: `Python corrió en tu navegador en ${num(performance.now() - t0)} ms.`, eta: eta as number, n: n as number });
+      setRes({ salida: sale.join("\n"), de: `Corrió en tu navegador en ${num(performance.now() - t0)} ms.`, eta: eta as number, n: n as number });
       setEstado("");
     } catch {
       setEstado("falla");
@@ -86,15 +79,15 @@ export function Laboratorio({ d, r }: { d: Distritos; r: Resumen }) {
   return (
     <div className="tarjeta glass-card">
       <p className="rotulo-coral">Predice y corre</p>
-      <p style={{ marginTop: 6, maxWidth: "60ch", fontSize: 18.5, fontWeight: 500, lineHeight: 1.45 }}>Cambia η en el código. Antes de correrlo, di qué va a pasar.</p>
+      <p style={{ marginTop: 6, maxWidth: "60ch", fontSize: 18.5, fontWeight: 500, lineHeight: 1.45 }}>Cambia η en el algoritmo. Antes de correrlo, di qué va a pasar.</p>
       <div className="lab">
         <div className="codigo">
-          <div className="codigo-cabeza"><span>descenso.py</span><span>10 líneas, sin librerías de ML</span></div>
-          <div className="codigo-lineas">
-            {programa.lineas.map((l, i) => {
+          <div className="codigo-cabeza"><span>Descenso de gradiente</span><span>10 pasos, sin librerías de ML</span></div>
+          <div className="codigo-lineas en-palabras">
+            {programa.pasos.map((l, i) => {
               const [antes, despues] = l.split(/«eta»|«pasos»/);
               const campo = l.includes("«eta»") ? <input aria-label="Tasa de aprendizaje η" inputMode="decimal" value={texto} onChange={(e) => cambia(() => setTexto(e.target.value))} /> : l.includes("«pasos»") ? <input aria-label="Cantidad de pasos" inputMode="numeric" value={pasos} onChange={(e) => cambia(() => setPasos(e.target.value))} /> : null;
-              return <div key={i}><i>{i + 1}</i><span>{campo ? <>{pinta(antes)}{campo}{pinta(despues ?? "")}</> : pinta(l.replace("«junta»", "mean"))}</span></div>;
+              return <div key={i}><i>{i + 1}</i><span>{campo ? <>{antes}{campo}{despues}</> : l.replace("«junta»", "Promedia")}</span></div>;
             })}
           </div>
           {res && (
@@ -111,18 +104,18 @@ export function Laboratorio({ d, r }: { d: Distritos; r: Resumen }) {
             ))}
           </div>
           <div className="demo-pie">
-            <button type="button" className="boton-luz" disabled={!vale || dice === null || estado === "cargando"} onClick={corre}>{estado === "cargando" ? "Cargando Python…" : "Correr Python"}</button>
+            <button type="button" className="boton-luz" disabled={!vale || dice === null || estado === "cargando"} onClick={corre}>{estado === "cargando" ? "Cargando…" : "Correr"}</button>
             {guardada && <button type="button" className="pill" disabled={dice === null} onClick={() => setRes({ salida: guardada.salida, de: `Salida guardada de una corrida real (Python ${guardadas.python}, NumPy ${guardadas.numpy}).`, eta: guardada.eta, n: guardada.pasos })}>Ver la salida guardada</button>}
           </div>
           <p className="aviso" style={{ color: "var(--tenue)", fontSize: 14.5 }}>
-            {!vale ? "Usa una η entre 0 y 10, y de 1 a 500 pasos." : estado === "falla" ? "Python no cargó en este navegador. Con η 0,05 · 0,2 · 0,25 · 0,3 y 10 pasos puedes ver la salida guardada." : dice === null ? "Elige primero qué crees que pasa." : "La primera vez baja unos 20 MB y tarda unos segundos."}
+            {!vale ? "Usa una η entre 0 y 10, y de 1 a 500 pasos." : estado === "falla" ? "El cálculo no cargó en este navegador. Con η 0,05 · 0,2 · 0,25 · 0,3 y 10 pasos puedes ver la salida guardada." : dice === null ? "Elige primero qué crees que pasa." : "La primera vez baja unos 20 MB y tarda unos segundos."}
           </p>
           {res && (
             <div className={`aviso entra ${real === dice ? "bien" : "mal"}`} aria-live="polite">
               <b>{real === dice ? "Acertaste." : `No: ${QUE[real as number].toLowerCase()}.`}</b> El factor es 1 − {num(res.eta, 3, false)} · {num(r.lambda, 2)} = {num(1 - res.eta * r.lambda, 3)}. {regimen(1 - res.eta * r.lambda).que}
               <dl className="lecturas" style={{ marginTop: 8 }}>
                 <div><dt>Según el teorema 1</dt><dd>w = {sig(teorema(res.eta, res.n), 4)}</dd></div>
-                <div><dt>Según Python</dt><dd>{res.salida.replace(".", ",").replace("-", "−")}</dd></div>
+                <div><dt>Según el algoritmo</dt><dd>{res.salida.replace(".", ",").replace("-", "−")}</dd></div>
               </dl>
             </div>
           )}
@@ -133,19 +126,19 @@ export function Laboratorio({ d, r }: { d: Distritos; r: Resumen }) {
 }
 
 const PORQUE = [
-  "Esa línea solo carga NumPy.",
-  "Esa línea lee los distritos. Los datos son los mismos de antes.",
-  "Esa línea centra el ingreso. Está bien: así b y w no se estorban.",
+  "Ese paso solo prepara el cálculo.",
+  "Ese paso lee los distritos. Los datos son los mismos de antes.",
+  "Ese paso centra el ingreso. Está bien: así b y w no se estorban.",
   "Con el ingreso centrado, el mejor b es el promedio del precio. Está bien.",
   "η = 0,05 está muy por debajo del límite de 0,277. La tasa no es el problema.",
   "Diez pasos bastan para llegar cerca. Está bien.",
   "El error se calcula bien: lo predicho menos lo real.",
   "",
   "El signo es correcto: se resta la pendiente.",
-  "Esa línea solo imprime.",
+  "Ese paso solo muestra el resultado.",
 ];
 
-/** Encontrar el error de otro: la habilidad que más se usa cuando el código lo escribe una máquina. */
+/** Encontrar el paso malo de otro: la habilidad que más se usa cuando el código lo escribe una máquina. */
 export function Audita({ r }: { r: Resumen }) {
   const [toca, setToca] = useState<number | null>(null);
   const mala = programa.lineas.findIndex((l) => l.includes("«junta»"));
@@ -154,14 +147,14 @@ export function Audita({ r }: { r: Resumen }) {
   return (
     <div className="tarjeta glass-card">
       <p className="rotulo-coral">Audita</p>
-      <p style={{ marginTop: 6, maxWidth: "60ch", fontSize: 18.5, fontWeight: 500, lineHeight: 1.45 }}>Este programa se ve igual, usa η = 0,05 y explota. Toca la línea culpable.</p>
+      <p style={{ marginTop: 6, maxWidth: "60ch", fontSize: 18.5, fontWeight: 500, lineHeight: 1.45 }}>Este algoritmo se ve igual, usa η = 0,05 y explota. Toca el paso culpable.</p>
       <div className="lab">
         <div className="codigo">
-          <div className="codigo-cabeza"><span>descenso_2.py</span><span>salida real</span></div>
-          <div className="codigo-lineas">
-            {programa.lineas.map((l, i) => (
+          <div className="codigo-cabeza"><span>El mismo descenso, con un error</span><span>salida real</span></div>
+          <div className="codigo-lineas en-palabras">
+            {programa.pasos.map((l, i) => (
               <button key={i} type="button" data-estado={toca === i ? (bien ? "bien" : "mal") : undefined} onClick={() => setToca(i)}>
-                <i>{i + 1}</i><span>{pinta(l.replace("«eta»", "0.05").replace("«pasos»", "10").replace("«junta»", "sum"))}</span>
+                <i>{i + 1}</i><span>{l.replace("«eta»", "0,05").replace("«pasos»", "10").replace("«junta»", "Suma")}</span>
               </button>
             ))}
           </div>
@@ -172,7 +165,7 @@ export function Audita({ r }: { r: Resumen }) {
             <p className="aviso" style={{ marginTop: 0, color: "var(--tenue)" }}>Pista: con η = 0,05 el teorema 1 promete llegar a 41,38. ¿Qué tendría que cambiar para que el límite quede bajo 0,05?</p>
           ) : bien ? (
             <div className="aviso bien entra" style={{ marginTop: 0 }}>
-              <b>Esa es.</b> <code>np.sum</code> suma los {num(r.n)} distritos en vez de promediarlos.
+              <b>Ese es.</b> Suma los {num(r.n)} distritos en vez de promediarlos.
               <dl className="lecturas" style={{ marginTop: 8 }}>
                 <div><dt>La curvatura queda</dt><dd>{num(r.n)} veces más grande</dd></div>
                 <div><dt>El límite de η baja a</dt><dd>{num(2 / (r.lambda * r.n), 7)}</dd></div>
@@ -181,7 +174,7 @@ export function Audita({ r }: { r: Resumen }) {
               <p style={{ marginTop: 10 }}>En la práctica pasa igual: si la pérdida suma en vez de promediar, cambiar el tamaño del lote te cambia la η sin avisar.</p>
             </div>
           ) : (
-            <p className="aviso mal entra" key={toca} style={{ marginTop: 0 }}><b>No es la línea {toca + 1}.</b> {PORQUE[toca]}</p>
+            <p className="aviso mal entra" key={toca} style={{ marginTop: 0 }}><b>No es el paso {toca + 1}.</b> {PORQUE[toca]}</p>
           )}
         </div>
       </div>

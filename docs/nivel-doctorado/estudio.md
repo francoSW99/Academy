@@ -1,6 +1,6 @@
 # Academy, a nivel de doctorado: estudio y plan
 
-> Propuesta del 1 de enero de 2027. No cambia lecciones ni publica nada: espera la aprobación de Fran.
+> Propuesta del 1 de enero de 2027, ajustada ese día con las decisiones de Fran (sección 8). No cambia lecciones ni publica nada: ninguna se edita hasta que Fran termine su feedback.
 
 | Qué | Dónde |
 |---|---|
@@ -13,10 +13,12 @@
 ## En corto
 
 - **Hoy las lecciones explican bien y se dejan tocar.** Les falta lo que pide un doctorado: demostrar, leer papers y medir.
-- **También les falta lo que pide una entrevista:** escribir código, encontrar errores y diseñar en voz alta.
-- **Hoy no alcanza para trabajar como ML engineer.** De 153 temas del oficio, 9 se pueden estudiar completos: hay 14 de 121 lecciones de ML publicadas.
-- **Terminar el temario actual tampoco basta.** Cubre 84 temas, deja 49 a medias y 20 sin lección.
-- **Con el plan, los 153 quedan con lección.** Suma 30 lecciones y 5 repasos, amplía 8 y pasa 9 optativas a esenciales.
+- **También les falta criterio:** encontrar errores, auditar lo que hace la IA y diseñar en voz alta.
+- **Sin código literal:** se entienden los algoritmos y cómo Claude trabaja y decide. No se estudia Python.
+- **El orden:** primero se mejoran por completo las 15 lecciones publicadas; de sus errores sale el estándar para crear el resto.
+- **Hoy no alcanza para trabajar como ML engineer.** De 153 temas del oficio, 10 se pueden estudiar completos: hay 14 de 121 lecciones de ML publicadas.
+- **Terminar el temario actual tampoco basta.** Cubre 88 temas, deja 47 a medias y 18 sin lección.
+- **Con el plan, los 153 quedan con lección.** Suma 28 lecciones y 5 repasos, amplía 8 y pasa 9 optativas a esenciales.
 - **Los otros dos cursos** cubren casi todo el trabajo diario. Les faltan partes de la entrevista y del doctorado: 10 lecciones en AI Engineering y 9 en Data Science.
 - **Nadie puede asegurar un contrato.** Lo que sí se puede asegurar está en la sección 5.
 
@@ -53,7 +55,7 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 | **Fórmulas** | Se dibujan al construir. Un color por idea, y una ficha por símbolo con su valor | `piezas/formula.tsx`, `leccion/simbolos.tsx` |
 | **Gráficos** | Un solo componente: ejes con nombre y unidad, letra de 13 px o más, lectura con dedo, cursor o teclado, y tabla de valores | `piezas/Grafico.tsx` |
 | **Animación** | La figura es una función del tiempo. Un solo reloj: corre en bucle, se pausa, se arrastra y va paso a paso | `piezas/pelicula.tsx` |
-| **Código** | El programa se predice, se corre en la página y se audita: trae un error que hay que encontrar | `leccion/Laboratorio.tsx` |
+| **Algoritmo** | Se lee en palabras, paso a paso. Se predice, se corre en la página y se audita: trae un paso malo que hay que encontrar | `leccion/Laboratorio.tsx` |
 | **Práctica** | Tres problemas: aplicar, decidir y demostrar. Con pistas, solución y aviso del error típico | `piezas/practica.tsx` |
 | **Investigación** | Un paper por lección de técnica: qué dice, una figura rehecha, qué no prueba y qué sigue abierto | `figuras/FigBorde.tsx` |
 | **Presentación** | Título propio, tiempo real, índice, versión, fecha y cómo citarla | `leccion/Leccion.tsx` |
@@ -64,7 +66,7 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 | Profundidad | Qué muestra |
 |---|---|
 | Esencial | Las ideas, con sus figuras y preguntas |
-| Ingeniería | Suma el código, el taller, el diagnóstico y un problema |
+| Ingeniería | Suma el algoritmo, el diagnóstico y un problema |
 | Doctorado | Suma los teoremas, las demostraciones, el paper y los problemas difíciles |
 
 **El mismo molde en los tres cursos:** una pregunta de ingeniería, la fórmula que la responde y la medición encima. El plan trae un ejemplo de AI Engineering (memoria de un LLM al servirlo) y uno de Data Science (tamaño de un experimento A/B).
@@ -73,10 +75,10 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 
 ### Cómo pasa a la app
 
-1. **Tipos:** `Trozo` (`src/ruta/tipos.ts`) suma `formula`, `formal`, `codigo`, `problema` y `capa`. Lo que ya existe sigue funcionando.
+1. **Tipos:** `Trozo` (`src/ruta/tipos.ts`) suma `formula`, `formal`, `algoritmo`, `problema` y `capa`. Lo que ya existe sigue funcionando.
 2. **Fórmulas:** KaTeX corre al construir el sitio. El navegador recibe el resultado, no la librería.
 3. **Figuras:** el gráfico y el reloj pasan a `src/componentes/`. Cada escena vieja se cambia cuando su lección sube de nivel, no antes.
-4. **Python en la página:** se carga solo al tocarlo. Son unos 19 MB sin comprimir, servidos desde el propio sitio: no cuesta tokens ni usa servidor.
+4. **El algoritmo corre de verdad:** Python va por debajo, no se muestra, y se carga solo al tocarlo. Son unos 19 MB sin comprimir, servidos desde el propio sitio: no cuesta tokens ni usa servidor.
 5. **Título y tiempo:** `generateMetadata` en la página de lección, y `lectura.ts` cuenta todos los trozos.
 6. **Pruebas:** `npm run publicar` las corre primero. Un número que no coincide o una falla de accesibilidad detienen la publicación.
 
@@ -117,22 +119,24 @@ La referencia es el doctorado en ML de Carnegie Mellon: su núcleo (10-715 y 36-
 | ML clásico | 16 | 14 | 1 | 1 |
 | Recomendar y buscar | 6 | 1 | 2 | 3 |
 | Evaluar y experimentar | 12 | 9 | 3 | 0 |
-| Deep learning | 22 | 14 | 7 | 1 |
+| Deep learning | 22 | 15 | 6 | 1 |
 | Modelos de lenguaje | 12 | 5 | 7 | 0 |
-| **Programar** | 13 | **1** | 10 | 2 |
+| **Algoritmos y trabajar con IA** | 13 | **4** | 9 | 0 |
 | Datos a escala | 8 | 7 | 1 | 0 |
 | Producción | 18 | 10 | 7 | 1 |
 | Diseñar sistemas | 8 | 3 | 3 | 2 |
 | Investigar y trabajar | 10 | 8 | 1 | 1 |
-| **Total** | **153** | **84** | **49** | **20** |
+| **Total** | **153** | **88** | **47** | **18** |
 
-**Lo más débil es programar.** El temario explica y dirige, pero casi no hace escribir. En la entrevista se escribe.
+**El conteo cambió por el criterio, no por lecciones nuevas.** Antes eran 84 cubiertos, porque la lista exigía escribir código. Ahora exige entender el algoritmo y auditar a la IA.
+
+**Lo que queda fuera:** escribir código a mano. Algunas empresas lo prueban en la entrevista; si Fran postula a una, se practica aparte.
 
 ### Lo que se suma
 
 | Módulo nuevo | Lecciones | Para qué |
 |---|---|---|
-| Taller de código | 7 | Que te contraten |
+| Algoritmos y cómo trabaja la IA | 5 | Que te contraten |
 | Buscar, recomendar y ordenar | 3 | Que te contraten |
 | Producción a fondo | 5 | Que te contraten (4) y AWS, para después (1) |
 | Casos de diseño | 2 | Que te contraten |
@@ -141,7 +145,18 @@ La referencia es el doctorado en ML de Carnegie Mellon: su núcleo (10-715 y 36-
 | Optimización | 3 | Doctorado |
 | Inferencia probabilística | 4 | Doctorado |
 
-El curso de ML pasa de 121 a 156 lecciones, contando los repasos. La salida de Industria pasa de 85 a 105 esenciales.
+El curso de ML pasa de 121 a 154 lecciones, contando los repasos. La salida de Industria pasa de 85 a 103 esenciales.
+
+**El módulo «Algoritmos y cómo trabaja la IA»** reemplaza al taller de código:
+
+| Lección | Qué se entiende |
+|---|---|
+| Cómo piensa un algoritmo I y II | La idea de cada algoritmo, su costo y cuándo conviene. Con figuras, sin sintaxis |
+| Cómo resuelve Claude un problema de ML | Cómo lee el contexto, arma un plan, usa herramientas y comprueba |
+| Por qué Claude elige una respuesta | Qué viene del entrenamiento y qué del contexto, y por qué su explicación puede no ser la causa real |
+| Auditar un resultado de Claude | De la cifra rara a la causa: datos, fuga, métrica o supuesto |
+
+AI Engineering ya enseña el loop del agente a fondo. Estas lecciones lo aplican a un problema de ML y enlazan hacia allá.
 
 ### Los otros dos cursos
 
@@ -152,7 +167,7 @@ Medidos con las mismas reglas que ML. AI Engineering se juzgó además por las f
 | AI Engineering | 79 | 49 | 26 | 4 | 10 (7 de trabajo, 3 de doctorado) | 126 → 140 |
 | Data Science | 56 | 37 | 12 | 7 | 9 (7 de trabajo, 2 de doctorado) | 65 → 77 |
 
-- **AI Engineering:** faltan casos de diseño resueltos, estadística de los evals, TypeScript, plataformas de nube y código en vivo.
+- **AI Engineering:** faltan casos de diseño resueltos, estadística de los evals, la interfaz de una app de IA, plataformas de nube y algoritmos explicados en voz alta.
 - **Data Science:** faltan A/B que engañan, causalidad moderna, supervivencia, el caso de producto y teoría estadística.
 
 ### Lo que se puede asegurar, y lo que no
@@ -160,7 +175,7 @@ Medidos con las mismas reglas que ML. AI Engineering se juzgó además por las f
 | El plan completo asegura | Nadie puede asegurar |
 |---|---|
 | Cada tema de la lista queda con lección, práctica y prueba | Que te contraten «con facilidad» |
-| Practicas las siete rondas antes de la entrevista real | Cuántos avisos de entrada habrá en 2027 |
+| Explicas cada algoritmo y defiendes lo que hizo la IA | Que pases una ronda de código sin IA, ni cuántos avisos de entrada habrá en 2027 |
 | Llegas con un sistema que funciona hace meses, con código y métricas | Que ese proyecto reemplace los años que pide un aviso |
 
 **El mercado, hoy:** en Estados Unidos, el 6 % de los avisos de IA y ML es de entrada. De los que dicen años, el 64 % pide cinco o más. Por eso el plan pone el proyecto vivo y la práctica de entrevista al mismo nivel que las lecciones.
@@ -172,13 +187,13 @@ Es la salida de Industria, a tres lecciones por semana desde el lunes 4 de enero
 | Etapa | Lecciones | Publicadas hoy | Desde | Hasta |
 |---|---|---|---|---|
 | Bases | 21 | 11 | 4 de enero | 21 de febrero |
-| ML clásico y recomendar | 31 | 0 | 22 de febrero | 2 de mayo |
-| Deep learning | 24 | 0 | 3 de mayo | 27 de junio |
+| ML clásico y recomendar | 30 | 0 | 22 de febrero | 2 de mayo |
+| Deep learning | 23 | 0 | 3 de mayo | 27 de junio |
 | Producción y diseño | 24 | 0 | 28 de junio | 22 de agosto |
 | Carrera y simulacros | 5 | 0 | 23 de agosto | 5 de septiembre |
 
 - **El proyecto queda vivo** el 9 de agosto y **se postula** desde el 6 de septiembre.
-- **Supone que las lecciones existen.** Faltan 94 de las 105 por publicar: ese es el verdadero límite.
+- **Supone que las lecciones existen.** Faltan 92 de las 103 por publicar, y antes van las 15 mejoras: ese es el verdadero límite. Las fechas se recalculan al cerrar la fase 1.
 - **A dos por semana** se termina en enero de 2028.
 - **No incluye** las 12 lecciones de doctorado ni la salida de Research: vienen después.
 
@@ -186,15 +201,17 @@ Es la salida de Industria, a tres lecciones por semana desde el lunes 4 de enero
 
 | Fase | Qué se hace | Está lista cuando |
 |---|---|---|
-| 1. Corregir | Los 9 errores de fondo de abajo | Cada número corregido pasa por NumPy |
-| 2. Las bases en la app | Fórmulas, teoremas, gráfico, reloj, código, problemas y pruebas. Después, tu día, el repaso y el buscador | Descenso de gradiente está publicada con el molde nuevo y la app dice qué toca hoy |
-| 3. El taller de código | Corre en paralelo: una función por cada técnica | Se resuelve sin ayuda un problema nuevo de cada tipo |
-| 4. Módulo por módulo | La lección publicada sube de nivel antes de la que se apoya en ella. Primero, lo de Industria | El mapa se ve completo en «Ya publicado» |
-| 5. Proyecto, réplicas y simulacros | Pronóstico solar en producción, papers replicados y entrevistas con rúbrica | Hay un sistema vivo durante meses que otra persona puede revisar |
+| 1. Mejorar por completo lo que existe | Las 15 lecciones publicadas: errores, animaciones, gráficos y profundidad académica. «Descenso de gradiente» va primero y estrena las piezas comunes | Las 15 cumplen su ficha y cada número pasa por NumPy |
+| 2. Aprender de los errores | Por lección se anota qué estaba mal, por qué pasó y qué lo habría evitado | Cada error repetido tiene una regla o una prueba que lo detiene |
+| 3. Fijar el estándar | La guía de lecciones, las piezas y las pruebas se reescriben con lo aprendido | Fran aprueba el estándar y una lección nueva lo cumple entera |
+| 4. Crear el resto, módulo por módulo | Las lecciones que faltan nacen con el estándar. Primero, lo de Industria | El mapa se ve completo en «Ya publicado» |
+| 5. Proyecto, réplicas y simulacros | En su sección propia: pronóstico solar en producción, papers replicados y entrevistas con rúbrica | Hay un sistema vivo durante meses que otra persona puede revisar |
+
+**Nada de esto empieza** hasta que Fran diga que terminó su feedback.
 
 **Lo que frena la fase 1:** de las 14 lecciones de ML publicadas, solo «El mapa del ML» está en GitHub (`curso-ml`). Las otras 13 hay que subirlas desde el computador de Fran.
 
-### Fase 1: los 9 errores de fondo
+### Dentro de la fase 1: los 9 errores de fondo
 
 | # | Lección | Qué dice | Qué es |
 |---|---|---|---|
@@ -208,18 +225,24 @@ Es la salida de Industria, a tres lecciones por semana desde el lunes 4 de enero
 | 8 | Álgebra lineal | «Las columnas de V son los componentes principales» | Solo si antes se restó el promedio de cada columna |
 | 9 | Cómo funciona un LLM | La ventana es lo que el modelo lee, de «cientos de miles de tokens» | También entra lo que escribe. La mayoría de los modelos de Claude llega a 1 millón |
 
-El resto de la auditoría son detalles de etiquetas, unidades y pies de figura. Se corrigen cuando a cada lección le toque subir de nivel.
+El resto de la auditoría son detalles de etiquetas, unidades y pies de figura. Se corrigen en la misma fase, lección por lección.
 
 ## 8. Lo que decide Fran
 
+**Ya decidido, el 1 de enero de 2027:**
+
+- **Sin código literal.** No se estudia Python ni se escribe código, salvo que algo sea muy urgente. Se entienden los algoritmos y cómo Claude trabaja, decide y llega a un resultado.
+- **Primero, lo que ya existe.** Se mejora por completo y de ahí sale el estándar para el resto.
+- **Los problemas van en la sección de proyectos.** Las lecciones son la teoría necesaria.
+
+**Quedan dos preguntas:**
+
 | Pregunta | Recomiendo | Por qué | Qué regla cambia |
 |---|---|---|---|
-| ¿Escribes código? | Sí, en un taller aparte | En la entrevista se escribe. Las lecciones siguen igual: predecir, correr y auditar | «Sin código a mano», en la misión y en la sección 4 de la guía de lecciones, y la frase del Inicio. Seguirían valiendo para las lecciones, no para el taller |
 | ¿Con qué profundidad abre una lección? | Ingeniería | Las demostraciones y los papers quedan a un toque | Ninguna |
-| ¿Se suman las 30 lecciones de ML? | Sí, primero las 17 del trabajo | Sin ellas quedan temas de entrevista sin cubrir | Crece el temario aprobado. No se quita nada. Las 19 de los otros dos cursos siguen la misma regla |
-| ¿Se parte por los errores? | Sí, ahora | Son pocos y enseñan algo falso | Ninguna |
+| ¿Se suman las 28 lecciones de ML? | Sí, primero las 15 del trabajo, después de la fase 3 | Sin ellas quedan temas sin cubrir | Crece el temario aprobado. No se quita nada. Las 19 de los otros dos cursos siguen la misma regla |
 
-La del código retoma la decisión 7 de `docs/roadmap/ml-dl/feedback.md`: pseudocódigo ahora, y a mano «más adelante».
+La decisión 7 de `docs/roadmap/ml-dl/feedback.md` dejaba practicar código a mano para «más adelante». Con esto queda fuera del curso.
 
 ## 9. Lo que no cambia
 
@@ -248,7 +271,7 @@ Las de cada oficio están al final de [`cobertura.md`](cobertura.md), [`cobertur
 
 | Qué dice | Qué cambia aquí | Fuente |
 |---|---|---|
-| 52 ingenieros aprendieron una librería: con IA sacaron 50 % en la prueba; a mano, 67 % | Primero se predice o se escribe; la IA llega después | [Shen y Tamkin (2026)](https://www.anthropic.com/research/AI-assistance-coding-skills). Leída. Son de Anthropic, que hace Claude |
+| 52 ingenieros aprendieron una librería: con IA sacaron 50 % en la prueba; a mano, 67 % | Primero se predice qué hará el algoritmo; después se mira qué hizo la IA | [Shen y Tamkin (2026)](https://www.anthropic.com/research/AI-assistance-coding-skills). Leída. Son de Anthropic, que hace Claude |
 | Con un chat libre se practicó mejor, pero sin él se rindió 17 % menos | Pistas por pasos, nunca la respuesta de entrada | [Bastani et al. (2025)](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html). Resumen |
 | Animar ayuda poco en promedio (g = 0,23) | Solo se anima cuando el cambio es la idea | [Berney y Bétrancourt (2016)](https://archive-ouverte.unige.ch/unige:92234). Resumen |
 | Una transición ayuda a seguir qué cambió en un gráfico | Nada salta | [Heer y Robertson (2007)](https://par.nsf.gov/servlets/purl/10172013). Resumen |

@@ -125,8 +125,8 @@
 | Tema | Quién lo pide | Estado | Dónde está | Arreglo |
 |---|---|---|---|---|
 | Caso de producto en vivo | Meta, Google | ◐ A medias | DS: La entrevista de data scientist: SQL, estadística, experimentos y producto | Lección nueva: «El caso de producto: una métrica cayó, ¿por qué?» |
-| SQL contra el reloj | Meta, Google | ◐ A medias | DS: La entrevista de data scientist: SQL, estadística, experimentos y producto | Lección nueva: «SQL en vivo: ventanas y cohortes contra el reloj» |
-| Python en vivo | Criterio propio | ◐ A medias | DS: Repaso: Python como lenguaje técnico | Repaso: Python en vivo, estructuras y algoritmos |
+| Pensar una consulta sin escribirla | Meta, Google | ◐ A medias | DS: La entrevista de data scientist: SQL, estadística, experimentos y producto | Lección nueva: «Pensar una consulta: ventanas y cohortes, paso a paso» |
+| Algoritmos, explicados en voz alta | Criterio propio | ◐ A medias | DS: Repaso: Python como lenguaje técnico | Repaso: cómo piensa un algoritmo |
 | Entrevista conductual | Meta | ✅ Cubierto | DS: Repaso: CV, portafolio y la entrevista conductual | — |
 | Estudio reproducible | Criterio propio | ✅ Cubierto | DS: Un estudio que otro puede repetir: pre-registro, datos y código abiertos; DS: Reportes reproducibles: notebooks, git y análisis que se vuelven a correr solos | — |
 | Ética y privacidad | Criterio propio | ✅ Cubierto | DS: Ética de datos y privacidad | — |
@@ -141,7 +141,7 @@
 | Causa sin experimento | Control sintético y experimentos por región | Que te contraten |
 | Métricas y producto | Cuánto dura y cuánto vale un cliente: supervivencia, abandono y LTV | Que te contraten |
 | Tu carrera | El caso de producto: una métrica cayó, ¿por qué? | Que te contraten |
-| Tu carrera | SQL en vivo: ventanas y cohortes contra el reloj | Que te contraten |
+| Tu carrera | Pensar una consulta: ventanas y cohortes, paso a paso | Que te contraten |
 | Estadística de doctorado | El modelo lineal como inferencia: contrastes, ANOVA y errores robustos | Doctorado |
 | Estadística de doctorado | Probabilidad con rigor: medida, convergencia y martingalas | Doctorado |
 
