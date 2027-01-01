@@ -1,6 +1,8 @@
-# Academy, a nivel de doctorado: estudio y plan
+# Plan para mejorar Academy
 
 > Propuesta del 1 de enero de 2027, ajustada ese día con las decisiones de Fran (sección 8). No cambia lecciones ni publica nada: ninguna se edita hasta que Fran termine su feedback.
+
+**No es una sección nueva del sitio.** Es el borrador del plan: todo lo que propone va dentro de las lecciones que Academy ya tiene.
 
 | Qué | Dónde |
 |---|---|
@@ -72,6 +74,21 @@ Todo se midió en el sitio publicado, versión del 14 de diciembre de 2026. Los 
 **El mismo molde en los tres cursos:** una pregunta de ingeniería, la fórmula que la responde y la medición encima. El plan trae un ejemplo de AI Engineering (memoria de un LLM al servirlo) y uno de Data Science (tamaño de un experimento A/B).
 
 **Lección por lección:** [`lecciones.md`](lecciones.md) dice qué se corrige, cómo se mueve, qué demuestra, qué paper rehace y qué falla trae cada una de las 15.
+
+### Que se vea, no que se lea
+
+La gran condición de Fran: matemática avanzada, demostraciones y teoría, pero visual, didáctico y entretenido. Una lección que no la cumple no se publica.
+
+| Regla | En la lección | Cómo se comprueba |
+|---|---|---|
+| Primero se ve | Cada idea abre con una figura que se mueve; la fórmula llega después | Ninguna idea empieza con texto largo |
+| Poco texto | Puntos y frases cortas; lo que sobra, detrás de un toque | Un programa marca todo texto visible de más de 30 palabras |
+| Demostrar es mover | Cada línea de la demostración cambia la figura de al lado | Una línea sin su cambio no pasa |
+| Tú haces algo | Predecir, arrastrar, buscar el paso malo | Al menos un reto corto por idea |
+| Una historia real | Parte de un problema con datos reales y lo resuelve al final | La pregunta del inicio tiene respuesta al cierre |
+| En tramos cortos | Una idea, unos 5 minutos | Fran estudia una lección y dice dónde se aburrió |
+
+Los límites de 30 palabras y 5 minutos son propuestas. A la lección de muestra le quedan 7 textos sobre el límite; el más largo tiene 47 palabras. El programa que lo revisa se escribe en la fase 1.
 
 ### Cómo pasa a la app
 
@@ -201,8 +218,8 @@ Es la salida de Industria, a tres lecciones por semana desde el lunes 4 de enero
 
 | Fase | Qué se hace | Está lista cuando |
 |---|---|---|
-| 1. Mejorar por completo lo que existe | Las 15 lecciones publicadas: errores, animaciones, gráficos y profundidad académica. «Descenso de gradiente» va primero y estrena las piezas comunes | Las 15 cumplen su ficha y cada número pasa por NumPy |
-| 2. Aprender de los errores | Por lección se anota qué estaba mal, por qué pasó y qué lo habría evitado | Cada error repetido tiene una regla o una prueba que lo detiene |
+| 1. Mejorar por completo lo que existe | Las 15 lecciones publicadas: errores, animaciones, gráficos y profundidad académica, siempre más visual y con menos texto. «Descenso de gradiente» va primero y estrena las piezas comunes | Las 15 cumplen su ficha y cada número pasa por NumPy |
+| 2. Aprender de los errores | Por lección se anota qué estaba mal, qué aburría, por qué pasó y qué lo habría evitado | Cada error repetido tiene una regla o una prueba que lo detiene |
 | 3. Fijar el estándar | La guía de lecciones, las piezas y las pruebas se reescriben con lo aprendido | Fran aprueba el estándar y una lección nueva lo cumple entera |
 | 4. Crear el resto, módulo por módulo | Las lecciones que faltan nacen con el estándar. Primero, lo de Industria | El mapa se ve completo en «Ya publicado» |
 | 5. Proyecto, réplicas y simulacros | En su sección propia: pronóstico solar en producción, papers replicados y entrevistas con rúbrica | Hay un sistema vivo durante meses que otra persona puede revisar |
@@ -233,6 +250,8 @@ El resto de la auditoría son detalles de etiquetas, unidades y pies de figura. 
 
 - **Sin código literal.** No se estudia Python ni se escribe código, salvo que algo sea muy urgente. Se entienden los algoritmos y cómo Claude trabaja, decide y llega a un resultado.
 - **Primero, lo que ya existe.** Se mejora por completo y de ahí sale el estándar para el resto.
+- **Visual y entretenido.** Gráficos, animaciones y puntos en vez de párrafos grandes. Es parte del estándar.
+- **Nada va aparte.** El nivel académico entra en las lecciones actuales; no hay una sección de doctorado.
 - **Los problemas van en la sección de proyectos.** Las lecciones son la teoría necesaria.
 
 **Quedan dos preguntas:**

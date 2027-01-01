@@ -290,7 +290,7 @@ const piezas = [
     assert.equal(r.violations.map((v) => `${v.id} ×${v.nodes.length}: ${v.nodes[0].html.slice(0, 90)}`).join(" | "), "");
   }))),
   prueba("cada vista tiene su propio título", "plan", {}, async (pg) => {
-    assert.equal(await pg.title(), "Academy, a nivel de doctorado");
+    assert.equal(await pg.title(), "Plan para mejorar Academy");
     await toca(pg, "Lección de muestra");
     await pg.locator("#referencias").waitFor({ timeout: 4000 });
     assert.match(await pg.title(), /^Descenso de gradiente/);

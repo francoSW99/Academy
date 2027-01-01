@@ -14,6 +14,16 @@ export const CAMBIOS: { que: string; hoy: string; nuevo: string; ver: [string, s
   { que: "Calidad", hoy: "Sin pruebas automáticas", nuevo: "Cada número se recalcula con NumPy. Si no coincide, la lección no sale", ver: ["", "En el repositorio"] },
 ];
 
+/** La condición de Fran (1-1-2027): todo lo académico, pero visual, didáctico y con poco texto. */
+export const REGLA: { que: string; como: string; prueba: string }[] = [
+  { que: "Primero se ve", como: "Cada idea abre con una figura que se mueve. La fórmula llega después, para nombrar lo que ya viste", prueba: "Ninguna idea empieza con texto largo" },
+  { que: "Poco texto", como: "Puntos y frases cortas. Lo que sobra queda detrás de un toque", prueba: "Un programa marca todo texto visible de más de 30 palabras" },
+  { que: "Demostrar es mover", como: "Cada línea de la demostración cambia la figura de al lado. Nunca un bloque de álgebra", prueba: "Una línea sin su cambio en la figura no pasa" },
+  { que: "Tú haces algo", como: "Predices antes de ver, arrastras, buscas el paso malo", prueba: "Al menos un reto corto por idea" },
+  { que: "Una historia real", como: "Cada lección parte de un problema real, con datos reales, y lo resuelve al final", prueba: "La pregunta del inicio tiene respuesta al cierre" },
+  { que: "En tramos cortos", como: "Una idea se estudia en unos 5 minutos y se puede dejar ahí", prueba: "Tú estudias una lección y dices dónde te aburriste" },
+];
+
 /** La app fuera de la lección. «Hoy» se midió en el sitio publicado el 1-1-2027, en un celular de 390 px. */
 export const APP: { que: string; hoy: string; nuevo: string }[] = [
   { que: "Inicio", hoy: "Promete «visual» y no tiene ninguna figura", nuevo: "Abre con una figura viva y dice qué vas a saber hacer" },
@@ -65,8 +75,8 @@ export const DOCTORADO: { curso: string; exige: string; hoy: string; plan: strin
 ];
 
 export const FASES: { t: string; que: string; listo: string }[] = [
-  { t: "Mejorar por completo lo que ya existe", que: "Las 15 lecciones publicadas: errores, animaciones, gráficos y profundidad académica. Parte por Descenso de gradiente, que estrena las piezas nuevas.", listo: "las 15 cumplen su ficha y cada número pasa por NumPy." },
-  { t: "Aprender de los errores", que: "Cada lección deja anotado qué estaba mal, por qué pasó y qué lo habría evitado.", listo: "cada error repetido tiene una regla o una prueba que lo detiene." },
+  { t: "Mejorar por completo lo que ya existe", que: "Las 15 lecciones publicadas: errores, animaciones, gráficos y profundidad académica, siempre más visual y con menos texto. Parte por Descenso de gradiente, que estrena las piezas nuevas.", listo: "las 15 cumplen su ficha y cada número pasa por NumPy." },
+  { t: "Aprender de los errores", que: "Cada lección deja anotado qué estaba mal, qué aburría y qué lo habría evitado.", listo: "cada error repetido tiene una regla o una prueba que lo detiene." },
   { t: "Fijar el estándar", que: "La guía de lecciones, las piezas comunes y las pruebas se reescriben con lo aprendido, no antes.", listo: "apruebas el estándar y una lección nueva lo cumple de principio a fin." },
   { t: "Crear el resto, módulo por módulo", que: "Las lecciones que faltan nacen con ese estándar. Primero todo lo de la salida de Industria.", listo: "el mapa de arriba se ve completo en «Ya publicado»." },
   { t: "Proyecto, réplicas y simulacros", que: "En su sección propia: tu pronóstico solar en producción, papers replicados y entrevistas con rúbrica.", listo: "tienes un sistema vivo durante meses, que otra persona puede revisar." },
@@ -76,6 +86,8 @@ export const FASES: { t: string; que: string; listo: string }[] = [
 export const DECIDIDO: { t: string; que: string }[] = [
   { t: "Sin código literal", que: "No se estudia Python ni se escribe código. Se entienden los algoritmos y cómo Claude trabaja, decide y llega a un resultado." },
   { t: "Primero, lo que ya existe", que: "Se mejoran por completo las 15 lecciones. De ahí sale el estándar para crear el resto." },
+  { t: "Visual y entretenido", que: "Mucha teoría y matemática avanzada, pero con gráficos, animaciones y puntos. Nada de párrafos grandes." },
+  { t: "Nada va aparte", que: "El nivel académico entra en las lecciones actuales. No hay una sección de doctorado." },
   { t: "Los problemas van en Proyectos", que: "Las lecciones del curso son la teoría necesaria." },
 ];
 

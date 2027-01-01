@@ -12,11 +12,12 @@ import { Lecciones } from "./Lecciones";
 import { Avisos, Mapa } from "./Mapa";
 import { OtrosCursos } from "./OtrosCursos";
 import { TuDia } from "./TuDia";
-import { APP, CAMBIOS, DECIDIDO, DECISIONES, DOCTORADO, EMPLEO, EVIDENCIA, FASES, RONDAS } from "./textos";
+import { APP, CAMBIOS, DECIDIDO, DECISIONES, DOCTORADO, EMPLEO, EVIDENCIA, FASES, REGLA, RONDAS } from "./textos";
 
 export const SECCIONES_PLAN = [
   { id: "antes", t: "Antes y después" },
   { id: "cambios", t: "Qué cambia en cada lección" },
+  { id: "regla", t: "Que se vea, no que se lea" },
   { id: "movimiento", t: "Que se mueva, no que salte" },
   { id: "lecciones", t: "Tus 15 lecciones, una por una" },
   { id: "cursos", t: "El mismo molde en los tres cursos" },
@@ -51,8 +52,9 @@ export function Plan({ r }: { r: Resumen }) {
           <span className="insignia">1 de enero de 2027</span>
           <span className="insignia">Nada de esto está publicado</span>
         </div>
-        <h1>Academy, a nivel de doctorado</h1>
+        <h1>Plan para mejorar Academy</h1>
         <p className="bajada">Revisé tu app, tus temarios y lo que hoy piden los empleos, las entrevistas y los doctorados. Este es el plan, con una lección ya hecha.</p>
+        <p className="texto"><b>No es una sección nueva.</b> Es un borrador para que lo revises: todo va dentro de las lecciones que Academy ya tiene.</p>
         <div className="demo-pie" style={{ marginTop: 26 }}>
           <a className="boton-luz" href="#leccion">Ver la lección de muestra</a>
           <a className="pill" href="#decisiones">Ir a las decisiones</a>
@@ -82,6 +84,16 @@ export function Plan({ r }: { r: Resumen }) {
               <tbody>{CAMBIOS.map((c) => <tr key={c.que}><td><b>{c.que}</b></td><td data-t="Hoy">{c.hoy}</td><td data-t="Nuevo">{c.nuevo}</td><td data-t="Míralo">{c.ver[0] ? <a href={c.ver[0]}>{c.ver[1]}</a> : c.ver[1]}</td></tr>)}</tbody>
             </table>
           </div>
+        </Seccion>
+
+        <Seccion id="regla" titulo="Que se vea, no que se lea" clave="Tu gran condición: matemática avanzada, pero visual y entretenida. Una lección que no cumple esto no se publica.">
+          <div className="apila tabla-caja ancha">
+            <table>
+              <thead><tr><th scope="col">Regla</th><th scope="col">Cómo se ve en la lección</th><th scope="col">Cómo se comprueba</th></tr></thead>
+              <tbody>{REGLA.map((c) => <tr key={c.que}><td><b>{c.que}</b></td><td data-t="En la lección">{c.como}</td><td data-t="Se comprueba">{c.prueba}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="figura-pie">La lección de muestra todavía no cumple del todo: le quedan 7 textos de más de 30 palabras. El más largo tiene 47.</p>
         </Seccion>
 
         <Seccion id="movimiento" titulo="Que se mueva, no que salte" clave="Cuando un gráfico cambia de golpe, tienes que adivinar qué pasó. Cuando se calcula cada cuadro del medio, lo ves.">

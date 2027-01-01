@@ -56,7 +56,7 @@ function Indice({ secciones, titulo, abierto, alElegir }: { secciones: { id: str
 }
 
 const VISTAS = {
-  plan: { boton: ["El plan", ""], titulo: "Academy, a nivel de doctorado", indice: "En este plan", secciones: SECCIONES_PLAN },
+  plan: { boton: ["El plan", ""], titulo: "Plan para mejorar Academy", indice: "En este plan", secciones: SECCIONES_PLAN },
   leccion: { boton: ["Lección", " de muestra"], titulo: "Descenso de gradiente · ML y Deep Learning · Academy", indice: "En esta lección", secciones: SECCIONES },
   app: { boton: ["La app", " nueva"], titulo: "La app nueva · Academy", indice: "En esta muestra", secciones: SECCIONES_APP },
 };
