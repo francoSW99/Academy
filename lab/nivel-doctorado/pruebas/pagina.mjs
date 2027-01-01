@@ -234,7 +234,7 @@ const piezas = [
   prueba("el Inicio nuevo cambia de datos y cuenta los pasos", "app", {}, async (pg) => {
     const pasos = async () => parseInt(await pg.locator(".inicio-dice b").innerText());
     const crudo = await pasos();
-    await toca(pg, "Datos estandarizados");
+    await toca(pg, "Estandarizados");
     assert.ok((await pasos()) < crudo / 5, `${crudo} → ${await pasos()}`);
   }),
   prueba("el buscador encuentra sin tildes y avisa si no hay nada", "buscar", {}, async (pg) => {

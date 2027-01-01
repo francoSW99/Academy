@@ -21,8 +21,8 @@ export const SECCIONES_APP = [
 
 const PASOS = 60;
 const FORMAS = [
-  { t: "Datos tal cual", s: 0, fin: 40, ritmo: 7 },
-  { t: "Datos estandarizados", s: 1, fin: 4, ritmo: 1.6 },
+  { t: "Tal cual", s: 0, fin: 40, ritmo: 7 },
+  { t: "Estandarizados", s: 1, fin: 4, ritmo: 1.6 },
 ];
 
 /** La figura del Inicio: el mismo modelo aprende rápido o lento según cómo recibe los datos. Son los 20.640 distritos de la lección. */
