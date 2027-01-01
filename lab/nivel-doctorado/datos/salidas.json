@@ -1,0 +1,36 @@
+{
+ "python": "3.13.18",
+ "numpy": "2.6.0",
+ "corridas": [
+  {
+   "eta": 0.05,
+   "pasos": 10,
+   "junta": "mean",
+   "salida": "w = 41.38"
+  },
+  {
+   "eta": 0.2,
+   "pasos": 10,
+   "junta": "mean",
+   "salida": "w = 41.78"
+  },
+  {
+   "eta": 0.25,
+   "pasos": 10,
+   "junta": "mean",
+   "salida": "w = 37.61"
+  },
+  {
+   "eta": 0.3,
+   "pasos": 10,
+   "junta": "mean",
+   "salida": "w = -128.4"
+  },
+  {
+   "eta": 0.05,
+   "pasos": 10,
+   "junta": "sum",
+   "salida": "w = -1.933e+40"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "academy-muestra-nivel-doctorado",
+  "private": true,
+  "description": "Lección de muestra y plan del nivel doctorado. Herramientas propias: no toca el package.json del sitio.",
+  "type": "module",
+  "scripts": {
+    "comprobar": "python3 datos/comprobar.py",
+    "construir": "npm run comprobar && node construir.mjs",
+    "probar": "node pruebas/pagina.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "katex": "0.19.8",
+    "pyodide": "314.0.8"
+  }
+}

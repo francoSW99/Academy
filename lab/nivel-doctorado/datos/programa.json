@@ -1,0 +1,26 @@
+{
+  "lineas": [
+    "import numpy as np",
+    "x, y = distritos()",
+    "x = x - x.mean()  # centrar",
+    "b = y.mean()",
+    "eta, w = «eta», 5.0",
+    "for t in range(«pasos»):",
+    "    r = b + w * x - y",
+    "    g = 2 * np.«junta»(r * x)",
+    "    w = w - eta * g",
+    "print(f\"w = {w:.4g}\")"
+  ],
+  "pasos": [
+    "Prepara las herramientas de cálculo",
+    "Trae el ingreso x y el precio y de cada distrito",
+    "Resta a x su promedio, para centrarlo",
+    "Fija b en el promedio del precio",
+    "Parte en w = 5, con η = «eta»",
+    "Repite «pasos» veces:",
+    "· Resta: lo predicho menos lo real",
+    "· «junta» los productos error · x, y los duplica",
+    "· Mueve w en contra de esa pendiente, η veces",
+    "Muestra el w final"
+  ]
+}
